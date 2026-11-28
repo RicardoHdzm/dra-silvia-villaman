@@ -175,10 +175,14 @@ legibilidad, así que llevan la misma tinta que el párrafo y se distinguen por
 ir a 11 px y sin negrita. Medido así: 5.48.
 
 Aparecen en cuatro sitios —hero, tarjeta de costos, pie y aviso de
-privacidad— y **los cuatro tienen que decir lo mismo**. Los tres primeros ya
-coinciden, prefijo `APC` incluido. Al aviso le falta la tercera cédula; está
-en los pendientes, porque es un documento legal y no se toca por iniciativa
-propia.
+privacidad— y **los cuatro tienen que decir lo mismo**. Hoy coinciden, prefijo
+`APC` incluido. Si se toca una, se tocan las cuatro.
+
+Queda una ambigüedad de redacción, no de datos: los dos pies escriben
+`Ced. Esp. 13824021 · 12820870`, y ese segundo número aparece suelto, sin
+decir que es el de dermatología pediátrica. El hero sí lo dice. Vale la pena
+igualarlos algún día, pero es cambiar texto visible en dos páginas y no se
+hizo sin pedirlo.
 
 **El hero se aprieta en pantallas bajas.** Las cinco líneas de cédulas lo
 empujaron por encima de lo que cabe en un iPhone SE o un 8, de 667 px de alto:
@@ -334,10 +338,6 @@ Que dependen de la doctora:
   pediátrica `12820870`, COFEPRIS `APC 2425042002A00132`. El prefijo `APC`
   también quedó confirmado. Las cuatro claves viven ahora en el hero, en la
   tarjeta de costos y en el pie, y los tres sitios dicen lo mismo.
-- **El aviso de privacidad no lista la tercera cédula.** Dice
-  `Ced. Prof. 9532246 · Ced. Esp. 13824021` y le falta `12820870`, que sí está
-  en el hero, en la tarjeta de costos y en el pie. Es un documento legal
-  pendiente de revisión de abogado, así que no se tocó por iniciativa propia.
 - **Horario de consulta — urgente.** El calendario de "agendar" muestra horas
   **inventadas**: dos bloques de lunes a viernes (10:00–13:00 y 16:00–18:30) y
   sábado solo por la mañana. Es el patrón más común en consultorio privado, pero
