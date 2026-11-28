@@ -148,7 +148,22 @@ del grano se quede dentro.
 En el teléfono caía justo debajo del botón de WhatsApp, y en los dos sitios
 competía con el botón del titular. Las salidas del hero son ahora "Elegir lo
 que veo", el "Agendar cita" de la cabecera y el botón de WhatsApp. Debajo del
-titular queda solo "Desliza".
+titular queda solo la flecha.
+
+**La señal de bajar es una flecha, no una palabra.** Fue `Desliza`, y antes
+`Baja para entrar`. Las dos tenían el mismo problema: *deslizar* es un gesto de
+pantalla táctil, y en escritorio nadie desliza, gira la rueda — la palabra
+acertaba para la mitad de las visitas y sonaba rara para la otra mitad. Una
+punta de flecha que cae y se desvanece no pertenece a ningún vocabulario de
+gesto ni a ningún idioma, y a 26 px se lee mejor un símbolo en movimiento que
+una palabra en mayúsculas muy espaciada.
+
+Dos detalles que no son opcionales: **el centrado va en el contenedor y la
+animación en el svg**, porque si las dos tocaran `transform` la segunda se
+comería el `translateX(-50%)` y la flecha se iría a la derecha; y la animación
+**se para en cuanto el hero sale de pantalla** (`html:not(.sobre-noche)`), por
+el mismo criterio que apaga el polvo. Con `prefers-reduced-motion` la regla
+general la deja quieta, y quieta se sigue leyendo.
 
 **La marca del menú es siempre texto, nunca `logo.png`.** Ese archivo es navy
 sobre blanco **opaco**: sobre fondo oscuro no hay filtro que lo salve, porque

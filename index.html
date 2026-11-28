@@ -224,11 +224,34 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
   border-color:transparent;box-shadow:0 8px 26px rgba(0,0,0,.30)}
 .viaje .btn:hover{box-shadow:0 12px 32px rgba(0,0,0,.38)}
 
-/* Salida siempre a la vista: quien llega con una urgencia no deberia tener
-   que recorrer la pagina para encontrar como pedir cita. */
-.baja{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--tinta-media)}
+/* La senal de "hay mas abajo". Era la palabra "Desliza", y antes "Baja para
+   entrar". Las dos tenian el mismo problema: deslizar es un gesto de
+   pantalla tactil, y en escritorio nadie desliza, gira la rueda. La palabra
+   acertaba para la mitad de las visitas y sonaba rara para la otra mitad.
+
+   Una punta de flecha que cae y se desvanece no pertenece a ningun
+   vocabulario de gesto ni a ningun idioma, y a este tamano se lee mejor un
+   simbolo en movimiento que una palabra en mayusculas muy espaciada. El
+   propio movimiento dice hacia donde, asi que no hay nada que explicar.
+
+   El centrado va en el contenedor y la animacion en el svg: si las dos
+   tocaran transform, la segunda se comeria el translateX(-50%) y la flecha
+   se iria a la derecha. Con prefers-reduced-motion la regla general
+   (*{animation:none}) la deja quieta, que sigue leyendose. */
+.baja{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;
+  line-height:0;color:var(--tinta-clara)}
+.baja svg{display:block;width:26px;height:26px;
+  animation:cae 2.1s ease-in-out infinite}
+@keyframes cae{
+  0%  {transform:translateY(-7px);opacity:0}
+  30% {opacity:.92}
+  65% {opacity:.92}
+  100%{transform:translateY(8px);opacity:0}
+}
+/* Y se para en cuanto el hero sale de pantalla. Cuesta poquisimo —es una
+   traslacion de un svg de 26 px— pero una animacion que nadie ve es gasto
+   de bateria ajena, que es el mismo criterio que apaga el polvo. */
+html:not(.sobre-noche) .baja svg{animation-play-state:paused}
 
 /* Al llegar a una seccion por enlace, la cabecera fija se comia sus
    primeros 76 px. Va en las secciones y no como scroll-padding-top en el
@@ -368,12 +391,12 @@ body{padding-top:76px}
      esa regla se lo llevaba por delante en el telefono. */
   header nav{display:none}
   .titular p{font-size:17px}
-  /* "Desliza" vuelve al telefono: lo escondia la barra de paradas del
-     recorrido, que ya no existe. El atajo al calendario si se va, porque
-     caia justo debajo del boton de WhatsApp; en el telefono la salida es
-     ese boton y el "Agendar cita" de la cabecera, los dos siempre a la
-     vista. */
-  /* nada que esconder aqui: el atajo al calendario se quito del hero */
+  /* Aqui hubo un .baja{display:none}: la senal de bajar chocaba con la
+     barra de paradas del recorrido, que ya no existe, asi que la flecha se
+     ve tambien en el telefono. Y el atajo al calendario se quito del hero
+     entero, de modo que tampoco hay nada que esconder: en el telefono las
+     salidas son el boton de WhatsApp y el "Agendar cita" de la cabecera,
+     los dos siempre a la vista. */
   .logo-texto small{display:none}
   /* Sin nav visible ya no hay nada que lo empuje: el auto pasa aqui. En
      escritorio no, porque alli empuja el nav y dos autos se repartirian el
@@ -686,7 +709,10 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 
-  <div class="baja" id="baja">Desliza</div>
+  <div class="baja" id="baja" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+  </div>
 </main>
 
 <section id="doctora">
