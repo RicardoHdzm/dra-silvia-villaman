@@ -97,10 +97,32 @@ Encima van tres capas quietas:
 - `.grano`, textura, que de paso rompe el escalonado en franjas que hace un
   degradado oscuro y amplio en pantallas de 8 bits.
 
-**El estado de la cabecera lo lleva un `IntersectionObserver`**, no un bucle.
-Antes se recalculaba en cada cuadro aunque no hubiera nada que cambiar. La
-cabecera va clara mientras quede hero debajo de ella (`rootMargin` de -90px) y
-se posa en cuanto el hero sale.
+### La cabecera tiene tres estados, no dos
+
+1. **Arriba del todo y sobre el hero** — sin fondo, texto claro.
+2. **Ya se movió, pero sigue el hero** — barra oscura opaca, texto claro.
+3. **Pasado el hero** — barra clara, texto oscuro.
+
+El 2 existe por una razón concreta: en cuanto el hero se desplaza, su titular
+sube y pasa por detrás de la barra. Sin fondo, "Cada piel cuenta" en blanco de
+hasta 104 px se cruzaba con el nombre de la doctora y las dos cosas se volvían
+ilegibles. Arriba del todo no pasa —ahí el titular está centrado y lejos— y es
+donde la transparencia hace su trabajo: deja ver el hero entero.
+
+**La barra del estado 2 es opaca (`#160F2C`), no translúcida.** Al 62 % las
+letras del titular se leían enteras a través de ella, y aun al 94 % dejaban un
+fantasma. Una barra que deja ver lo que tapa no está tapando nada, y aquí no
+hay desenfoque al que dar paso, así que la semitransparencia no compraba nada.
+
+**Nada de esto cuesta por cuadro.** Los dos cambios los llevan
+`IntersectionObserver`, no oyentes de scroll:
+
+- el paso 1↔2 lo marca `#tope`, un centinela de 8 px pegado al origen del
+  documento: cuando deja de estar a la vista, es que ya hubo scroll;
+- el paso 2↔3 lo marca el propio hero, con un `rootMargin` de -90px.
+
+Antes el estado de la cabecera se recalculaba en cada cuadro aunque no hubiera
+nada que cambiar.
 
 **En el teléfono la cabecera posada es color sólido, sin `backdrop-filter`.**
 Desenfocar lo que hay detrás de una barra fija se recalcula en cada cuadro de

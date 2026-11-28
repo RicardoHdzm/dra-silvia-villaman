@@ -239,11 +239,45 @@ section[id]{scroll-margin-top:70px}
 body{padding-top:76px}
 .viaje{margin-top:-76px}
 
-/* la cabecera flota sobre el hero mientras el hero esta en pantalla */
+/* La cabecera tiene TRES estados, no dos:
+
+   1. arriba del todo y sobre el hero  -> sin fondo, texto claro
+   2. ya se movio, pero sigue el hero  -> barra oscura, texto claro
+   3. pasado el hero                   -> barra clara, texto oscuro
+
+   El 2 existe porque en cuanto el hero se desplaza, su titular sube y pasa
+   por detras de la barra. Sin fondo, el nombre de la doctora se cruzaba con
+   el titular y las dos cosas se volvian ilegibles. Arriba del todo no pasa:
+   ahi el titular esta centrado y lejos, y la transparencia es lo que hace
+   que el hero se vea entero.
+
+   El estado 1 lo marca un centinela de 8 px al principio del documento
+   (#tope): cuando deja de estar a la vista es que ya hubo scroll. Un
+   IntersectionObserver y no un oyente de scroll, para no volver a tener
+   trabajo por cuadro. */
 header{position:fixed;top:0;left:0;right:0;z-index:40;padding:18px 0;
   transition:background-color .3s ease, box-shadow .3s ease}
 header.posado{background:rgba(245,241,251,.86);backdrop-filter:blur(12px);
   box-shadow:0 1px 0 rgba(27,47,87,.07)}
+
+/* El centinela. No se ve: 8 px transparentes pegados al origen del
+   documento, por debajo de todo. */
+#tope{position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none}
+
+/* Estado 2. Opaca, no translucida. Lo que pasa por detras es el titular
+   del hero en blanco de 46 a 104 px: al 62% sus letras se leian enteras a
+   traves de la barra y chocaban con el nombre de la doctora, y aun al 94%
+   dejaban un fantasma. Una barra que deja ver lo que tapa no esta tapando
+   nada, y aqui no hay desenfoque al que dar paso, asi que la
+   semitransparencia no compraba nada.
+
+   Sin backdrop-filter a proposito, tambien en escritorio: el fondo que hay
+   detras es un campo en movimiento, asi que desenfocarlo obligaria a
+   rehacerlo en cada cuadro justo a lo ancho de la barra. */
+.sobre-noche header{background:#160F2C;
+  box-shadow:0 1px 0 rgba(255,255,255,.09)}
+/* Estado 1 */
+.sobre-noche.arriba header{background:transparent;box-shadow:none}
 /* En telefono, fondo solido y sin backdrop-filter. Desenfocar lo que hay
    detras de una barra fija se recalcula en CADA cuadro de scroll, en toda
    su anchura: es de los costes que mas se notan al deslizar en movil, y
@@ -609,6 +643,8 @@ html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
+
+<div id="tope" aria-hidden="true"></div>
 
 <div class="atmos" aria-hidden="true">
   <div class="grain"></div>
@@ -1085,6 +1121,16 @@ html{scroll-behavior:smooth}
   function estadoCabecera(sobre){
     document.documentElement.classList.toggle('sobre-noche', sobre);
     cabecera.classList.toggle('posado', !sobre);
+  }
+
+  /* arriba del todo = el centinela sigue a la vista */
+  var tope = document.getElementById('tope');
+  var raiz = document.documentElement;
+  raiz.classList.toggle('arriba', (window.scrollY || window.pageYOffset || 0) < 8);
+  if (tope && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      raiz.classList.toggle('arriba', es[0].isIntersecting);
+    }, { threshold: 0 }).observe(tope);
   }
 
   var enPantalla = true;
