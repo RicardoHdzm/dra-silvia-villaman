@@ -167,9 +167,9 @@ general la deja quieta, y quieta se sigue leyendo.
 
 **El hero acaba en un pie de identidad de dos partes.** Arriba las tres
 cédulas —profesional, de especialidad y de dermatología pediátrica—, abajo la
-dirección y el WhatsApp, cada uno con su icono. La raya
-divisoria la lleva la parte de arriba, que es lo que separa el bloque del
-botón; en la de abajo partiría el pie por la mitad.
+dirección con su icono de lugar. La raya divisoria la lleva la parte de
+arriba, que es lo que separa el bloque del botón; en la de abajo partiría el
+pie por la mitad.
 
 **Son columnas con su etiqueta encima, no una frase corrida.** Corridas, los
 números se leían como un párrafo y había que deletrear dónde acababa uno y
@@ -185,9 +185,16 @@ donde la publicidad médica lo tiene que llevar. Y el hospital salió del
 hero: lo dice la sección "Sobre mí" justo debajo, la tarjeta de credenciales,
 la meta descripción y el JSON-LD, así que no se pierde.
 
-**Los iconos van en el color del texto que acompañan**, no en el de la marca:
-son una señal de qué cosa es cada dato, no un adorno. El de WhatsApp es el
-mismo trazado que el botón flotante.
+**El número de WhatsApp tampoco está escrito en el hero.** En su lugar, el
+botón flotante de la esquina —que antes se escondía sobre el hero para no
+amontonar llamadas a la acción— ahora está a la vista también ahí. Un icono
+en la esquina no compite con el botón del titular: son dos cosas distintas,
+uno abre el chat y el otro lleva al menú de síntomas. **Si alguna vez se
+vuelve a esconder sobre el hero, hay que devolver el número**, o el hero se
+queda sin ninguna vía directa a WhatsApp.
+
+**El icono va en el color del texto que acompaña**, no en el de la marca: es
+una señal de qué cosa es el dato, no un adorno.
 
 Las cédulas son obligatorias en publicidad médica en México. **No se apagan
 con opacidad** —ni ellas ni sus etiquetas—: se probó a `rgba(205,198,224,.68)`
