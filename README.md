@@ -214,20 +214,54 @@ pies. Si se toca un dato, se tocan todas sus copias.
   "…2188 , Culiacán". Por eso cada dato va envuelto en `.dato`: así el
   contenedor tiene dos hijos y el hueco cae donde debe.
 
-**El hero se aprieta en pantallas bajas**, en un `@media (max-height:800px)`.
-Dos cosas de ese bloque que no son evidentes:
+**El bloque mide 960 px de ancho, no 700.** A 700 se veía como una columna
+estrecha en medio de mucho vacío en una pantalla de 1900: el titular se partía
+en tres líneas y las cédulas en dos filas. Lo que manda el largo de línea no
+es esta caja sino los `max-width` en `ch` de cada pieza —16ch el titular, 60ch
+el párrafo—, que es donde se mide la lectura.
 
-- **El corte está en 800 y no en 740.** El titular completo mide unos 629 px
-  en un teléfono y va centrado, así que para que su borde superior libre los
-  75 px de la cabecera hace falta `(alto − 629) / 2 ≥ 75`, o sea 779 px de
-  pantalla. Entre 740 y 780 se colaba.
-- **El titular también tiene que encoger cuando la ventana es ancha.** Su
-  tamaño sale de `7.6vw`, así que en 1280×720 daba 97 px y un mínimo en
-  píxeles no lo tocaba: hacía falta `min(7.6vw, 8.6vh)`, que le pone techo en
-  alto de ventana, que es la medida que de verdad falta ahí.
+Los dos llevan `text-wrap:balance`, que reparte las líneas en vez de llenar la
+primera y dejar lo que sobre en la última. Sin él, "Sinaloa." se quedaba sola
+en un renglón. Donde no está soportado, el texto fluye como siempre.
 
-Comprobado sin solapes en 375×667, 375×812, 768×1024, 1280×720, 1440×800 y
-1440×900.
+**La fila de cédulas se ve cuadrada por dos cosas a la vez**, y hacen falta
+las dos:
+
+- El `max-width` de cada columna da para que las **tres** etiquetas quepan en
+  una sola línea. Estuvo en 230 px y "cédula de dermatología pediátrica" se
+  partía en dos justo por un pelo, así que esa columna sobresalía por arriba y
+  la fila se veía descuadrada. 300 le sobra.
+- `align-items:flex-end` alinea los números entre sí. Es el seguro por si
+  alguna etiqueta vuelve a partirse —una traducción, un dato nuevo, una
+  pantalla más angosta—: alineadas por arriba, su número caería un renglón más
+  abajo que los demás.
+
+**El hero se aprieta en pantallas bajas**, en un `@media (max-height:700px)`.
+El corte sale de una cuenta, no de un número redondo: el titular va centrado,
+así que para que su borde superior libre los 75 px de la cabecera hace falta
+`(alto − altoDelTitular) / 2 ≥ 75`. Con el bloque a 960 px el titular mide
+unos 496 en un teléfono, lo que daría 646 px de pantalla — pero medido en un
+375×667 esa cuenta deja 10 px de holgura, que no es holgura. De ahí el 700.
+Estuvo en 800 cuando el bloque medía 700 px de ancho y el titular 629: al
+ensanchar, caben más palabras por línea, el titular encoge y el corte baja con
+él. **Si se vuelve a tocar el ancho, hay que rehacer esta cuenta y medirla.**
+
+Ahí dentro, el titular también tiene que encoger cuando la ventana es
+**ancha**: su tamaño sale de `7.6vw`, así que en 1280×720 daba 97 px y un
+mínimo en píxeles no lo tocaba. Hace falta `min(7.6vw, 8.6vh)`, que le pone
+techo en alto de ventana, que es la medida que de verdad falta ahí.
+
+**Por debajo de 520 px de alto el hero deja de ser de una pantalla exacta.**
+Un teléfono en horizontal mide unos 380: ahí la cuenta no da por mucho que se
+encoja la letra, no hay forma de centrar un bloque de 300 px y además librar
+una cabecera de 75. La salida no es esconder datos que la ley obliga a
+publicar, sino dejar que el hero crezca y se desplace. El relleno superior es
+de 176 px y no de 96 porque `.viaje` lleva `margin-top:-76px` para meterse
+debajo de la cabecera, así que hay que recuperar esos 76 antes de empezar a
+separar de la barra.
+
+Comprobado sin solapes en 375×667, 375×812, 740×380, 768×1024, 1280×720,
+1440×800, 1440×900 y 1900×960.
 
 **La marca del menú es siempre texto, nunca `logo.png`.** Ese archivo es navy
 sobre blanco **opaco**: sobre fondo oscuro no hay filtro que lo salve, porque

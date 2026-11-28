@@ -202,9 +202,15 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
   mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
+/* El ancho del bloque. Estaba en 700 px y en una pantalla de 1900 se veia
+   como una columna estrecha en medio de mucho vacio: el titular se partia
+   en tres lineas y las cedulas en dos filas. 960 da el aire que pedia la
+   pantalla sin que las lineas de texto se vuelvan incomodas de leer; lo que
+   manda el largo de linea no es esta caja sino los max-width en ch de cada
+   pieza, que es donde se mide la lectura. */
 .titular{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:min(100% - 56px,700px);text-align:center}
-.titular h1{margin:0 auto;max-width:13ch;font-size:clamp(46px,7.6vw,104px);line-height:.96;
+  width:min(100% - 72px,960px);text-align:center}
+.titular h1{margin:0 auto;max-width:16ch;text-wrap:balance;font-size:clamp(46px,7.6vw,104px);line-height:.96;
   letter-spacing:-.042em;font-weight:800;color:var(--tinta-clara);
   text-shadow:0 0 24px rgba(var(--velo),.70)}
 .titular h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;
@@ -213,7 +219,11 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    un selector de dos partes como .titular + p pesa mas que .cedulas sola,
    asi que le pisaba el tamano, el margen, el ancho y la sombra. En el
    telefono eso hacia que las cedulas salieran a 17 px en vez de a 11. */
-.titular .entrada{margin:22px auto 0;max-width:42ch;font-size:19px;line-height:1.55;
+/* text-wrap:balance reparte las lineas en vez de llenar la primera y
+   dejar lo que sobre en la ultima: sin el, "Sinaloa." se quedaba sola en
+   un renglon. Donde no esta soportado, el texto fluye como siempre. */
+.titular .entrada{margin:22px auto 0;max-width:60ch;text-wrap:balance;
+  font-size:19px;line-height:1.55;
   color:var(--tinta-media);text-shadow:0 0 16px rgba(var(--velo),.85)}
 
 /* Los dos bloques de letra pequena del hero: primero las claves, debajo
@@ -225,8 +235,8 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    La raya la lleva el primero de los dos, que ahora es .cedulas: es lo que
    separa el bloque del boton, y si se queda en el de abajo parte el pie por
    la mitad. */
-.credencial{margin:16px auto 0;max-width:620px;display:flex;flex-wrap:wrap;
-  justify-content:center;gap:8px 22px;font-size:13.5px;color:var(--tinta-media)}
+.credencial{margin:16px auto 0;max-width:760px;display:flex;flex-wrap:wrap;
+  justify-content:center;gap:8px 26px;font-size:13.5px;color:var(--tinta-media)}
 .credencial > span{display:inline-flex;align-items:center;gap:7px}
 .credencial b{color:var(--tinta-clara);font-weight:700}
 /* Los iconos van en el color del texto que acompanan, no en el de la marca:
@@ -252,12 +262,24 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    escanean. El nombre salio de aqui: ya lo dice el parrafo de entrada, y
    el permiso COFEPRIS tambien: vive en el pie de la pagina y en el aviso
    de privacidad, que es donde la publicidad medica lo tiene que llevar. */
-.cedulas{margin:30px auto 0;padding-top:18px;max-width:700px;
+/* La fila se ve cuadrada por dos cosas a la vez.
+
+   Una, el max-width de cada columna da para que las TRES etiquetas quepan
+   en una sola linea. Estuvo en 230 y "cedula de dermatologia pediatrica"
+   se partia en dos justo por un pelo, asi que esa columna sobresalia por
+   arriba y la fila se veia descuadrada. 300 le sobra.
+
+   Dos, align-items:flex-end alinea los numeros entre si. Es el seguro por
+   si alguna etiqueta vuelve a partirse —una traduccion, un dato nuevo, una
+   pantalla mas angosta—: alineadas por arriba, su numero caeria un renglon
+   mas abajo que los demas; por abajo, los numeros se quedan a la misma
+   altura pase lo que pase. */
+.cedulas{margin:30px auto 0;padding-top:18px;max-width:900px;
   border-top:1px solid rgba(255,255,255,.18);
-  display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;
-  list-style:none}
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;
+  gap:14px 34px;list-style:none}
 .cedulas li{display:flex;flex-direction:column;align-items:center;gap:3px;
-  max-width:152px;font-size:13.5px;font-weight:700;color:var(--tinta-clara);
+  max-width:300px;font-size:13.5px;font-weight:700;color:var(--tinta-clara);
   font-variant-numeric:tabular-nums}
 /* La etiqueta se distingue por cuerpo y espaciado, no por opacidad: bajarle
    la opacidad la sacaba del minimo de contraste. */
@@ -322,11 +344,16 @@ html:not(.sobre-noche) .baja svg{animation-play-state:paused}
    de ahi el titular se metia debajo de la cabecera. Aqui no sobra nada que
    quitar —el titular, el boton, la direccion y las cedulas tienen que
    estar— asi que lo que se encoge son los huecos y el cuerpo del titular.
-   El corte esta en 800 y no en 740 por una cuenta: el titular completo
-   mide 629 px de alto en un telefono, va centrado, y para que su borde
-   superior libre los 75 px de la cabecera hace falta (alto - 629)/2 >= 75,
-   o sea 779 px de pantalla. Entre 740 y 780 se colaba. */
-@media (max-height:800px){
+   El corte sale de una cuenta, no de un numero redondo: el titular va
+   centrado, asi que para que su borde superior libre los 75 px de la
+   cabecera hace falta (alto - altoDelTitular)/2 >= 75. Con el bloque a 960
+   px de ancho el titular mide unos 496 en un telefono, lo que da 646 px de
+   pantalla. Pero medido en un 375x667 esa cuenta deja 10 px de holgura, que
+   no es holgura, asi que el corte va en 700. Estuvo en 800 cuando el bloque
+   media 700 px de ancho y el titular 629: al ensancharlo caben mas palabras
+   por linea, el titular encoge y el corte baja con el. Si se vuelve a tocar
+   el ancho, hay que rehacer esta cuenta Y MEDIRLA. */
+@media (max-height:700px){
   /* En una pantalla baja el titular tambien tiene que encoger cuando la
      ventana es ANCHA: su tamano sale de 7.6vw, asi que en 1280x720 daba
      97 px y el minimo en px no lo tocaba. El min() le pone un techo en
@@ -336,6 +363,21 @@ html:not(.sobre-noche) .baja svg{animation-play-state:paused}
   .viaje .btn{margin-top:18px}
   .cedulas{margin-top:18px;padding-top:12px;gap:10px 22px}
   .credencial{margin-top:12px;gap:6px 16px}
+}
+
+/* Un telefono en horizontal mide unos 380 px de alto. Ahi la cuenta no da
+   por mucho que se encoja la letra: no hay forma de centrar un bloque de
+   300 px y ademas librar una cabecera fija de 75. La salida no es esconder
+   datos que la ley obliga a publicar, sino dejar de exigir que el hero
+   quepa en una pantalla exacta: crece lo que haga falta y se desplaza. El
+   resto del sitio ya se desplaza, asi que no rompe nada. */
+@media (max-height:520px){
+  .viaje{height:auto;min-height:100svh;min-height:100dvh}
+  /* 176 y no 96: .viaje lleva margin-top:-76px para meterse debajo de la
+     cabecera, asi que el relleno tiene que recuperar esos 76 antes de
+     empezar a separar de la barra. Medido a 740x380: el titular arranca
+     21 px por debajo de la cabecera. */
+  .titular{position:static;transform:none;margin:0 auto;padding:176px 0 56px}
 }
 
 /* Al llegar a una seccion por enlace, la cabecera fija se comia sus
