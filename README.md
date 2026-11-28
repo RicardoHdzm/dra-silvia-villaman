@@ -165,6 +165,39 @@ comería el `translateX(-50%)` y la flecha se iría a la derecha; y la animació
 el mismo criterio que apaga el polvo. Con `prefers-reduced-motion` la regla
 general la deja quieta, y quieta se sigue leyendo.
 
+**Las cédulas van en el hero.** Son obligatorias en publicidad médica en
+México, pero no son un argumento: nadie elige dermatóloga por el número. Van
+debajo de la credencial y un peldaño por debajo, y **ese peldaño lo da el
+tamaño, no el color**. Se probaron apagadas a `rgba(205,198,224,.68)` y el
+contraste caía a 3.43 sobre el peor caso del campo, por debajo del 4.5 que hace
+falta. Un dato que la ley obliga a publicar no puede quedarse al borde de la
+legibilidad, así que llevan la misma tinta que el párrafo y se distinguen por
+ir a 11 px y sin negrita. Medido así: 5.48.
+
+Aparecen en cuatro sitios —hero, tarjeta de costos, pie y aviso de
+privacidad— y **los cuatro tienen que decir lo mismo**. Hoy no lo hacen del
+todo; está anotado en los pendientes.
+
+**El hero se aprieta en pantallas bajas.** Las cinco líneas de cédulas lo
+empujaron por encima de lo que cabe en un iPhone SE o un 8, de 667 px de alto:
+el titular se metía debajo de la cabecera. Aquí no sobra nada que quitar, así
+que lo que encoge son los huecos y el cuerpo del titular, en un
+`@media (max-height:800px)`.
+
+Dos cosas de ese bloque que no son evidentes:
+
+- **El corte está en 800 y no en 740.** El titular completo mide 629 px en un
+  teléfono y va centrado, así que para que su borde superior libre los 75 px de
+  la cabecera hace falta `(alto − 629) / 2 ≥ 75`, o sea 779 px de pantalla.
+  Entre 740 y 780 se colaba.
+- **El titular también tiene que encoger cuando la ventana es ancha.** Su
+  tamaño sale de `7.6vw`, así que en 1280×720 daba 97 px y un mínimo en píxeles
+  no lo tocaba: hacía falta `min(7.6vw, 8.6vh)`, que le pone techo en alto de
+  ventana, que es la medida que de verdad falta ahí.
+
+Comprobado sin solapes en 375×667, 375×812, 768×1024, 1280×720, 1440×800 y
+1440×900.
+
 **La marca del menú es siempre texto, nunca `logo.png`.** Ese archivo es navy
 sobre blanco **opaco**: sobre fondo oscuro no hay filtro que lo salve, porque
 cualquier inversión pinta la caja entera. Y alternar imagen y texto al pasar el
@@ -292,9 +325,20 @@ aparece. Si algún día se reencuadra, respetar ese límite.
 
 Que dependen de la doctora:
 
-- **Cédula: hay discrepancia.** El flyer dice `138224021`; Doctoralia dice
-  `13824021` (un dígito menos) más `9532246` y `12820870`. En el sitio quedaron
-  las tres de Doctoralia. Confirmar cuál es cuál.
+- **Cédula: resuelta, salvo el prefijo del COFEPRIS.** Había discrepancia: el
+  flyer decía `138224021` y Doctoralia `13824021`, un dígito menos. El 28 de
+  noviembre de 2026 el cliente pasó la lista buena y coincide con la de
+  Doctoralia, que es la que el sitio ya usaba: profesional `9532246`,
+  especialidad `13824021`, dermatología pediátrica `12820870`, COFEPRIS
+  `2425042002A00132`. Queda un cabo suelto: el pie de la página escribe el
+  COFEPRIS como `Permiso de publicidad COFEPRIS APC 2425042002A00132` y el
+  hero como `COFEPRIS 2425042002A00132`. Es un identificador regulatorio, así
+  que el prefijo no se quita ni se añade por criterio propio: hay que
+  confirmar cuál es la forma correcta y dejar las dos iguales.
+- **El aviso de privacidad no lista la tercera cédula.** Dice
+  `Ced. Prof. 9532246 · Ced. Esp. 13824021` y le falta `12820870`, que sí está
+  en el hero, en la tarjeta de costos y en el pie. Es un documento legal
+  pendiente de revisión de abogado, así que no se tocó por iniciativa propia.
 - **Horario de consulta — urgente.** El calendario de "agendar" muestra horas
   **inventadas**: dos bloques de lunes a viernes (10:00–13:00 y 16:00–18:30) y
   sábado solo por la mañana. Es el patrón más común en consultorio privado, pero

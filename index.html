@@ -218,6 +218,24 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
 .credencial b{color:var(--tinta-clara);font-weight:700}
 .credencial .sep{color:rgba(255,255,255,.4)}
 
+/* Los datos de cedula son obligatorios en publicidad medica en Mexico, pero
+   no son un argumento: nadie elige dermatologa por el numero. Van debajo de
+   la credencial y en un peldano mas bajo —mas pequenos y mas apagados— para
+   que el hero no se lea como un pie legal. Siguen estando tambien en el pie
+   de la pagina y en el aviso de privacidad; los tres sitios tienen que
+   decir lo mismo.
+
+   El peldano lo da el TAMANO, no el color. Se probo apagarlas a
+   rgba(205,198,224,.68) y el contraste caia a 3.43 sobre el peor caso del
+   campo, por debajo del 4.5 que hace falta. Un dato que la ley obliga a
+   publicar no puede quedarse al borde de la legibilidad, asi que llevan la
+   misma tinta que el resto y se distinguen por ir a 11 px y sin negrita.
+   Medido asi: 5.48. */
+.cedulas{margin:15px auto 0;max-width:660px;font-size:11px;line-height:1.6;
+  color:var(--tinta-media);letter-spacing:.005em}
+.cedulas b{color:var(--tinta-clara);font-weight:600}
+.cedulas .sep{padding:0 6px;color:rgba(255,255,255,.32)}
+
 /* El boton del hero no es ambar como el resto del sitio: sobre el campo
    oscuro, claro con texto oscuro es lo que destaca. */
 .viaje .btn{margin-top:26px;background:var(--tinta-clara);color:var(--sobre-claro);
@@ -252,6 +270,33 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    traslacion de un svg de 26 px— pero una animacion que nadie ve es gasto
    de bateria ajena, que es el mismo criterio que apaga el polvo. */
 html:not(.sobre-noche) .baja svg{animation-play-state:paused}
+/* En pantallas bajas no hay sitio y la flecha se mete en la credencial.
+   Medido: a 667 px de alto sobran 57, a 600 quedan 23, y a 540 ya se
+   solapan 7. Debajo de 580 se quita, y no se pierde nada: con el hero tan
+   apretado ya se ve que la pagina sigue. Es alto y no ancho porque lo que
+   falta es espacio vertical, y pasa igual en un telefono en horizontal. */
+@media (max-height:700px){ .baja{display:none} }
+
+/* Pantallas bajas: iPhone SE y 8, y muchos Android, miden 667 de alto. El
+   hero cabia justo hasta que las cedulas anadieron cinco lineas; a partir
+   de ahi el titular se metia debajo de la cabecera. Aqui no sobra nada que
+   quitar —el titular, el boton, la direccion y las cedulas tienen que
+   estar— asi que lo que se encoge son los huecos y el cuerpo del titular.
+   El corte esta en 800 y no en 740 por una cuenta: el titular completo
+   mide 629 px de alto en un telefono, va centrado, y para que su borde
+   superior libre los 75 px de la cabecera hace falta (alto - 629)/2 >= 75,
+   o sea 779 px de pantalla. Entre 740 y 780 se colaba. */
+@media (max-height:800px){
+  /* En una pantalla baja el titular tambien tiene que encoger cuando la
+     ventana es ANCHA: su tamano sale de 7.6vw, asi que en 1280x720 daba
+     97 px y el minimo en px no lo tocaba. El min() le pone un techo en
+     alto de ventana, que es la medida que de verdad falta aqui. */
+  .titular h1{font-size:clamp(32px,min(7.6vw,8.6vh),104px)}
+  .titular p{margin-top:15px;font-size:16px}
+  .viaje .btn{margin-top:18px}
+  .credencial{margin-top:18px;padding-top:12px;gap:5px 14px;font-size:12.5px}
+  .cedulas{margin-top:10px;line-height:1.45}
+}
 
 /* Al llegar a una seccion por enlace, la cabecera fija se comia sus
    primeros 76 px. Va en las secciones y no como scroll-padding-top en el
@@ -699,7 +744,7 @@ html{scroll-behavior:smooth}
   <div class="titular">
     <h1>Cada piel cuenta <em>algo distinto</em></h1>
     <p>Soy dermatóloga pediátrica certificada y atiendo en Culiacán. Elige lo que estás viendo y empezamos por ahí.</p>
-    <a class="btn" href="#entradas">Elegir lo que veo</a>
+    <a class="btn" href="#entradas">Cuéntame tu caso</a>
     <div class="credencial">
       <span>Hice la especialidad en el <b>Hospital Infantil de México Federico Gómez</b></span>
       <span class="sep">·</span>
@@ -707,6 +752,13 @@ html{scroll-behavior:smooth}
       <span class="sep">·</span>
       <span>WhatsApp <b>667 751 2919</b></span>
     </div>
+
+    <p class="cedulas">
+      <b>Dra. Silvia Villaman Lugo</b><span class="sep">·</span>Cédula profesional
+      9532246<span class="sep">·</span>Cédula de especialidad
+      13824021<span class="sep">·</span>Cédula de dermatología pediátrica
+      12820870<span class="sep">·</span>COFEPRIS 2425042002A00132
+    </p>
   </div>
 
   <div class="baja" id="baja" aria-hidden="true">
