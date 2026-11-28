@@ -175,8 +175,10 @@ legibilidad, así que llevan la misma tinta que el párrafo y se distinguen por
 ir a 11 px y sin negrita. Medido así: 5.48.
 
 Aparecen en cuatro sitios —hero, tarjeta de costos, pie y aviso de
-privacidad— y **los cuatro tienen que decir lo mismo**. Hoy no lo hacen del
-todo; está anotado en los pendientes.
+privacidad— y **los cuatro tienen que decir lo mismo**. Los tres primeros ya
+coinciden, prefijo `APC` incluido. Al aviso le falta la tercera cédula; está
+en los pendientes, porque es un documento legal y no se toca por iniciativa
+propia.
 
 **El hero se aprieta en pantallas bajas.** Las cinco líneas de cédulas lo
 empujaron por encima de lo que cabe en un iPhone SE o un 8, de 667 px de alto:
@@ -325,16 +327,13 @@ aparece. Si algún día se reencuadra, respetar ese límite.
 
 Que dependen de la doctora:
 
-- **Cédula: resuelta, salvo el prefijo del COFEPRIS.** Había discrepancia: el
-  flyer decía `138224021` y Doctoralia `13824021`, un dígito menos. El 28 de
-  noviembre de 2026 el cliente pasó la lista buena y coincide con la de
-  Doctoralia, que es la que el sitio ya usaba: profesional `9532246`,
-  especialidad `13824021`, dermatología pediátrica `12820870`, COFEPRIS
-  `2425042002A00132`. **Confirmar el prefijo `APC`:** el cliente dio el
-  número suelto, pero el pie y el aviso de privacidad ya escribían
-  `COFEPRIS APC 2425042002A00132`. El hero se puso igual que esos dos, para
-  que el sitio no se contradiga en un identificador regulatorio, pero la
-  forma buena la tiene que decir ella.
+~~**Cédula: hay discrepancia.**~~ **Resuelta el 28 de noviembre de 2026.** El
+  flyer decía `138224021` y Doctoralia `13824021`, un dígito menos. El cliente
+  pasó la lista buena y coincide con la de Doctoralia, que es la que el sitio
+  ya usaba: profesional `9532246`, especialidad `13824021`, dermatología
+  pediátrica `12820870`, COFEPRIS `APC 2425042002A00132`. El prefijo `APC`
+  también quedó confirmado. Las cuatro claves viven ahora en el hero, en la
+  tarjeta de costos y en el pie, y los tres sitios dicen lo mismo.
 - **El aviso de privacidad no lista la tercera cédula.** Dice
   `Ced. Prof. 9532246 · Ced. Esp. 13824021` y le falta `12820870`, que sí está
   en el hero, en la tarjeta de costos y en el pie. Es un documento legal
