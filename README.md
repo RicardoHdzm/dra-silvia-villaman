@@ -330,11 +330,11 @@ Que dependen de la doctora:
   noviembre de 2026 el cliente pasó la lista buena y coincide con la de
   Doctoralia, que es la que el sitio ya usaba: profesional `9532246`,
   especialidad `13824021`, dermatología pediátrica `12820870`, COFEPRIS
-  `2425042002A00132`. Queda un cabo suelto: el pie de la página escribe el
-  COFEPRIS como `Permiso de publicidad COFEPRIS APC 2425042002A00132` y el
-  hero como `COFEPRIS 2425042002A00132`. Es un identificador regulatorio, así
-  que el prefijo no se quita ni se añade por criterio propio: hay que
-  confirmar cuál es la forma correcta y dejar las dos iguales.
+  `2425042002A00132`. **Confirmar el prefijo `APC`:** el cliente dio el
+  número suelto, pero el pie y el aviso de privacidad ya escribían
+  `COFEPRIS APC 2425042002A00132`. El hero se puso igual que esos dos, para
+  que el sitio no se contradiga en un identificador regulatorio, pero la
+  forma buena la tiene que decir ella.
 - **El aviso de privacidad no lista la tercera cédula.** Dice
   `Ced. Prof. 9532246 · Ced. Esp. 13824021` y le falta `12820870`, que sí está
   en el hero, en la tarjeta de costos y en el pie. Es un documento legal
