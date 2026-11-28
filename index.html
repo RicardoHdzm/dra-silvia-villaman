@@ -222,6 +222,15 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
 /* text-wrap:balance reparte las lineas en vez de llenar la primera y
    dejar lo que sobre en la ultima: sin el, "Sinaloa." se quedaba sola en
    un renglon. Donde no esta soportado, el texto fluye como siempre. */
+/* El nombre, mas claro ademas de mas grueso: sobre el campo oscuro la
+   negrita sola apenas se nota, porque el peso extra se come el contraste
+   que gana. Es la misma pareja que usan la credencial y las cedulas.
+
+   white-space:nowrap para que el nombre no se parta entre dos lineas, que
+   es lo que hacia en el telefono: "Dra. Silvia Villaman" arriba y "Lugo"
+   abajo. Mide unos 210 px y el bloque mas estrecho en el que vive son 248,
+   asi que cabe; si el nombre creciera, habria que medirlo otra vez. */
+.titular .entrada b{color:var(--tinta-clara);font-weight:700;white-space:nowrap}
 .titular .entrada{margin:22px auto 0;max-width:60ch;text-wrap:balance;
   font-size:19px;line-height:1.55;
   color:var(--tinta-media);text-shadow:0 0 16px rgba(var(--velo),.85)}
@@ -834,7 +843,7 @@ html{scroll-behavior:smooth}
 
   <div class="titular">
     <h1>Cada piel cuenta <em>algo distinto</em></h1>
-    <p class="entrada">Soy la Dra. Silvia Villaman Lugo, dermatóloga pediátrica certificada en Culiacán, Sinaloa.</p>
+    <p class="entrada">Soy la <b>Dra. Silvia Villaman Lugo</b>, dermatóloga pediátrica certificada en Culiacán, Sinaloa.</p>
     <a class="btn" href="#entradas">Cuéntame tu caso</a>
     <ul class="cedulas">
       <li><span>Cédula profesional</span>9532246</li>

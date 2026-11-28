@@ -185,8 +185,13 @@ forma:** las columnas no caben de lado y cada una se parte en tres líneas, así
 que por debajo de 620 px cada cédula ocupa un renglón entero con la etiqueta y
 el número en la misma línea. La columna es para cuando hay ancho.
 
-El nombre vive **solo** en el párrafo de entrada ("Soy la Dra. Silvia Villaman
-Lugo…"); antes se repetía encabezando las cédulas. El permiso COFEPRIS salió
+El nombre vive **solo** en el párrafo de entrada ("Soy la **Dra. Silvia
+Villaman Lugo**…"), en negrita y en la tinta clara: sobre el campo oscuro el
+peso extra solo se nota si además sube el contraste. Lleva `white-space:nowrap`
+para que no se parta entre dos líneas, que es lo que hacía en el teléfono
+("Dra. Silvia Villaman" arriba y "Lugo" abajo). Mide unos 199 px y el bloque
+más estrecho en el que vive son 248, así que cabe; si el nombre creciera, hay
+que medirlo otra vez. Antes se repetía encabezando las cédulas. El permiso COFEPRIS salió
 del hero: vive en el pie de la página y en el aviso de privacidad, que es
 donde la publicidad médica lo tiene que llevar. Y el hospital salió del
 hero: lo dice la sección "Sobre mí" justo debajo, la tarjeta de credenciales,
