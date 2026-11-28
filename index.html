@@ -209,11 +209,23 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
   text-shadow:0 0 24px rgba(var(--velo),.70)}
 .titular h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;
   font-weight:400;color:var(--acento);font-size:1.04em}
-.titular p{margin:22px auto 0;max-width:42ch;font-size:19px;line-height:1.55;
+/* Por clase y no por etiqueta. .cedulas es otro <p> del mismo contenedor, y
+   un selector de dos partes como .titular + p pesa mas que .cedulas sola,
+   asi que le pisaba el tamano, el margen, el ancho y la sombra. En el
+   telefono eso hacia que las cedulas salieran a 17 px en vez de a 11. */
+.titular .entrada{margin:22px auto 0;max-width:42ch;font-size:19px;line-height:1.55;
   color:var(--tinta-media);text-shadow:0 0 16px rgba(var(--velo),.85)}
 
-.credencial{margin:30px auto 0;padding-top:18px;max-width:620px;
-  border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;
+/* Los dos bloques de letra pequena del hero: primero las claves, debajo
+   donde se formo y donde atiende. Van al MISMO cuerpo, 13.5 px, que es el
+   que tenia la credencial desde el principio. Son un solo pie de
+   identidad con dos renglones, y darle a uno un tamano distinto lo
+   ordenaba por importancia sin que haya tal orden.
+
+   La raya la lleva el primero de los dos, que ahora es .cedulas: es lo que
+   separa el bloque del boton, y si se queda en el de abajo parte el pie por
+   la mitad. */
+.credencial{margin:10px auto 0;max-width:620px;display:flex;flex-wrap:wrap;
   justify-content:center;gap:8px 18px;font-size:13.5px;color:var(--tinta-media)}
 .credencial b{color:var(--tinta-clara);font-weight:700}
 .credencial .sep{color:rgba(255,255,255,.4)}
@@ -225,15 +237,15 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    de la pagina y en el aviso de privacidad; los tres sitios tienen que
    decir lo mismo.
 
-   El peldano lo da el TAMANO, no el color. Se probo apagarlas a
-   rgba(205,198,224,.68) y el contraste caia a 3.43 sobre el peor caso del
-   campo, por debajo del 4.5 que hace falta. Un dato que la ley obliga a
-   publicar no puede quedarse al borde de la legibilidad, asi que llevan la
-   misma tinta que el resto y se distinguen por ir a 11 px y sin negrita.
+   No se apagan con opacidad. Se probo a rgba(205,198,224,.68) y el
+   contraste caia a 3.43 sobre el peor caso del campo, por debajo del 4.5
+   que hace falta. Un dato que la ley obliga a publicar no puede quedarse al
+   borde de la legibilidad, asi que llevan la misma tinta que el resto.
    Medido asi: 5.48. */
-.cedulas{margin:15px auto 0;max-width:660px;font-size:11px;line-height:1.6;
-  color:var(--tinta-media);letter-spacing:.005em}
-.cedulas b{color:var(--tinta-clara);font-weight:600}
+.cedulas{margin:30px auto 0;padding-top:18px;max-width:660px;
+  border-top:1px solid rgba(255,255,255,.18);
+  font-size:13.5px;line-height:1.6;color:var(--tinta-media)}
+.cedulas b{color:var(--tinta-clara);font-weight:700}
 .cedulas .sep{padding:0 6px;color:rgba(255,255,255,.32)}
 
 /* El boton del hero no es ambar como el resto del sitio: sobre el campo
@@ -292,10 +304,10 @@ html:not(.sobre-noche) .baja svg{animation-play-state:paused}
      97 px y el minimo en px no lo tocaba. El min() le pone un techo en
      alto de ventana, que es la medida que de verdad falta aqui. */
   .titular h1{font-size:clamp(32px,min(7.6vw,8.6vh),104px)}
-  .titular p{margin-top:15px;font-size:16px}
+  .titular .entrada{margin-top:15px;font-size:16px}
   .viaje .btn{margin-top:18px}
-  .credencial{margin-top:18px;padding-top:12px;gap:5px 14px;font-size:12.5px}
-  .cedulas{margin-top:10px;line-height:1.45}
+  .cedulas{margin-top:18px;padding-top:12px;line-height:1.45}
+  .credencial{margin-top:7px;gap:4px 12px}
 }
 
 /* Al llegar a una seccion por enlace, la cabecera fija se comia sus
@@ -435,7 +447,7 @@ body{padding-top:76px}
      cuando solo habia un <nav> en la pagina; al darle uno propio al pie,
      esa regla se lo llevaba por delante en el telefono. */
   header nav{display:none}
-  .titular p{font-size:17px}
+  .titular .entrada{font-size:17px}
   /* Aqui hubo un .baja{display:none}: la senal de bajar chocaba con la
      barra de paradas del recorrido, que ya no existe, asi que la flecha se
      ve tambien en el telefono. Y el atajo al calendario se quito del hero
@@ -743,8 +755,15 @@ html{scroll-behavior:smooth}
 
   <div class="titular">
     <h1>Cada piel cuenta <em>algo distinto</em></h1>
-    <p>Soy dermatóloga pediátrica certificada y atiendo en Culiacán. Elige lo que estás viendo y empezamos por ahí.</p>
+    <p class="entrada">Soy dermatóloga pediátrica certificada y atiendo en Culiacán. Elige lo que estás viendo y empezamos por ahí.</p>
     <a class="btn" href="#entradas">Cuéntame tu caso</a>
+    <p class="cedulas">
+      <b>Dra. Silvia Villaman Lugo</b><span class="sep">·</span>Cédula profesional
+      9532246<span class="sep">·</span>Cédula de especialidad
+      13824021<span class="sep">·</span>Cédula de dermatología pediátrica
+      12820870<span class="sep">·</span>COFEPRIS APC 2425042002A00132
+    </p>
+
     <div class="credencial">
       <span>Hice la especialidad en el <b>Hospital Infantil de México Federico Gómez</b></span>
       <span class="sep">·</span>
@@ -752,13 +771,6 @@ html{scroll-behavior:smooth}
       <span class="sep">·</span>
       <span>WhatsApp <b>667 751 2919</b></span>
     </div>
-
-    <p class="cedulas">
-      <b>Dra. Silvia Villaman Lugo</b><span class="sep">·</span>Cédula profesional
-      9532246<span class="sep">·</span>Cédula de especialidad
-      13824021<span class="sep">·</span>Cédula de dermatología pediátrica
-      12820870<span class="sep">·</span>COFEPRIS APC 2425042002A00132
-    </p>
   </div>
 
   <div class="baja" id="baja" aria-hidden="true">

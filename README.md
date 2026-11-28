@@ -165,41 +165,47 @@ comería el `translateX(-50%)` y la flecha se iría a la derecha; y la animació
 el mismo criterio que apaga el polvo. Con `prefers-reduced-motion` la regla
 general la deja quieta, y quieta se sigue leyendo.
 
-**Las cédulas van en el hero.** Son obligatorias en publicidad médica en
-México, pero no son un argumento: nadie elige dermatóloga por el número. Van
-debajo de la credencial y un peldaño por debajo, y **ese peldaño lo da el
-tamaño, no el color**. Se probaron apagadas a `rgba(205,198,224,.68)` y el
-contraste caía a 3.43 sobre el peor caso del campo, por debajo del 4.5 que hace
-falta. Un dato que la ley obliga a publicar no puede quedarse al borde de la
-legibilidad, así que llevan la misma tinta que el párrafo y se distinguen por
-ir a 11 px y sin negrita. Medido así: 5.48.
+**El hero acaba en un pie de identidad de dos renglones**, los dos al mismo
+cuerpo (13.5 px): arriba las claves —nombre completo, cédula profesional, de
+especialidad, de dermatología pediátrica y COFEPRIS—, abajo dónde se formó,
+dónde atiende y el WhatsApp. Son una sola cosa con dos renglones, así que
+darle a uno un tamaño distinto los ordenaba por importancia sin que haya tal
+orden. La raya la lleva el de arriba, que es lo que separa el bloque del
+botón; en el de abajo partiría el pie por la mitad.
 
-Aparecen en cuatro sitios —hero, tarjeta de costos, pie y aviso de
-privacidad— y **los cuatro tienen que decir lo mismo**. Hoy coinciden, prefijo
-`APC` incluido. Si se toca una, se tocan las cuatro.
+Las cédulas son obligatorias en publicidad médica en México. **No se apagan
+con opacidad:** se probó a `rgba(205,198,224,.68)` y el contraste caía a 3.43
+sobre el peor caso del campo, por debajo del 4.5 que hace falta. Un dato que
+la ley obliga a publicar no puede quedarse al borde de la legibilidad, así que
+llevan la misma tinta que el resto. Medido así: 5.48.
 
-Queda una ambigüedad de redacción, no de datos: los dos pies escriben
-`Ced. Esp. 13824021 · 12820870`, y ese segundo número aparece suelto, sin
-decir que es el de dermatología pediátrica. El hero sí lo dice. Vale la pena
-igualarlos algún día, pero es cambiar texto visible en dos páginas y no se
-hizo sin pedirlo.
+Aparecen en cuatro sitios —hero, tarjeta de costos, pie de `index.html` y
+aviso de privacidad— y **los cuatro tienen que decir lo mismo**. Hoy
+coinciden, prefijo `APC` incluido. Si se toca una, se tocan las cuatro.
 
-**El hero se aprieta en pantallas bajas.** Las cinco líneas de cédulas lo
-empujaron por encima de lo que cabe en un iPhone SE o un 8, de 667 px de alto:
-el titular se metía debajo de la cabecera. Aquí no sobra nada que quitar, así
-que lo que encoge son los huecos y el cuerpo del titular, en un
-`@media (max-height:800px)`.
+**El párrafo de entrada se marca con `.entrada`, no con `p`.** Esto no es
+estilo, es un error que ya pasó: `.cedulas` es otro `<p>` dentro de
+`.titular`, y un selector de dos partes como `.titular p` pesa más que
+`.cedulas` sola, así que le pisaba el tamaño, el margen, el ancho y la sombra
+sin que se viera en la regla de `.cedulas`. En el teléfono las cédulas salían
+a 17 px en vez de al suyo. Dentro de `.titular`, cada cosa por su clase.
+
+**El hero se aprieta en pantallas bajas.** Las líneas que añadieron las
+cédulas lo empujaron por encima de lo que cabe en un iPhone SE o un 8, de
+667 px de alto: el titular se metía debajo de la cabecera. Aquí no sobra nada
+que quitar, así que lo que encoge son los huecos y el cuerpo del titular, en
+un `@media (max-height:800px)`.
 
 Dos cosas de ese bloque que no son evidentes:
 
-- **El corte está en 800 y no en 740.** El titular completo mide 629 px en un
-  teléfono y va centrado, así que para que su borde superior libre los 75 px de
-  la cabecera hace falta `(alto − 629) / 2 ≥ 75`, o sea 779 px de pantalla.
-  Entre 740 y 780 se colaba.
+- **El corte está en 800 y no en 740.** El titular completo mide unos 629 px
+  en un teléfono y va centrado, así que para que su borde superior libre los
+  75 px de la cabecera hace falta `(alto − 629) / 2 ≥ 75`, o sea 779 px de
+  pantalla. Entre 740 y 780 se colaba.
 - **El titular también tiene que encoger cuando la ventana es ancha.** Su
-  tamaño sale de `7.6vw`, así que en 1280×720 daba 97 px y un mínimo en píxeles
-  no lo tocaba: hacía falta `min(7.6vw, 8.6vh)`, que le pone techo en alto de
-  ventana, que es la medida que de verdad falta ahí.
+  tamaño sale de `7.6vw`, así que en 1280×720 daba 97 px y un mínimo en
+  píxeles no lo tocaba: hacía falta `min(7.6vw, 8.6vh)`, que le pone techo en
+  alto de ventana, que es la medida que de verdad falta ahí.
 
 Comprobado sin solapes en 375×667, 375×812, 768×1024, 1280×720, 1440×800 y
 1440×900.
