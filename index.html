@@ -1166,7 +1166,7 @@ html{scroll-behavior:smooth}
         /* cada mota tiene su propio brillo y su propio bamboleo: si todas
            van igual, el conjunto se ve como una rueda girando */
         luz: 0.42 + ((i * 29) % 100) / 100 * 0.58,
-        vaiv: 0.00028 + ((i * 17) % 100) / 100 * 0.00042,
+        vaiv: 0.0009 + ((i * 17) % 100) / 100 * 0.0013,
         fase: (i * 1.7) % 6.2832
       });
     }
@@ -1181,10 +1181,20 @@ html{scroll-behavior:smooth}
     siembra();
   }
 
-  /* Las motas vienen del fondo hacia ti en un ciclo lento. Es lo que da
-     escala al campo: sin algo pequeno y definido, un degradado grande no
-     dice a que distancia esta. */
-  var CICLO = 0.000042;
+  /* Las motas vienen del fondo hacia ti. Es lo que da escala al campo: sin
+     algo pequeno y definido, un degradado grande no dice a que distancia
+     esta.
+
+     CICLO es cuanto avanza una mota por milisegundo, asi que 1/CICLO es lo
+     que tarda en cruzar de atras a delante: aqui unos 6.7 s. Empezo en
+     0.000018 (55 s) y se subio dos veces porque se sentia quieto. No tiene
+     que ver con los fotogramas, que siguen siendo los mismos: lo que
+     cambia es cuanto recorre cada mota en cada uno.
+
+     Subirlo mucho mas rompe el efecto: pasados los ~4 s de travesia las
+     motas dejan de leerse como polvo en suspension y empiezan a leerse
+     como lluvia o como estatica. */
+  var CICLO = 0.00015;
 
   function polvo(t){
     if (!ctx) return;

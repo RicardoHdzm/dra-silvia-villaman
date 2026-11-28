@@ -91,6 +91,14 @@ Encima van tres capas quietas:
   girando en vez de como polvo. El límite no es pintarlas —son arcos de
   canvas, el dibujo más barato que hay— sino que pasadas unas 150 el campo
   empieza a leerse sucio en vez de profundo.
+- La velocidad es `CICLO`: cuánto avanza una mota por milisegundo, así que
+  `1/CICLO` es lo que tarda en cruzar de atrás a delante. Está en **6.7 s**.
+  Empezó en 55 s y se subió dos veces porque se sentía quieto. No tiene nada
+  que ver con los fotogramas, que siguen siendo los mismos: lo que cambia es
+  cuánto recorre cada mota en cada uno. Medido, el paso máximo por cuadro es
+  de 2.9 px, bastante por debajo de donde el movimiento se vería a saltos.
+  Bajar de unos 4 s de travesía rompe el efecto: las motas dejan de leerse
+  como polvo en suspensión y empiezan a leerse como lluvia.
 - `.velo`, un radial oscuro que asienta el texto. Es **más ancho que la
   pantalla** a propósito: una rampa que cambia de pendiente dibuja cantos
   horizontales que se leen como bandas, y así sus bordes caen fuera.
