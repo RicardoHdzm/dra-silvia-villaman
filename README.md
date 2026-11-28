@@ -165,37 +165,54 @@ comería el `translateX(-50%)` y la flecha se iría a la derecha; y la animació
 el mismo criterio que apaga el polvo. Con `prefers-reduced-motion` la regla
 general la deja quieta, y quieta se sigue leyendo.
 
-**El hero acaba en un pie de identidad de dos renglones**, los dos al mismo
-cuerpo (13.5 px): arriba las claves —nombre completo, cédula profesional, de
-especialidad, de dermatología pediátrica y COFEPRIS—, abajo dónde se formó,
-dónde atiende y el WhatsApp. Son una sola cosa con dos renglones, así que
-darle a uno un tamaño distinto los ordenaba por importancia sin que haya tal
-orden. La raya la lleva el de arriba, que es lo que separa el bloque del
-botón; en el de abajo partiría el pie por la mitad.
+**El hero acaba en un pie de identidad de dos partes.** Arriba las cuatro
+claves —cédula profesional, de especialidad, de dermatología pediátrica y
+COFEPRIS—, abajo la dirección y el WhatsApp, cada uno con su icono. La raya
+divisoria la lleva la parte de arriba, que es lo que separa el bloque del
+botón; en la de abajo partiría el pie por la mitad.
+
+**Las claves son columnas con su etiqueta encima, no una frase corrida.**
+Corridas, los cuatro números se leían como un párrafo y había que deletrear
+dónde acababa uno y empezaba el siguiente. En columnas se escanean. **En el
+teléfono cambian de forma:** cuatro columnas no caben de lado y cada una se
+partía en tres líneas —once líneas para cuatro datos—, así que por debajo de
+620 px cada clave ocupa un renglón entero con la etiqueta y el número en la
+misma línea. Cuatro líneas en total. La columna es para cuando hay ancho.
+
+El nombre vive **solo** en el párrafo de entrada ("Soy la Dra. Silvia Villaman
+Lugo…"); antes se repetía encabezando las cédulas. Y el hospital salió del
+hero: lo dice la sección "Sobre mí" justo debajo, la tarjeta de credenciales,
+la meta descripción y el JSON-LD, así que no se pierde.
+
+**Los iconos van en el color del texto que acompañan**, no en el de la marca:
+son una señal de qué cosa es cada dato, no un adorno. El de WhatsApp es el
+mismo trazado que el botón flotante.
 
 Las cédulas son obligatorias en publicidad médica en México. **No se apagan
-con opacidad:** se probó a `rgba(205,198,224,.68)` y el contraste caía a 3.43
-sobre el peor caso del campo, por debajo del 4.5 que hace falta. Un dato que
-la ley obliga a publicar no puede quedarse al borde de la legibilidad, así que
-llevan la misma tinta que el resto. Medido así: 5.48.
+con opacidad** —ni ellas ni sus etiquetas—: se probó a `rgba(205,198,224,.68)`
+y el contraste caía a 3.43 sobre el peor caso del campo, por debajo del 4.5
+que hace falta. Un dato que la ley obliga a publicar no puede quedarse al
+borde de la legibilidad, así que la etiqueta se distingue por cuerpo y
+espaciado, no por transparencia. Medido: 5.48.
 
 Aparecen en cuatro sitios —hero, tarjeta de costos, pie de `index.html` y
 aviso de privacidad— y **los cuatro tienen que decir lo mismo**. Hoy
 coinciden, prefijo `APC` incluido. Si se toca una, se tocan las cuatro.
 
-**El párrafo de entrada se marca con `.entrada`, no con `p`.** Esto no es
-estilo, es un error que ya pasó: `.cedulas` es otro `<p>` dentro de
-`.titular`, y un selector de dos partes como `.titular p` pesa más que
-`.cedulas` sola, así que le pisaba el tamaño, el margen, el ancho y la sombra
-sin que se viera en la regla de `.cedulas`. En el teléfono las cédulas salían
-a 17 px en vez de al suyo. Dentro de `.titular`, cada cosa por su clase.
+**Dos trampas que ya costaron una vez cada una.**
 
-**El hero se aprieta en pantallas bajas.** Las líneas que añadieron las
-cédulas lo empujaron por encima de lo que cabe en un iPhone SE o un 8, de
-667 px de alto: el titular se metía debajo de la cabecera. Aquí no sobra nada
-que quitar, así que lo que encoge son los huecos y el cuerpo del titular, en
-un `@media (max-height:800px)`.
+- **El párrafo de entrada se marca con `.entrada`, no con `p`.** `.cedulas`
+  era otro `<p>` dentro de `.titular`, y un selector de dos partes como
+  `.titular p` pesa más que `.cedulas` sola, así que le pisaba el tamaño, el
+  margen, el ancho y la sombra sin que se viera en su propia regla: en el
+  teléfono salía a 17 px. Dentro de `.titular`, cada cosa por su clase.
+- **El `gap` de un `inline-flex` cae entre TODOS los hijos, texto suelto
+  incluido.** Con `<svg>` + `<b>Pedro María Anaya 2188</b>, Culiacán` dentro
+  del mismo contenedor, el hueco se colaba entre el `<b>` y la coma y salía
+  "…2188 , Culiacán". Por eso cada dato va envuelto en `.dato`: así el
+  contenedor tiene dos hijos y el hueco cae donde debe.
 
+**El hero se aprieta en pantallas bajas**, en un `@media (max-height:800px)`.
 Dos cosas de ese bloque que no son evidentes:
 
 - **El corte está en 800 y no en 740.** El titular completo mide unos 629 px

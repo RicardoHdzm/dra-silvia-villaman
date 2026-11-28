@@ -225,10 +225,14 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    La raya la lleva el primero de los dos, que ahora es .cedulas: es lo que
    separa el bloque del boton, y si se queda en el de abajo parte el pie por
    la mitad. */
-.credencial{margin:10px auto 0;max-width:620px;display:flex;flex-wrap:wrap;
-  justify-content:center;gap:8px 18px;font-size:13.5px;color:var(--tinta-media)}
+.credencial{margin:16px auto 0;max-width:620px;display:flex;flex-wrap:wrap;
+  justify-content:center;gap:8px 22px;font-size:13.5px;color:var(--tinta-media)}
+.credencial > span{display:inline-flex;align-items:center;gap:7px}
 .credencial b{color:var(--tinta-clara);font-weight:700}
-.credencial .sep{color:rgba(255,255,255,.4)}
+/* Los iconos van en el color del texto que acompanan, no en el de la marca:
+   son una senal de que cosa es cada dato, no un adorno. 14 px, que es la
+   altura de la x de 13.5 px mas un poco. */
+.credencial svg{width:14px;height:14px;flex:none;color:var(--tinta-clara)}
 
 /* Los datos de cedula son obligatorios en publicidad medica en Mexico, pero
    no son un argumento: nadie elige dermatologa por el numero. Van debajo de
@@ -242,11 +246,33 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    que hace falta. Un dato que la ley obliga a publicar no puede quedarse al
    borde de la legibilidad, asi que llevan la misma tinta que el resto.
    Medido asi: 5.48. */
-.cedulas{margin:30px auto 0;padding-top:18px;max-width:660px;
+/* Cada clave es una columna con su etiqueta encima, no una frase corrida.
+   Corridas, los cuatro numeros se leian como un parrafo y habia que
+   deletrear donde acababa uno y empezaba el siguiente; en columnas se
+   escanean. El nombre salio de aqui: ya lo dice el parrafo de entrada. */
+.cedulas{margin:30px auto 0;padding-top:18px;max-width:700px;
   border-top:1px solid rgba(255,255,255,.18);
-  font-size:13.5px;line-height:1.6;color:var(--tinta-media)}
-.cedulas b{color:var(--tinta-clara);font-weight:700}
-.cedulas .sep{padding:0 6px;color:rgba(255,255,255,.32)}
+  display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;
+  list-style:none}
+.cedulas li{display:flex;flex-direction:column;align-items:center;gap:3px;
+  max-width:152px;font-size:13.5px;font-weight:700;color:var(--tinta-clara);
+  font-variant-numeric:tabular-nums}
+/* La etiqueta se distingue por cuerpo y espaciado, no por opacidad: bajarle
+   la opacidad la sacaba del minimo de contraste. */
+.cedulas li span{font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;line-height:1.3;color:var(--tinta-media);
+  text-align:center}
+
+/* En un telefono las cuatro columnas no caben de lado y cada una se parte
+   en tres lineas: once lineas para cuatro datos. Aqui cada clave ocupa un
+   renglon entero con la etiqueta y el numero en la misma linea, que son
+   cuatro lineas en total. La columna es para cuando hay ancho. */
+@media (max-width:620px){
+  .cedulas{gap:7px 0}
+  .cedulas li{flex-direction:row;align-items:baseline;justify-content:center;
+    gap:9px;max-width:none;width:100%}
+  .cedulas li span{text-align:right;letter-spacing:.07em}
+}
 
 /* El boton del hero no es ambar como el resto del sitio: sobre el campo
    oscuro, claro con texto oscuro es lo que destaca. */
@@ -306,8 +332,8 @@ html:not(.sobre-noche) .baja svg{animation-play-state:paused}
   .titular h1{font-size:clamp(32px,min(7.6vw,8.6vh),104px)}
   .titular .entrada{margin-top:15px;font-size:16px}
   .viaje .btn{margin-top:18px}
-  .cedulas{margin-top:18px;padding-top:12px;line-height:1.45}
-  .credencial{margin-top:7px;gap:4px 12px}
+  .cedulas{margin-top:18px;padding-top:12px;gap:10px 22px}
+  .credencial{margin-top:12px;gap:6px 16px}
 }
 
 /* Al llegar a una seccion por enlace, la cabecera fija se comia sus
@@ -755,21 +781,24 @@ html{scroll-behavior:smooth}
 
   <div class="titular">
     <h1>Cada piel cuenta <em>algo distinto</em></h1>
-    <p class="entrada">Soy dermatóloga pediátrica certificada y atiendo en Culiacán. Elige lo que estás viendo y empezamos por ahí.</p>
+    <p class="entrada">Soy la Dra. Silvia Villaman Lugo, dermatóloga pediátrica certificada en Culiacán, Sinaloa.</p>
     <a class="btn" href="#entradas">Cuéntame tu caso</a>
-    <p class="cedulas">
-      <b>Dra. Silvia Villaman Lugo</b><span class="sep">·</span>Cédula profesional
-      9532246<span class="sep">·</span>Cédula de especialidad
-      13824021<span class="sep">·</span>Cédula de dermatología pediátrica
-      12820870<span class="sep">·</span>COFEPRIS APC 2425042002A00132
-    </p>
+    <ul class="cedulas">
+      <li><span>Cédula profesional</span>9532246</li>
+      <li><span>Cédula de especialidad</span>13824021</li>
+      <li><span>Cédula de dermatología pediátrica</span>12820870</li>
+      <li><span>COFEPRIS</span>APC 2425042002A00132</li>
+    </ul>
 
     <div class="credencial">
-      <span>Hice la especialidad en el <b>Hospital Infantil de México Federico Gómez</b></span>
-      <span class="sep">·</span>
-      <span><b>Pedro María Anaya 2188</b>, Culiacán</span>
-      <span class="sep">·</span>
-      <span>WhatsApp <b>667 751 2919</b></span>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+        <span class="dato"><b>Pedro María Anaya 2188</b>, Culiacán</span>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+        <span class="dato"><b>667 751 2919</b></span>
+      </span>
     </div>
   </div>
 
