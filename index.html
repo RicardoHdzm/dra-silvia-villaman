@@ -235,14 +235,20 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    La raya la lleva el primero de los dos, que ahora es .cedulas: es lo que
    separa el bloque del boton, y si se queda en el de abajo parte el pie por
    la mitad. */
-.credencial{margin:16px auto 0;max-width:760px;display:flex;flex-wrap:wrap;
+.credencial{margin:26px auto 0;max-width:760px;display:flex;flex-wrap:wrap;
   justify-content:center;gap:8px 26px;font-size:13.5px;color:var(--tinta-media)}
-.credencial > span{display:inline-flex;align-items:center;gap:7px}
+/* El icono va en el flujo del texto, no como hermano flex. Con inline-flex
+   y gap, cuando la direccion se parte en dos lineas —y en un telefono se
+   parte siempre— el icono se quedaba centrado a media altura y lejos del
+   texto, porque el hueco era el gap del flex y no un espacio. Asi se queda
+   pegado a "Consultorio" y la frase se centra sola. */
+.credencial > span{display:inline}
 .credencial b{color:var(--tinta-clara);font-weight:700}
 /* Los iconos van en el color del texto que acompanan, no en el de la marca:
    son una senal de que cosa es cada dato, no un adorno. 14 px, que es la
    altura de la x de 13.5 px mas un poco. */
-.credencial svg{width:14px;height:14px;flex:none;color:var(--tinta-clara)}
+.credencial svg{width:14px;height:14px;display:inline-block;vertical-align:-2px;
+  margin-right:6px;color:var(--tinta-clara)}
 
 /* Los datos de cedula son obligatorios en publicidad medica en Mexico, pero
    no son un argumento: nadie elige dermatologa por el numero. Van debajo de
@@ -264,10 +270,12 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    de privacidad, que es donde la publicidad medica lo tiene que llevar. */
 /* La fila se ve cuadrada por dos cosas a la vez.
 
-   Una, el max-width de cada columna da para que las TRES etiquetas quepan
-   en una sola linea. Estuvo en 230 y "cedula de dermatologia pediatrica"
-   se partia en dos justo por un pelo, asi que esa columna sobresalia por
-   arriba y la fila se veia descuadrada. 300 le sobra.
+   Una, las etiquetas son cortas y parejas, y cada una cabe en una sola
+   linea. Las tres empezaban por "cedula de", y "cedula de dermatologia
+   pediatrica" salia tan larga que esa columna pesaba mas que las otras dos
+   juntas y rompia la fila. Basta con que la primera diga "cedula": las que
+   siguen se leen como lo mismo. El max-width de 300 es el techo, no la
+   medida.
 
    Dos, align-items:flex-end alinea los numeros entre si. Es el seguro por
    si alguna etiqueta vuelve a partirse —una traduccion, un dato nuevo, una
@@ -362,7 +370,7 @@ html:not(.sobre-noche) .baja svg{animation-play-state:paused}
   .titular .entrada{margin-top:15px;font-size:16px}
   .viaje .btn{margin-top:18px}
   .cedulas{margin-top:18px;padding-top:12px;gap:10px 22px}
-  .credencial{margin-top:12px;gap:6px 16px}
+  .credencial{margin-top:18px;gap:6px 16px}
 }
 
 /* Un telefono en horizontal mide unos 380 px de alto. Ahi la cuenta no da
@@ -830,14 +838,14 @@ html{scroll-behavior:smooth}
     <a class="btn" href="#entradas">Cuéntame tu caso</a>
     <ul class="cedulas">
       <li><span>Cédula profesional</span>9532246</li>
-      <li><span>Cédula de especialidad</span>13824021</li>
-      <li><span>Cédula de dermatología pediátrica</span>12820870</li>
+      <li><span>Especialidad</span>13824021</li>
+      <li><span>Dermatología pediátrica</span>12820870</li>
     </ul>
 
     <div class="credencial">
       <span>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
-        <span class="dato"><b>Pedro María Anaya 2188</b>, Culiacán</span>
+        <span class="dato">Consultorio: <b>Pedro María Anaya 2188</b>, Culiacán, Sinaloa.</span>
       </span>
     </div>
   </div>

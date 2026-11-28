@@ -167,9 +167,16 @@ general la deja quieta, y quieta se sigue leyendo.
 
 **El hero acaba en un pie de identidad de dos partes.** Arriba las tres
 cédulas —profesional, de especialidad y de dermatología pediátrica—, abajo la
-dirección con su icono de lugar. La raya divisoria la lleva la parte de
-arriba, que es lo que separa el bloque del botón; en la de abajo partiría el
-pie por la mitad.
+dirección del consultorio con su icono de lugar. La raya divisoria la lleva la
+parte de arriba, que es lo que separa el bloque del botón; en la de abajo
+partiría el pie por la mitad.
+
+**Las etiquetas son cortas y parejas: "Cédula profesional", "Especialidad",
+"Dermatología pediátrica".** Las tres empezaban por "cédula de", y "cédula de
+dermatología pediátrica" salía tan larga que esa columna pesaba más que las
+otras dos juntas y rompía la fila. Basta con que la primera diga "cédula":
+las que siguen se leen como lo mismo. La forma completa sigue escrita en el
+pie de la página y en el aviso de privacidad.
 
 **Son columnas con su etiqueta encima, no una frase corrida.** Corridas, los
 números se leían como un párrafo y había que deletrear dónde acababa uno y
@@ -193,8 +200,13 @@ uno abre el chat y el otro lleva al menú de síntomas. **Si alguna vez se
 vuelve a esconder sobre el hero, hay que devolver el número**, o el hero se
 queda sin ninguna vía directa a WhatsApp.
 
-**El icono va en el color del texto que acompaña**, no en el de la marca: es
-una señal de qué cosa es el dato, no un adorno.
+**El icono va en el flujo del texto, no como hermano flex**, y en el color del
+texto que acompaña, no en el de la marca: es una señal de qué cosa es el dato,
+no un adorno. Con `inline-flex` y `gap`, cuando la dirección se parte en dos
+líneas —y en un teléfono se parte siempre— el icono se quedaba centrado a
+media altura y lejos del texto, porque el hueco era el `gap` del flex y no un
+espacio. En el flujo se queda pegado a "Consultorio" y la frase se centra
+sola.
 
 Las cédulas son obligatorias en publicidad médica en México. **No se apagan
 con opacidad** —ni ellas ni sus etiquetas—: se probó a `rgba(205,198,224,.68)`
@@ -234,10 +246,10 @@ en un renglón. Donde no está soportado, el texto fluye como siempre.
 **La fila de cédulas se ve cuadrada por dos cosas a la vez**, y hacen falta
 las dos:
 
-- El `max-width` de cada columna da para que las **tres** etiquetas quepan en
-  una sola línea. Estuvo en 230 px y "cédula de dermatología pediátrica" se
-  partía en dos justo por un pelo, así que esa columna sobresalía por arriba y
-  la fila se veía descuadrada. 300 le sobra.
+- Las etiquetas caben en una sola línea. Antes no: "cédula de dermatología
+  pediátrica" se partía en dos y esa columna sobresalía por arriba, así que la
+  fila se veía descuadrada. Se arregló acortando el texto, no subiendo el
+  `max-width`; el de 300 px es el techo, no la medida.
 - `align-items:flex-end` alinea los números entre sí. Es el seguro por si
   alguna etiqueta vuelve a partirse —una traducción, un dato nuevo, una
   pantalla más angosta—: alineadas por arriba, su número caería un renglón más
