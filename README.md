@@ -165,22 +165,23 @@ comería el `translateX(-50%)` y la flecha se iría a la derecha; y la animació
 el mismo criterio que apaga el polvo. Con `prefers-reduced-motion` la regla
 general la deja quieta, y quieta se sigue leyendo.
 
-**El hero acaba en un pie de identidad de dos partes.** Arriba las cuatro
-claves —cédula profesional, de especialidad, de dermatología pediátrica y
-COFEPRIS—, abajo la dirección y el WhatsApp, cada uno con su icono. La raya
+**El hero acaba en un pie de identidad de dos partes.** Arriba las tres
+cédulas —profesional, de especialidad y de dermatología pediátrica—, abajo la
+dirección y el WhatsApp, cada uno con su icono. La raya
 divisoria la lleva la parte de arriba, que es lo que separa el bloque del
 botón; en la de abajo partiría el pie por la mitad.
 
-**Las claves son columnas con su etiqueta encima, no una frase corrida.**
-Corridas, los cuatro números se leían como un párrafo y había que deletrear
-dónde acababa uno y empezaba el siguiente. En columnas se escanean. **En el
-teléfono cambian de forma:** cuatro columnas no caben de lado y cada una se
-partía en tres líneas —once líneas para cuatro datos—, así que por debajo de
-620 px cada clave ocupa un renglón entero con la etiqueta y el número en la
-misma línea. Cuatro líneas en total. La columna es para cuando hay ancho.
+**Son columnas con su etiqueta encima, no una frase corrida.** Corridas, los
+números se leían como un párrafo y había que deletrear dónde acababa uno y
+empezaba el siguiente. En columnas se escanean. **En el teléfono cambian de
+forma:** las columnas no caben de lado y cada una se parte en tres líneas, así
+que por debajo de 620 px cada cédula ocupa un renglón entero con la etiqueta y
+el número en la misma línea. La columna es para cuando hay ancho.
 
 El nombre vive **solo** en el párrafo de entrada ("Soy la Dra. Silvia Villaman
-Lugo…"); antes se repetía encabezando las cédulas. Y el hospital salió del
+Lugo…"); antes se repetía encabezando las cédulas. El permiso COFEPRIS salió
+del hero: vive en el pie de la página y en el aviso de privacidad, que es
+donde la publicidad médica lo tiene que llevar. Y el hospital salió del
 hero: lo dice la sección "Sobre mí" justo debajo, la tarjeta de credenciales,
 la meta descripción y el JSON-LD, así que no se pierde.
 
@@ -195,9 +196,10 @@ que hace falta. Un dato que la ley obliga a publicar no puede quedarse al
 borde de la legibilidad, así que la etiqueta se distingue por cuerpo y
 espaciado, no por transparencia. Medido: 5.48.
 
-Aparecen en cuatro sitios —hero, tarjeta de costos, pie de `index.html` y
-aviso de privacidad— y **los cuatro tienen que decir lo mismo**. Hoy
-coinciden, prefijo `APC` incluido. Si se toca una, se tocan las cuatro.
+Las cédulas aparecen en cuatro sitios —hero, tarjeta de costos, pie de
+`index.html` y aviso de privacidad— y **los cuatro tienen que decir lo
+mismo**. Hoy coinciden. El COFEPRIS, con su prefijo `APC`, está en los dos
+pies. Si se toca un dato, se tocan todas sus copias.
 
 **Dos trampas que ya costaron una vez cada una.**
 
