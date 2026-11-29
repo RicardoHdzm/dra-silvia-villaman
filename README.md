@@ -658,7 +658,15 @@ guía de marca pide; queda la silueta del icono, que es bastante distintiva.
 **La barra de desplazamiento también es del sitio.** El riel (`--riel`) es un
 lavanda a 1.16 del fondo: se lee como un surco, no como una franja. El dedo es
 `--lav`, que sobre ese riel da 3.29, justo por encima del 3:1 que pide un
-gráfico que comunica algo, y al pasar el puntero sube a `--lav-deep`, 5.27.
+gráfico que comunica algo.
+
+**Mide 15 px, con una pastilla de 9**, y al pasar el puntero **se oscurece
+un poco, no crece**: a `#6A5DB2` (4.27) encima, y a `--lav-deep` (5.27) al
+arrastrarla. Fue de 12 px con pastilla de 6, y el hover saltaba directo a
+`--lav-deep`. Si en algún navegador se ve crecer al pasar el ratón, no es este
+CSS sino la barra superpuesta del sistema (Firefox en Windows 11, Edge con
+barras Fluent), que la página no puede apagar. En Firefox el ancho va en
+`auto` y no en `thin`, porque ahí no hay ancho en píxeles.
 
 Dos cosas que no son obvias y que costaron una medición:
 
