@@ -641,7 +641,7 @@ que abre cinco opciones; al tocar una, todo el sitio cambia en el momento.
 | Lavanda (la actual) | `#241B47` | `#7E6FC4` | `#F5F1FB` | `#E2A13C` |
 | Salvia | `#0B2B1F` | `#588B70` | `#EEF5F3` | `#F39367` |
 | Turquesa | `#002838` | `#108DA4` | `#EDF4FB` | `#F59071` |
-| Rosa empolvado | `#351A27` | `#A36B80` | `#F8F1F2` | `#DDA34D` |
+| Rosa | `#351A27` | `#A36B80` | `#F8F1F2` | `#DDA34D` |
 | Arena | `#312012` | `#9C7459` | `#F6F3EF` | `#D6A74A` |
 
 **La elegida se guarda** (localStorage), así que sigue puesta al recargar y al

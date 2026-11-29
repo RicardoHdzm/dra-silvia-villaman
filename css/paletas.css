@@ -92,7 +92,7 @@ html[data-paleta="turquesa"]{
   --velo:0,20,31;
 }
 
-/* Rosa empolvado. Rosa suave y ciruela con dorado: cercana y cálida. */
+/* Rosa. Rosa suave y ciruela con dorado: cercana y cálida. */
 html[data-paleta="rosa"]{
   --ink-rgb:60,41,62;
   --ink-2-rgb:97,74,93;

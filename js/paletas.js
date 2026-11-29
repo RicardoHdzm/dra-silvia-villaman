@@ -14,7 +14,7 @@
     {id:'lavanda',  nombre:'Lavanda', muestras:['#241B47','#7E6FC4','#F5F1FB','#E2A13C']},
     {id:'salvia',   nombre:'Salvia', muestras:['#0B2B1F','#588B70','#EEF5F3','#F39367']},
     {id:'turquesa', nombre:'Turquesa', muestras:['#002838','#108DA4','#EDF4FB','#F59071']},
-    {id:'rosa',     nombre:'Rosa empolvado', muestras:['#351A27','#A36B80','#F8F1F2','#DDA34D']},
+    {id:'rosa',     nombre:'Rosa', muestras:['#351A27','#A36B80','#F8F1F2','#DDA34D']},
     {id:'arena',    nombre:'Arena', muestras:['#312012','#9C7459','#F6F3EF','#D6A74A']}
   ];
   var raiz = document.documentElement;
