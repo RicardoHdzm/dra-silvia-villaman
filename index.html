@@ -154,23 +154,24 @@ setTimeout(function(){ document.documentElement.className += " listo"; }, 1200);
    sentia flojo: el titular esta centrado y no tiene nada contra que
    compararse, asi que 7px de deriva no se leen; lo que de verdad se ve es
    el cruce de los dos campos, porque al ir en sentidos contrarios cambia
-   el color donde se solapan. Asi que el movimiento se fue al fondo (26 y
-   -38) y se le quito al texto (5). De paso eso aleja el unico sitio donde
+   el color donde se solapan. Asi que el movimiento se fue al fondo y se le
+   quito al texto (5). El fondo subio en dos pasos: 26 / -38, y luego
+   34 / -50, que es el actual. De paso eso aleja el unico sitio donde
    el movimiento estorba, que es el boton moviendose mientras vas a
    pulsarlo: 5px son muy menos que su relleno, y el suavizado lo deja
    quieto en cuanto el raton se para.
 
    Los campos se dibujan mas grandes que la pantalla (120% con -10%, y 160%
    con -30%) justo para que esto quepa: a 1280 el de atras tiene 128px de
-   margen a cada lado y gasta 41 en el vaiven mas 26 aqui. Si algun dia se
+   margen a cada lado y gasta 41 en el vaiven mas 34 aqui. Si algun dia se
    suben estas cifras, hay que volver a hacer esa cuenta o apareceran los
    bordes.
 
    --mx y --my las escribe el JS sobre .viaje, no sobre :root: asi el
    recalculo de estilo que provoca cada cuadro se queda en el hero y no
    recorre la pagina entera. El valor por defecto (0) si vive en :root. */
-.campo{translate:calc(var(--mx) * 26px) calc(var(--my) * 18px)}
-.campo.b{translate:calc(var(--mx) * -38px) calc(var(--my) * -25px)}
+.campo{translate:calc(var(--mx) * 34px) calc(var(--my) * 24px)}
+.campo.b{translate:calc(var(--mx) * -50px) calc(var(--my) * -33px)}
 .titular{translate:calc(var(--mx) * 5px) calc(var(--my) * 3.5px)}
 @media (prefers-reduced-motion:reduce){
   .campo,.campo.b,.titular{translate:none}

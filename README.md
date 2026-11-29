@@ -316,8 +316,8 @@ no está escondida detrás de nada.
 
 ### El hero sigue al puntero
 
-Tres capas a distinto paso: el campo de atrás se mueve 26px con el ratón, el
-de delante 38px **al revés**, y el titular 5px a favor. Lo que se lee como
+Tres capas a distinto paso: el campo de atrás se mueve 34px con el ratón, el
+de delante 50px **al revés**, y el titular 5px a favor. Lo que se lee como
 profundidad es la diferencia; si las tres fueran igual se vería una estampa
 deslizándose entera.
 
@@ -326,8 +326,9 @@ sentía flojo. El titular está centrado y no tiene nada contra qué
 compararse, así que 7px de deriva no se leen; lo que de verdad se ve es el
 cruce de los dos campos, porque al ir en sentidos contrarios cambia el color
 donde se solapan. Así que el movimiento se fue al fondo y se le quitó al
-texto. El suavizado bajó a la vez de 0.07 a 0.05 para que la inercia se
-note más.
+texto, en dos pasos: primero 26 / −38 / 5, y después el fondo otra vez
+hasta 34 / −50. El suavizado bajó en el primero de 0.07 a 0.05 para que la
+inercia se note más.
 
 - **Va en `translate`, no dentro de `transform`.** Los dos campos ya tienen
   una animación sobre `transform` (`vaivén` y `deriva`), y una animación se
@@ -368,7 +369,8 @@ eso.
 **Los campos se dibujan más grandes que la pantalla para que esto quepa**
 (120 % con −10 %, y 160 % con −30 %). Medido con el ratón en cada esquina y
 el vaivén congelado en cada extremo: a 1280×860 el campo de atrás sobra al
-menos 66px por cada lado, y a 800×500 al menos 33. En el teléfono no corre.
+menos 60px por cada lado, y a 800×500 al menos 27 (con el reparto anterior
+eran 66 y 33). El lado más justo es el de abajo. En el teléfono no corre.
 **Si se suben estas cifras hay que repetir esa medición**, o aparecerá una
 franja clara en el borde, que es el fondo de la página asomando.
 
