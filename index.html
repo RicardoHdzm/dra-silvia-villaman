@@ -43,6 +43,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>
 document.documentElement.className += " js";
+/* La cabecera nace en su estado 1 (transparente sobre el hero) y no en la
+   barra clara. Si se esperaba al script del hero, sobre-noche llegaba tarde
+   -lo pone un IntersectionObserver, que responde despues del primer
+   pintado- y en cada carga se veia la barra clara un instante y luego se
+   desvanecia. Aqui, antes de pintar nada, se da por hecho lo normal: que
+   la pagina abre arriba del todo. Si llega con un #ancla no se supone
+   nada, y en cualquier otro caso el script del hero lo corrige en cuanto
+   corre. */
+if (!location.hash) document.documentElement.className += " sobre-noche arriba";
 /* pase lo que pase con las animaciones, el hero se ve */
 setTimeout(function(){ document.documentElement.className += " listo"; }, 1200);
 </script>
@@ -771,7 +780,7 @@ section{position:relative;padding:94px 0}
     <div class="credencial">
       <span>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
-        <span class="dato">Consultorio: <b>Pedro María Anaya 2188</b>, Culiacán, Sinaloa.</span>
+        <span class="dato"><b>Consultorio:</b> Pedro María Anaya 2188, Culiacán, Sinaloa.</span>
       </span>
     </div>
   </div>
