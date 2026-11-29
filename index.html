@@ -747,7 +747,16 @@ section{position:relative;padding:94px 0}
 /* opiniones */
 .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .op{background:rgba(255,255,255,.72);border:1px solid rgba(27,47,87,.08);border-radius:18px;
-  padding:20px 22px;box-shadow:0 10px 30px rgba(27,47,87,.05)}
+  padding:20px 22px;box-shadow:0 10px 30px rgba(27,47,87,.05);
+  transition:transform .25s ease, box-shadow .25s ease,
+             border-color .25s ease, background-color .25s ease}
+/* La tarjeta no es un enlace, asi que esto no promete que se pueda pulsar:
+   se levanta un poco y la sombra se abre, el mismo gesto que ya hacen el
+   boton y los iconos de redes. Solo transform y sombra, que es lo que el
+   compositor resuelve sin volver a maquetar. */
+.op:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(27,47,87,.1);
+  border-color:rgba(126,111,196,.38);background:rgba(255,255,255,.92)}
+@media (prefers-reduced-motion:reduce){ .op:hover{transform:none} }
 .op-top{display:flex;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}
 .op-ini{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
   background:rgba(126,111,196,.16);color:var(--lav-deep);font-weight:800;font-size:13px}
@@ -769,10 +778,15 @@ section{position:relative;padding:94px 0}
 .faq summary{list-style:none;cursor:pointer;padding:20px 52px 20px 0;position:relative;
   font-size:17px;font-weight:700;letter-spacing:-.018em}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:10px;margin-top:-7px;
-  border-right:2px solid var(--lav);border-bottom:2px solid var(--lav);
-  transform:rotate(45deg);transition:transform .25s ease}
-.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
+/* Un mas que se vuelve un menos. Son dos barras cruzadas: la horizontal
+   siempre esta, y la vertical gira hasta tumbarse encima de ella, asi que
+   el cambio se anima solo con transform. La flecha de antes decia 'hay algo
+   mas abajo'; el mas dice 'esto se abre', que es lo que hace. */
+.faq summary::before,.faq summary::after{content:"";position:absolute;right:12px;top:50%;
+  width:14px;height:2px;margin-top:-1px;background:var(--lav);border-radius:2px;
+  transition:transform .25s ease}
+.faq summary::after{transform:rotate(90deg)}
+.faq details[open] summary::after{transform:rotate(0deg)}
 .faq .ans{margin:0;padding:0 56px 22px 0;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:72ch}
 
 /* donde */

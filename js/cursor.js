@@ -34,11 +34,24 @@
   document.body.appendChild(punto);
   raiz.classList.add('cursor-propio');
 
-  /* La altura de la cabecera. Sale de body{padding-top:76px}: por debajo
-     de esa linea, mientras haya hero, el fondo es morado; por encima es la
-     barra clara, salvo arriba del todo, donde la barra es transparente y
-     lo que hay detras vuelve a ser el hero. */
+  /* La altura de la cabecera, de body{padding-top:76px}. */
   var CABECERA = 76;
+
+  /* Donde acaba el hero, en coordenadas del documento. Se mide al cargar y
+     al cambiar el tamano de la ventana, NUNCA en el movimiento del raton:
+     un getBoundingClientRect() por cada pointermove obliga a rehacer la
+     maquetacion en medio del evento. El desplazamiento se guarda en el
+     oyente de scroll por lo mismo. En el aviso no hay hero, asi que esto
+     queda en 0 y el cursor va siempre oscuro, que es lo correcto. */
+  var hero = document.querySelector('.viaje');
+  var finHero = 0, desp = window.scrollY || 0;
+  function mideHero(){
+    desp = window.scrollY || 0;
+    finHero = hero ? hero.getBoundingClientRect().bottom + desp : 0;
+  }
+  mideHero();
+  addEventListener('load', mideHero);
+  var tm; addEventListener('resize', function(){ clearTimeout(tm); tm = setTimeout(mideHero, 150); });
 
   var x = 0, y = 0;          /* donde esta el raton */
   var ax = 0, ay = 0;        /* donde va el aro */
@@ -71,16 +84,23 @@
     anima();
   }, { passive: true });
 
-  /* Claro u oscuro segun lo que tenga debajo. El hero es morado oscuro y
-     el resto de la pagina es casi blanco, asi que un solo color
-     desaparece en una de las dos mitades. Las clases que dicen donde
-     estamos ya las lleva el script del hero: sobre-noche mientras queda
-     hero debajo de la cabecera, arriba mientras no se ha desplazado nada.
-     Leer classList no toca el DOM de verdad, no hay coste. */
+  /* Claro u oscuro segun lo que tenga JUSTO debajo. El hero es morado
+     oscuro y el resto de la pagina es casi blanco, asi que un solo color
+     desaparece en una de las dos mitades.
+
+     Esto se decidia con la clase sobre-noche, y estaba mal: esa clase dice
+     que queda hero debajo de la cabecera, no que el raton este encima del
+     hero. Con el hero a medio salir, el cursor seguia blanco sobre la
+     seccion clara de abajo. Ahora se compara la posicion del raton en el
+     documento contra donde acaba el hero, que es la pregunta de verdad.
+
+     La excepcion es la barra: sus 76 px son claros aunque haya hero
+     detras, salvo arriba del todo, donde la barra es transparente y lo que
+     se ve es el hero. */
   var claroAhora = null;
   function claridad(){
-    var hero = raiz.classList.contains('sobre-noche');
-    var claro = hero && (raiz.classList.contains('arriba') || y > CABECERA);
+    var sobreBarra = y < CABECERA && !raiz.classList.contains('arriba');
+    var claro = !sobreBarra && (y + desp) < finHero;
     if (claro === claroAhora) return;
     claroAhora = claro;
     aro.classList.toggle('claro', claro);
@@ -116,5 +136,5 @@
 
   /* Si el hero cambia de estado sin que el raton se mueva (por el scroll),
      el color hay que revisarlo igual. */
-  addEventListener('scroll', function(){ if (vivo) claridad(); }, { passive: true });
+  addEventListener('scroll', function(){ desp = window.scrollY || 0; if (vivo) claridad(); }, { passive: true });
 })();

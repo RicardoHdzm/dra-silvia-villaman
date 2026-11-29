@@ -648,11 +648,19 @@ Lo demás que no es obvio:
 - **Crece con `scale`, no con `width`.** Cambiar el ancho recalcularía la
   maquetación en cada cuadro de la transición; `scale` lo resuelve el
   compositor.
-- **Dos colores porque hay dos fondos.** El hero es morado oscuro y el resto
-  es casi blanco. Cuál toca no se puede decidir solo con "¿estoy sobre el
-  hero?": desde que la cabecera es clara, sus primeros 76 px son claros aunque
-  haya hero debajo. La regla es `sobre-noche && (arriba || y > 76)`, y las dos
-  clases ya las mantiene el script del hero.
+- **Dos colores porque hay dos fondos**, y se eligen por geometría, no por
+  clase. La primera versión miraba `sobre-noche`, y estaba mal: esa clase dice
+  que queda hero *debajo de la cabecera*, no que el ratón esté encima del
+  hero. Con el hero a medio salir, el cursor seguía blanco sobre la sección
+  clara de abajo. Ahora se compara la posición del ratón en el documento
+  (`y + desplazamiento`) contra dónde acaba el hero, que es la pregunta de
+  verdad. La única excepción es la barra: sus 76 px son claros aunque haya
+  hero detrás, salvo arriba del todo, donde es transparente.
+- **Dónde acaba el hero se mide al cargar y al cambiar el tamaño, nunca en el
+  movimiento.** Un `getBoundingClientRect()` por cada `pointermove` obliga a
+  rehacer la maquetación en medio del evento; el desplazamiento se guarda en
+  el oyente de `scroll` por lo mismo. En el aviso no hay hero, así que queda
+  en 0 y el cursor va siempre oscuro, que es lo correcto.
 - **`cursor:none` lleva `!important`,** y es de los pocos sitios donde está
   justificado: es una orden global que tiene que poder con las cinco reglas
   sueltas que declaran `cursor:pointer` y las dos que declaran `not-allowed`,
@@ -673,6 +681,15 @@ aro solo corre mientras le falta distancia por recorrer y se para solo.
 Hubo antes una versión con `cursor:url()` y dos SVG —flecha y punto—, sin JS
 y sin retraso. Se cambió por esta a petición. Si alguna vez pesa más la
 precisión que el gesto, está en el historial.
+
+**Las preguntas abren con un `+` que se vuelve `−`.** Son dos barras
+cruzadas: la horizontal siempre está y la vertical gira hasta tumbarse encima,
+así que el cambio se anima solo con `transform`. Antes era una flecha, que
+dice "hay algo más abajo"; el `+` dice "esto se abre", que es lo que hace.
+
+**Las tarjetas de opiniones se levantan 4 px al pasar el ratón.** No son
+enlaces, así que el gesto no promete que se puedan pulsar: es el mismo que ya
+hacen el botón y los iconos de redes. Solo `transform` y sombra.
 
 ## Una trampa del CSS que ya costó una vez
 
