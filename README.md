@@ -11,8 +11,8 @@ Las únicas peticiones externas son las fuentes de Google (Plus Jakarta Sans e I
 index.html                 home completa: el hero y sus secciones
 aviso-de-privacidad.html   borrador, pendiente de revisión legal
 css/  style.css       el cromo que comparten las dos páginas: tokens, base,
-                      barra de desplazamiento, atmósfera, cabecera, pie y
-                      cursor. Se enlaza ANTES del <style> de cada página
+                      atmósfera, cabecera, pie y cursor. Se enlaza ANTES
+                      del <style> de cada página
 js/   cursor.js       el cursor propio, también compartido
 favicon.svg
 robots.txt
@@ -444,6 +444,19 @@ Para no volver a recorrerlos sin querer:
   pesa cero y mide 9.76:1 de contraste, pero se decidió quedarse con el fondo
   liso. La rama queda por si se retoma con una macro real de piel.
 
+- **Barra de desplazamiento personalizada** (riel lavanda casi del color del
+  fondo, pastilla en `--lav` que se oscurecía al pasar el ratón). Se quitó
+  porque en el Chrome y el Edge donde se revisó se veía la barra nativa de
+  Windows 11, que crece al pasar el ratón, en lugar del dibujo propio, y no se
+  pudo reproducir en otro Chromium para saber por qué. Dos cosas que conviene
+  saber antes de volver a intentarlo: desde la 121, Chrome deja de usar
+  `::-webkit-scrollbar` en cuanto la página declara `scrollbar-color` o
+  `scrollbar-width`; y Firefox anunció que va a reconocer `::-webkit-scrollbar`,
+  con lo que separar la versión de Firefox con
+  `@supports not selector(::-webkit-scrollbar)` deja de funcionar. La única
+  forma de que se vea igual en todos es dibujarla con JS. Completa en el
+  historial hasta `4b953b5`.
+
 ## Una sola hoja para el cromo
 
 Hasta aquí, las dos páginas llevaban el cromo copiado en su propio `<style>`,
@@ -616,7 +629,6 @@ número lo que decide si un tono se puede usar para texto o no.
 | Ámbar de relleno | `#E2A13C` / `#C9871F` | con texto navy encima: 5.91 |
 | Ámbar de dibujo | `#B9791A` | 3.24 |
 | Pie | `#241B47` | cuerpo 10.55, apagado 5.42 |
-| Riel de la barra (`--riel`) | `#E6E0F2` | 1.16 sobre el fondo; el dedo encima, 3.29 |
 
 Tres cosas que no son obvias y que ya costaron una vez:
 
@@ -654,34 +666,6 @@ sobre la página pero 2.34 sobre el hero, donde casi desaparecería; el verde
 daba 1.78 sobre la página. El icono blanco sobre el lavanda mide 4.24. A
 cambio se pierde el verde de WhatsApp, que se reconoce al vuelo y es lo que su
 guía de marca pide; queda la silueta del icono, que es bastante distintiva.
-
-**La barra de desplazamiento también es del sitio.** El riel (`--riel`) es un
-lavanda a 1.16 del fondo: se lee como un surco, no como una franja. El dedo es
-`--lav`, que sobre ese riel da 3.29, justo por encima del 3:1 que pide un
-gráfico que comunica algo.
-
-**Mide 15 px, con una pastilla de 9**, y al pasar el puntero **se oscurece
-un poco, no crece**: a `#6A5DB2` (4.27) encima, y a `--lav-deep` (5.27) al
-arrastrarla. Fue de 12 px con pastilla de 6, y el hover saltaba directo a
-`--lav-deep`. Si en algún navegador se ve crecer al pasar el ratón, no es este
-CSS sino la barra superpuesta del sistema (Firefox en Windows 11, Edge con
-barras Fluent), que la página no puede apagar. En Firefox el ancho va en
-`auto` y no en `thin`, porque ahí no hay ancho en píxeles.
-
-Dos cosas que no son obvias y que costaron una medición:
-
-- **Chrome apaga `::-webkit-scrollbar` en cuanto la página declara
-  `scrollbar-color` o `scrollbar-width`** (desde la 121). Con las dos sintaxis
-  sueltas la barra salía de 10px, la del `thin` estándar, sin pastilla ni
-  margen. Por eso la pareja estándar vive dentro de
-  `@supports not selector(::-webkit-scrollbar)`, que solo falla en Firefox, que
-  es el único navegador que la necesita. **No sacarla de ahí.**
-- **Los `::-webkit-scrollbar` van dentro de `@media (pointer:fine)`.** En un
-  teléfono la barra es una superposición que aparece y se va sola; darle un
-  ancho la convierte en una barra fija que come pantalla. Medido: en 375×812 el
-  ancho de la barra es 0.
-
-El bloque vive en `css/style.css`, como el resto del cromo.
 
 **El cursor del sitio es un punto y un aro**, al estilo del de
 [jrhm.studio](https://jrhm.studio): el punto va exacto donde está el ratón y

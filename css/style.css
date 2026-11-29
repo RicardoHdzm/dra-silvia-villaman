@@ -1,10 +1,10 @@
 /* css/style.css — el cromo que comparten las paginas del sitio.
 
    Aqui vive todo lo que index.html y aviso-de-privacidad.html tenian
-   copiado: los tokens, la base, la barra de desplazamiento, la atmosfera
-   de fondo, la cabecera, el pie y el aspecto del cursor. Cada pagina
-   conserva en su propio <style> solo lo que es suyo: la portada, el hero y
-   sus secciones; el aviso, la columna de lectura.
+   copiado: los tokens, la base, la atmosfera de fondo, la cabecera, el
+   pie y el aspecto del cursor. Cada pagina conserva en su propio <style>
+   solo lo que es suyo: la portada, el hero y sus secciones; el aviso, la
+   columna de lectura.
 
    Estuvo copiado mientras el sitio tuvo dos paginas y ningun paso de
    compilacion, y eso ya costo: --dim se cambio en la portada y el aviso se
@@ -53,7 +53,6 @@
   --mx:0;        /* puntero: -1 izquierda, 1 derecha */
   --my:0;        /* puntero: -1 arriba, 1 abajo */
   --max:1240px;
-  --riel:#E6E0F2;  /* riel de la barra de desplazamiento */
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -66,64 +65,6 @@ body{
 }
 a{color:inherit;text-decoration:none}
 .wrap{width:min(100% - 48px,var(--max));margin-inline:auto}
-/* ---------- la barra de desplazamiento ---------- */
-/* Dos sintaxis para lo mismo, y ninguna cubre a los dos navegadores:
-   scrollbar-width y scrollbar-color son las estandar (Firefox, y Chrome
-   desde la 121); los pseudoelementos ::-webkit-scrollbar son los que
-   entienden Safari y el Chrome anterior. Van las dos.
-
-   Lo de las dos sintaxis tiene una trampa que hay que respetar: desde la
-   version 121, Chrome apaga el dibujo de ::-webkit-scrollbar en cuanto la
-   pagina declara scrollbar-color o scrollbar-width, y se queda con la
-   version estandar, que es mas basta —sin pastilla redondeada ni margen.
-   Medido aqui: con las dos sueltas la barra salia de 10px, la del "thin",
-   no de los 12 del dibujo. Por eso la pareja estandar va detras de una
-   consulta que solo falla en Firefox, que es el unico que la necesita.
-
-   Todo va colgado de html, no suelto: una regla ::-webkit-scrollbar sin
-   selector delante pinta TODO lo que se desplace dentro de la pagina. Hoy
-   no hay ninguna caja con overflow, pero el dia que la haya conviene que
-   se quede con su barra nativa, que en una caja chica se ve mejor.
-
-   El riel es un lavanda casi igual al fondo —1.16 de contraste, se lee
-   como un surco y no como una franja— y el dedo es --lav, que sobre ese
-   riel da 3.29: un grafico que comunica algo pide 3:1.
-
-   Al pasar el puntero se oscurece un poco, a #6A5DB2 (4.27), y al
-   arrastrarla del todo, a --lav-deep (5.27). Antes el hover saltaba
-   directo a --lav-deep, y se leia mas como un cambio de estado que como
-   "esto se puede agarrar". Lo que NO hace es crecer: el tamano es el
-   mismo en reposo, encima y arrastrando. Si en algun navegador se ve
-   crecer, no es este CSS sino la barra superpuesta del sistema (Firefox
-   en Windows 11, Edge con barras Fluent), que no se puede apagar desde
-   la pagina.
-
-   El borde de 3px transparente con background-clip:padding-box es lo que
-   afina el dedo a una pastilla de 9px dentro de un area de 15px para
-   agarrarlo, y al ser transparente deja ver la linea del riel por debajo
-   en vez de cortarla. Fue de 6 en 12 hasta que se pidio un poco mas
-   gruesa.
-
-   Los webkit van dentro de pointer:fine a proposito: en un telefono la
-   barra es una superposicion que aparece y se va sola, y darle un ancho la
-   convierte en una barra permanente que come pantalla. */
-@supports not selector(::-webkit-scrollbar){
-  /* auto y no thin: Firefox no acepta un ancho en pixeles, solo thin o
-     auto, y la barra se pidio mas gruesa. El oscurecido al pasar el
-     puntero lo pone Firefox solo, a partir de scrollbar-color. */
-  html{scrollbar-width:auto;scrollbar-color:var(--lav) var(--riel)}
-}
-@media (pointer:fine){
-  html::-webkit-scrollbar{width:15px}
-  html::-webkit-scrollbar-track{background:var(--riel);
-    box-shadow:inset 1px 0 0 var(--line)}
-  html::-webkit-scrollbar-thumb{background:var(--lav);border-radius:999px;
-    border:3px solid transparent;background-clip:padding-box}
-  html::-webkit-scrollbar-thumb:hover{background:#6A5DB2}
-  html::-webkit-scrollbar-thumb:active{background:var(--lav-deep)}
-  html::-webkit-scrollbar-button{display:none;width:0;height:0}
-}
-
 /* ---------- atmosfera ---------- */
 /* Fondo de toda la pagina. Era un elemento fijo con tres circulos de 62vw
    y filter:blur(70px) encima, mas un grano en mix-blend-mode. Estaticos,
