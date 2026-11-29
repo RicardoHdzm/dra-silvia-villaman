@@ -71,8 +71,6 @@
     return b;
   });
   panel.appendChild(lista);
-  panel.appendChild(el('p', 'paletas-nota',
-    'Vista previa para elegir colores. La que elijas se queda puesta al recargar, y la dirección de la página la lleva para compartirla.'));
 
   caja.appendChild(panel);
   caja.appendChild(boton);
