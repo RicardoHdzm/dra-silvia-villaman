@@ -225,52 +225,59 @@ footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
   main{padding:44px 0 72px}
 }
 
+
 /* ---------- el cursor ---------- */
-/* Dos avisos antes de tocar nada aqui.
+/* Un punto que va exacto donde esta el raton y un aro de 34px que llega un
+   poco despues. Los dibuja y los mueve js/cursor.js; aqui esta solo su
+   aspecto.
 
-   Uno: este bloque va AL FINAL de la hoja. Hay cinco reglas repartidas que
-   ya declaran cursor:pointer —.btn, .cal-nav, .day, .chip, .slot— y a
-   igual peso gana la ultima.
+   El cursor nativo se oculta con !important y es de los pocos sitios donde
+   esta justificado: es una orden global que tiene que poder con las cinco
+   reglas sueltas que declaran cursor:pointer (.btn, .cal-nav, .day, .chip,
+   .slot) y con las dos que declaran not-allowed, y ninguna combinacion de
+   especificidad razonable las cubre todas sin romper algo.
 
-   Dos: la lista de lo pulsable se cuelga de "html body" a proposito, para
-   pesar (0,1,2). No es adorno. Por debajo de (0,1,1) pierde contra
-   ".faq summary"; a partir de (0,2,0) le ganaria a ".cal-nav:disabled" y a
-   ".day:disabled", y entonces un dia apagado del calendario dejaria de
-   decir not-allowed, que es justo lo que explica por que no se puede
-   pulsar. El hueco entre esos dos numeros es donde tiene que vivir.
-   El :is() pesa (0,1,0) por [role="button"], que es su argumento mas
-   fuerte, y eso es lo que sube a la etiqueta "a" suelta hasta poder con
-   ".btn".
+   La clase cursor-propio la pone el JS, no esta en el marcado: si el
+   script no llega a ejecutarse la pagina se queda con el cursor del
+   sistema en vez de quedarse sin ninguno.
 
-   Dos dibujos y nada de JS. Un cursor hecho con un div que persigue al
-   puntero siempre va un cuadro por detras del de verdad, y en una pagina
-   donde se llena un formulario eso no se lee como estilo sino como
-   lentitud. Con cursor:url() lo dibuja el sistema: cae exactamente donde
-   esta el raton.
+   Los campos de texto conservan su barra en I a proposito. Es la unica
+   excepcion y vale la pena: la barra dice donde va a caer lo que escribas,
+   y en esta pagina se llena un formulario.
 
-   La flecha es blanca con el contorno en --ink, no lavanda. El hero es
-   morado oscuro y el resto de la pagina es casi blanco: un relleno de un
-   solo color, el que fuera, desaparece en una de las dos mitades. Blanco
-   con contorno oscuro es lo que hace el cursor del sistema, y es por esto.
+   Dos colores porque hay dos fondos. El hero es morado oscuro y el resto
+   es casi blanco; un solo color desaparece en una de las dos mitades. Cual
+   toca lo decide el JS, que sabe si hay hero debajo y si el raton esta por
+   encima o por debajo de la barra. */
+html.cursor-propio,html.cursor-propio *{cursor:none !important}
+html.cursor-propio input:not([type="checkbox"]):not([type="radio"]),
+html.cursor-propio textarea{cursor:text !important}
 
-   Sobre lo que se puede pulsar, la flecha pasa a un punto lavanda con aro
-   blanco. Eso cambia el gesto conocido de la manita, que es el precio de
-   tener cursor propio; por eso la palabra de reserva sigue siendo pointer,
-   y si el navegador no puede con la imagen vuelve la manita de siempre.
-
-   Los campos de texto se quedan con el cursor nativo a proposito: la barra
-   en I dice donde va a caer lo que escribas y no hay version bonita que lo
-   diga mejor.
-
-   Los dos numeros del final de cada url son el punto activo, donde cae el
-   clic: la punta de la flecha (4 2) y el centro del punto (12 12). Si se
-   cambia el dibujo hay que volver a contarlos o los clics caen torcidos. */
-@media (hover:hover) and (pointer:fine){
-  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 18.2 L8.4 14.3 L11.2 20.6 L13.9 19.3 L11.3 13.3 L16.8 13 Z' fill='%23ffffff' stroke='%231B2F57' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto}
-  html body :is(a,button,summary,label,select,[role="button"]){
-    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2.6'/%3E%3Ccircle cx='12' cy='12' r='6.5' fill='%237E6FC4'/%3E%3C/svg%3E") 12 12, pointer}
-  input:not([type="checkbox"]):not([type="radio"]),textarea{cursor:auto}
-}
+.cursor-aro,.cursor-punto{position:fixed;left:0;top:0;z-index:9999;
+  pointer-events:none;border-radius:50%;opacity:0;
+  transition:opacity .25s ease}
+.cursor-aro{width:34px;height:34px;margin:-17px 0 0 -17px;
+  border:1.5px solid var(--lav-deep);
+  transition:opacity .25s ease, scale .22s ease,
+             background-color .22s ease, border-color .22s ease}
+.cursor-punto{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--lav-deep)}
+.cursor-aro.claro{border-color:#F4F1FA}
+.cursor-punto.claro{background:#F4F1FA}
+html.cursor-visible .cursor-aro,html.cursor-visible .cursor-punto{opacity:1}
+/* Sobre lo pulsable el aro crece y se rellena un poco. Crece con scale y
+   no con width: cambiar el ancho recalcularia la maquetacion en cada
+   cuadro de la transicion, y scale lo resuelve el compositor. */
+.cursor-aro.toca{scale:1.5;background:rgba(126,111,196,.16)}
+.cursor-aro.toca.claro{background:rgba(244,241,250,.18)}
+/* Y lo apagado se encoge y se raya. Al ocultar el cursor del sistema se
+   pierde el not-allowed, que en el calendario es lo unico que explica por
+   que un dia no se deja elegir. */
+.cursor-aro.veta{scale:.72;border-style:dashed}
+html.cursor-visible .cursor-aro.veta{opacity:.5}
+/* Los huecos del calendario son div.day sin dia dentro y heredaban el
+   cursor:pointer de .day, o sea que se ofrecian como pulsables sin serlo.
+   Con el cursor propio no se ve, pero sigue valiendo sin JS. */
+.day.empty{cursor:inherit}
 </style>
 </head>
 <body>
@@ -417,5 +424,6 @@ footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
   </div>
 </footer>
 
+<script src="js/cursor.js" defer></script>
 </body>
 </html>

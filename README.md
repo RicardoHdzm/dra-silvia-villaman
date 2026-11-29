@@ -10,6 +10,8 @@ Las únicas peticiones externas son las fuentes de Google (Plus Jakarta Sans e I
 ```
 index.html                 home completa
 aviso-de-privacidad.html   borrador, pendiente de revisión legal
+js/   cursor.js       el cursor propio. Primer trozo de cromo que las dos
+                      páginas comparten desde un archivo en vez de copiarlo
 favicon.svg
 robots.txt
 img/  logo.png          marca en azul marino sobre blanco — ya no la carga
@@ -109,8 +111,8 @@ Encima van tres capas quietas:
 ### La cabecera tiene tres estados, no dos
 
 1. **Arriba del todo y sobre el hero** — sin fondo, texto claro.
-2. **Ya se movió, pero sigue el hero** — barra oscura opaca, texto claro.
-3. **Pasado el hero** — barra clara, texto oscuro.
+2. **Ya se movió, pero sigue el hero** — barra clara opaca, texto oscuro.
+3. **Pasado el hero** — barra clara translúcida con desenfoque, texto oscuro.
 
 El 2 existe por una razón concreta: en cuanto el hero se desplaza, su titular
 sube y pasa por detrás de la barra. Sin fondo, "Cada piel cuenta" en blanco de
@@ -118,10 +120,22 @@ hasta 104 px se cruzaba con el nombre de la doctora y las dos cosas se volvían
 ilegibles. Arriba del todo no pasa —ahí el titular está centrado y lejos— y es
 donde la transparencia hace su trabajo: deja ver el hero entero.
 
-**La barra del estado 2 es opaca (`#160F2C`), no translúcida.** Al 62 % las
-letras del titular se leían enteras a través de ella, y aun al 94 % dejaban un
-fantasma. Una barra que deja ver lo que tapa no está tapando nada, y aquí no
-hay desenfoque al que dar paso, así que la semitransparencia no compraba nada.
+**La barra del estado 2 fue oscura (`#160F2C`) y ya no lo es.** Dos barras
+distintas según dónde estés hacen que la cabecera cambie de color al pasar el
+hero, y la clara es la de la marca. Al unificarlas, el texto claro se quedó
+solo en el estado 1, que es el único momento en que lo que sostiene al texto
+es el hero: en cuanto aparece la barra clara, el texto vuelve a su color.
+
+**Es opaca, y eso no es opcional.** Por detrás pasa el titular del hero en
+blanco de 46 a 104 px, y al 86 % sus letras se leen a través de la barra. Una
+barra que deja ver lo que tapa no está tapando nada.
+
+**Y sin `backdrop-filter` mientras haya hero detrás**, también en escritorio:
+ese fondo es un campo que se mueve solo y ahora además con el puntero, así que
+desenfocarlo obligaría a rehacerlo en cada cuadro justo a lo ancho de la
+barra. Más abajo, donde la página está quieta, el desenfoque del estado 3 sale
+gratis y se queda. Medido, en los tres estados: transparente sin desenfoque,
+`rgb(245,241,251)` sin desenfoque, y `rgba(245,241,251,.86)` con `blur(12px)`.
 
 **Nada de esto cuesta por cuadro.** Los dos cambios los llevan
 `IntersectionObserver`, no oyentes de scroll:
@@ -368,9 +382,9 @@ proyecto.
 Tres cosas que **no** se copiaron, y es a propósito:
 
 - **El hero y su JS.** Ahí no hay nada que animar.
-- **Los tres estados de la cabecera.** Sin hero no hay fondo oscuro que
-  librar, así que la barra va siempre en su estado claro y `posado` se
-  escribe en el marcado, no lo pone un `IntersectionObserver`.
+- **Los tres estados de la cabecera.** Sin hero no hay nada que librar, así
+  que la barra va siempre en su estado 3 y `posado` se escribe en el
+  marcado, no lo pone un `IntersectionObserver`.
 - **El botón flotante de WhatsApp.** En una página legal estorba más que
   ayuda: quien entra a leer esto no entra a agendar.
 
@@ -526,9 +540,9 @@ Técnicos:
   que cualquier cambio en el cromo hay que repetirlo en los dos sitios. Ya
   pasó una vez con `--dim`, que se quedó atrás en el aviso. Desde entonces se
   han sumado dos bloques más a la copia: la barra de desplazamiento y el
-  cursor. Se empezó a mover y quedó a medias por atender otra cosa; no se
-  tocó ningún archivo, así que el trabajo está entero por hacer.
-
+  cursor. El JS del cursor sí vive ya en `js/cursor.js`, compartido, que es
+  el camino. Se empezó a mover el CSS y quedó a medias por atender otra
+  cosa; no se tocó ningún archivo, así que ese trabajo está entero.
 ## Paleta
 
 Cada fila trae su contraste medido sobre el fondo que le toca, porque es el
@@ -604,43 +618,61 @@ Dos cosas que no son obvias y que costaron una medición:
 El bloque entero está **duplicado en las dos páginas**, igual que el resto del
 cromo. Es uno más para la lista de lo que hay que mover a `css/style.css`.
 
-**El cursor es del sitio, y está dibujado en CSS, no en JS.** Un cursor hecho
-con un div que persigue al puntero siempre va un cuadro por detrás del de
-verdad, y en una página donde se llena un formulario eso no se lee como estilo
-sino como lentitud. Con `cursor:url()` lo dibuja el sistema y cae exactamente
-donde está el ratón.
+**El cursor del sitio es un punto y un aro**, al estilo del de
+[jrhm.studio](https://jrhm.studio): el punto va exacto donde está el ratón y
+el aro de 34 px llega un poco después. Lo dibuja y lo mueve
+[`js/cursor.js`](js/cursor.js); el CSS solo dice cómo se ve.
 
-Son dos dibujos: una flecha blanca con el contorno en `--ink`, y un punto
-lavanda con aro blanco sobre lo que se puede pulsar.
+**Por qué un punto *y* un aro, y no solo el aro.** El aro va con retraso a
+propósito, y un cursor que llega tarde a donde apuntas se siente roto. El
+punto, que no lleva retraso ninguno, es el que dice dónde vas a pulsar; el aro
+es el adorno que lo sigue. Así el retraso se lee como inercia y no como
+lentitud. El aro persigue al ratón un 20 % por cuadro: a 60 Hz cubre el 90 %
+de la distancia en unos 0.2 s.
 
-- **La flecha es blanca con contorno oscuro, no lavanda.** El hero es morado
-  oscuro y el resto de la página es casi blanco: un relleno de un solo color,
-  el que fuera, desaparece en una de las dos mitades. Es la misma razón por la
-  que el cursor del sistema es así.
-- **La lista de lo pulsable pesa (0,1,2) a propósito, y ahí tiene que
-  quedarse.** Por debajo de (0,1,1) pierde contra `.faq summary`; a partir de
-  (0,2,0) le ganaría a `.cal-nav:disabled` y a `.day:disabled`, y entonces un
-  día apagado del calendario dejaría de decir `not-allowed`, que es justo lo
-  que explica por qué no se puede pulsar. El `:is()` pesa (0,1,0) por
-  `[role="button"]`, su argumento más fuerte, y eso es lo que sube la etiqueta
-  `a` suelta hasta poder con `.btn`.
-- **El bloque va al final de la hoja.** Cinco reglas repartidas declaran ya
-  `cursor:pointer` —`.btn`, `.cal-nav`, `.day`, `.chip`, `.slot`— y a igual
-  peso gana la última.
-- **Los campos de texto se quedan con el cursor nativo.** La barra en I dice
-  dónde va a caer lo que escribas y no hay versión bonita que lo diga mejor.
+El aro tiene tres formas:
 
-Se pierde el gesto conocido de la manita, que es el precio de tener cursor
-propio; por eso la palabra de reserva sigue siendo `pointer` y, si el
-navegador no puede con la imagen, vuelve la manita de siempre.
+| Dónde | Qué hace |
+|---|---|
+| En general | aro de 34 px, borde de 1.5 px |
+| Sobre lo pulsable | crece a 1.5 y se rellena un poco |
+| Sobre lo apagado | encoge a 0.72, borde discontinuo, medio transparente |
 
-De paso salió a la luz un fallo que ya estaba: los huecos del calendario son
-`div.day` sin día dentro y heredaban el `cursor:pointer` de `.day`, o sea que
-se ofrecían como pulsables sin serlo. Antes pasaba desapercibido porque la
-manita era la de todos; con punto en lo pulsable, un hueco con manita canta.
-Ahora heredan la flecha.
+La tercera no es adorno: al ocultar el cursor del sistema se pierde el
+`not-allowed`, que en el calendario es **lo único** que dice por qué un día no
+se puede elegir. Un botón apagado cumple las dos condiciones y gana la de
+apagado.
 
-Esto también está **duplicado en las dos páginas**.
+Lo demás que no es obvio:
+
+- **Crece con `scale`, no con `width`.** Cambiar el ancho recalcularía la
+  maquetación en cada cuadro de la transición; `scale` lo resuelve el
+  compositor.
+- **Dos colores porque hay dos fondos.** El hero es morado oscuro y el resto
+  es casi blanco. Cuál toca no se puede decidir solo con "¿estoy sobre el
+  hero?": desde que la cabecera es clara, sus primeros 76 px son claros aunque
+  haya hero debajo. La regla es `sobre-noche && (arriba || y > 76)`, y las dos
+  clases ya las mantiene el script del hero.
+- **`cursor:none` lleva `!important`,** y es de los pocos sitios donde está
+  justificado: es una orden global que tiene que poder con las cinco reglas
+  sueltas que declaran `cursor:pointer` y las dos que declaran `not-allowed`,
+  y ninguna especificidad razonable las cubre todas sin romper algo.
+- **La clase que oculta el cursor nativo la pone el JS, no el marcado.** Si el
+  script no llega a ejecutarse, la página se queda con el cursor del sistema
+  en vez de quedarse sin ninguno.
+- **Los campos de texto conservan su barra en I.** Es la única excepción y
+  vale la pena: dice dónde va a caer lo que escribas, y aquí se llena un
+  formulario.
+- **No existe en el teléfono.** Sin `hover:hover` y `pointer:fine`, o con
+  `prefers-reduced-motion`, el script sale antes de crear nada. Medido en
+  375×812: no hay elementos, no hay clase y el cursor del cuerpo es `auto`.
+
+**Lo que cuesta: 0.0085 ms por evento**, un 0.05 % de un cuadro. El bucle del
+aro solo corre mientras le falta distancia por recorrer y se para solo.
+
+Hubo antes una versión con `cursor:url()` y dos SVG —flecha y punto—, sin JS
+y sin retraso. Se cambió por esta a petición. Si alguna vez pesa más la
+precisión que el gesto, está en el historial.
 
 ## Una trampa del CSS que ya costó una vez
 
