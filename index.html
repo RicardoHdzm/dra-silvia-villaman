@@ -266,6 +266,31 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
    pieza, que es donde se mide la lectura. */
 .titular{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:min(100% - 72px,960px);text-align:center}
+
+/* ---------- el hero sigue al puntero ---------- */
+/* Tres capas a distinto paso: lo de atras poco, lo de en medio al reves y
+   el texto apenas. Eso es lo que se lee como profundidad; si las tres
+   fueran a la misma velocidad se veria una estampa deslizandose entera.
+
+   Va en la propiedad translate y no dentro de transform porque los campos
+   ya tienen una animacion sobre transform (vaiven y deriva), y una
+   animacion se queda con la propiedad entera: escribir transform aqui
+   borraria el vaiven. translate es una propiedad aparte que se compone con
+   transform, asi que las dos cosas conviven sin pisarse.
+
+   El titular se mueve 7px como mucho. Son menos que el relleno del boton,
+   y como el suavizado lo deja quieto en cuanto el raton se para, el boton
+   no se escapa justo al ir a pulsarlo.
+
+   --mx y --my las escribe el JS sobre .viaje, no sobre :root: asi el
+   recalculo de estilo que provoca cada cuadro se queda en el hero y no
+   recorre la pagina entera. El valor por defecto (0) si vive en :root. */
+.campo{translate:calc(var(--mx) * 16px) calc(var(--my) * 11px)}
+.campo.b{translate:calc(var(--mx) * -24px) calc(var(--my) * -16px)}
+.titular{translate:calc(var(--mx) * 7px) calc(var(--my) * 5px)}
+@media (prefers-reduced-motion:reduce){
+  .campo,.campo.b,.titular{translate:none}
+}
 .titular h1{margin:0 auto;max-width:16ch;text-wrap:balance;font-size:clamp(46px,7.6vw,104px);line-height:.96;
   letter-spacing:-.042em;font-weight:800;color:var(--tinta-clara);
   text-shadow:0 0 24px rgba(var(--velo),.70)}
@@ -882,6 +907,58 @@ html{scroll-behavior:smooth}
   .js .eyebrow,.js h1,.js .hero-sub,.js .probe a,
   .js .hero-mas,.js .next-date{opacity:1;transform:none}
 }
+
+/* ---------- el cursor ---------- */
+/* Dos avisos antes de tocar nada aqui.
+
+   Uno: este bloque va AL FINAL de la hoja. Hay cinco reglas repartidas que
+   ya declaran cursor:pointer —.btn, .cal-nav, .day, .chip, .slot— y a
+   igual peso gana la ultima.
+
+   Dos: la lista de lo pulsable se cuelga de "html body" a proposito, para
+   pesar (0,1,2). No es adorno. Por debajo de (0,1,1) pierde contra
+   ".faq summary"; a partir de (0,2,0) le ganaria a ".cal-nav:disabled" y a
+   ".day:disabled", y entonces un dia apagado del calendario dejaria de
+   decir not-allowed, que es justo lo que explica por que no se puede
+   pulsar. El hueco entre esos dos numeros es donde tiene que vivir.
+   El :is() pesa (0,1,0) por [role="button"], que es su argumento mas
+   fuerte, y eso es lo que sube a la etiqueta "a" suelta hasta poder con
+   ".btn".
+
+   Dos dibujos y nada de JS. Un cursor hecho con un div que persigue al
+   puntero siempre va un cuadro por detras del de verdad, y en una pagina
+   donde se llena un formulario eso no se lee como estilo sino como
+   lentitud. Con cursor:url() lo dibuja el sistema: cae exactamente donde
+   esta el raton.
+
+   La flecha es blanca con el contorno en --ink, no lavanda. El hero es
+   morado oscuro y el resto de la pagina es casi blanco: un relleno de un
+   solo color, el que fuera, desaparece en una de las dos mitades. Blanco
+   con contorno oscuro es lo que hace el cursor del sistema, y es por esto.
+
+   Sobre lo que se puede pulsar, la flecha pasa a un punto lavanda con aro
+   blanco. Eso cambia el gesto conocido de la manita, que es el precio de
+   tener cursor propio; por eso la palabra de reserva sigue siendo pointer,
+   y si el navegador no puede con la imagen vuelve la manita de siempre.
+
+   Los campos de texto se quedan con el cursor nativo a proposito: la barra
+   en I dice donde va a caer lo que escribas y no hay version bonita que lo
+   diga mejor.
+
+   Los dos numeros del final de cada url son el punto activo, donde cae el
+   clic: la punta de la flecha (4 2) y el centro del punto (12 12). Si se
+   cambia el dibujo hay que volver a contarlos o los clics caen torcidos. */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 18.2 L8.4 14.3 L11.2 20.6 L13.9 19.3 L11.3 13.3 L16.8 13 Z' fill='%23ffffff' stroke='%231B2F57' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto}
+  html body :is(a,button,summary,label,select,[role="button"]){
+    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2.6'/%3E%3Ccircle cx='12' cy='12' r='6.5' fill='%237E6FC4'/%3E%3C/svg%3E") 12 12, pointer}
+  input:not([type="checkbox"]):not([type="radio"]),textarea{cursor:auto}
+  /* Los huecos del calendario son div.day sin dia dentro: heredaban el
+     cursor:pointer de .day y se ofrecian como pulsables sin serlo. Antes
+     pasaba desapercibido porque la manita era la de todos; ahora que lo
+     pulsable lleva punto, un hueco con manita canta. */
+  .day.empty{cursor:inherit}
+}
 </style>
 </head>
 <body>
@@ -1471,9 +1548,65 @@ html{scroll-behavior:smooth}
     ctx.globalAlpha = 1;
   }
 
+  /* ---------------- el hero sigue al puntero ---------------- */
+  /* No abre un bucle propio: se cuelga del que ya dibuja el polvo, que
+     solo corre mientras el hero esta a la vista y la pestana delante. Un
+     segundo requestAnimationFrame para esto costaria mas que el polvo
+     entero.
+
+     dx/dy es a donde apunta el raton, de -1 a 1. mx/my es donde va la capa
+     ahora mismo, persiguiendo a dx/dy un 7% de lo que falta en cada
+     cuadro: a 60 Hz cubre el 90% en medio segundo. Ese retraso es lo que
+     se siente como peso; sin el, el bloque va pegado al raton y parece un
+     calco, no una capa.
+
+     La posicion se mide contra la ventana y NO contra la caja del hero, y
+     es deliberado: getBoundingClientRect en cada pointermove obliga al
+     navegador a recalcular la maquetacion en medio del evento, justo
+     despues de que el cuadro anterior escribiera --mx. El hero ocupa la
+     ventana entera mientras se ve, asi que la cuenta sale igual y no se
+     lee nada del DOM.
+
+     Solo con raton y solo si no se ha pedido menos movimiento: en una
+     pantalla tactil pointermove se dispara al arrastrar y el hero pegaria
+     un salto en cada toque. */
+  var fino = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var dx = 0, dy = 0, mx = 0, my = 0, ultx = null, ulty = null;
+
+  function apunta(e){
+    var w = window.innerWidth || 1, h = window.innerHeight || 1;
+    var x = e.clientX / w * 2 - 1, y = e.clientY / h * 2 - 1;
+    dx = x < -1 ? -1 : x > 1 ? 1 : x;
+    dy = y < -1 ? -1 : y > 1 ? 1 : y;
+    arranca();
+  }
+  function centra(){ dx = 0; dy = 0; arranca(); }
+
+  if (fino && !quieto){
+    sec.addEventListener('pointermove', apunta, { passive: true });
+    sec.addEventListener('pointerleave', centra, { passive: true });
+  }
+
+  /* Escribe solo cuando el valor cambia de verdad. En cuanto el raton se
+     para, mx alcanza a dx y deja de escribirse: el bucle sigue por el
+     polvo, pero ya no provoca recalculo de estilo. Por eso tambien se
+     escribe sobre .viaje y no sobre :root, para que ese recalculo se
+     quede dentro del hero. */
+  function sigue(){
+    mx += (dx - mx) * 0.07;
+    my += (dy - my) * 0.07;
+    if (Math.abs(dx - mx) < 0.0015) mx = dx;
+    if (Math.abs(dy - my) < 0.0015) my = dy;
+    if (mx === ultx && my === ulty) return;
+    ultx = mx; ulty = my;
+    sec.style.setProperty('--mx', mx.toFixed(4));
+    sec.style.setProperty('--my', my.toFixed(4));
+  }
+
   var raf = null;
   function cuadro(ts){
     raf = null;
+    if (fino && !quieto) sigue();
     polvo(ts || 0);
     if (enPantalla && !document.hidden && !quieto) raf = requestAnimationFrame(cuadro);
   }

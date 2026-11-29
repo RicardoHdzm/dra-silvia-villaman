@@ -298,6 +298,46 @@ Si algún día llega el logo en SVG o PNG transparente, aquí es donde entra.
 el botón del hero. Es la primera decisión que se le pide al visitante y por eso
 no está escondida detrás de nada.
 
+### El hero sigue al puntero
+
+Tres capas a distinto paso: el campo de atrás se mueve 16px con el ratón, el
+de delante 24px **al revés**, y el titular 7px a favor. Lo que se lee como
+profundidad es la diferencia; si las tres fueran igual se vería una estampa
+deslizándose entera.
+
+- **Va en `translate`, no dentro de `transform`.** Los dos campos ya tienen
+  una animación sobre `transform` (`vaivén` y `deriva`), y una animación se
+  queda con la propiedad entera: escribir `transform` aquí borraría el vaivén.
+  `translate` es una propiedad aparte que se compone con `transform`, así que
+  conviven. Comprobado: con el puntero arriba a la derecha, `.campo` traslada
+  `12.2px −7.6px` y su `transform` sigue siendo `matrix(1.04871, …)`.
+- **No abre un bucle propio.** Se cuelga del `requestAnimationFrame` que ya
+  dibuja el polvo, que solo corre mientras el hero está a la vista y la
+  pestaña delante. Un segundo bucle costaría más que el polvo entero.
+- **No lee nada del DOM en el evento.** La posición se mide contra la ventana
+  y no contra la caja del hero: un `getBoundingClientRect()` en cada
+  `pointermove` obliga a rehacer la maquetación justo después de que el cuadro
+  anterior escribiera `--mx`, que es el clásico tirón de los paralajes. El
+  hero ocupa la ventana entera mientras se ve, así que la cuenta sale igual.
+- **`--mx` y `--my` se escriben sobre `.viaje`, no sobre `:root`**, para que
+  el recálculo de estilo se quede en el hero (tres elementos) y no recorra la
+  página. El valor por defecto sí vive en `:root`.
+- **Solo escribe cuando el valor cambia.** El suavizado persigue el objetivo
+  un 7% por cuadro y se engancha cuando queda menos de 0.0015, así que al
+  parar el ratón deja de escribirse: el bucle sigue por el polvo pero ya no
+  provoca recálculo.
+
+**Lo que cuesta: 0.18 ms por cuadro**, un 1.1% de un cuadro de 60 Hz, y es una
+cota alta —la medición incluye una lectura forzada de maquetación que el
+código real no hace—. Solo con ratón (`hover:hover` y `pointer:fine`) y solo
+sin `prefers-reduced-motion`: en una pantalla táctil `pointermove` se dispara
+al arrastrar y el hero pegaría un salto en cada toque. Medido en 375×812:
+`--mx` nunca se escribe y el titular queda en `0px`.
+
+El titular se mueve 7px como mucho, menos que el relleno del botón, y como el
+suavizado lo deja quieto en cuanto el ratón se para, el botón no se escapa
+justo al ir a pulsarlo. **No subir esa cifra** sin volver a pensar en eso.
+
 ## Concepto
 
 Lo que el visitante elige en la banda `.entradas` es un **síntoma**, no un motivo: el motivo depende de si la consulta es para un
@@ -484,7 +524,10 @@ Técnicos:
   portada, las dos páginas tienen copiados los tokens, la atmósfera de fondo,
   la cabecera y el pie entero. No hay hoja aparte ni paso de compilación, así
   que cualquier cambio en el cromo hay que repetirlo en los dos sitios. Ya
-  pasó una vez con `--dim`, que se quedó atrás en el aviso.
+  pasó una vez con `--dim`, que se quedó atrás en el aviso. Desde entonces se
+  han sumado dos bloques más a la copia: la barra de desplazamiento y el
+  cursor. Se empezó a mover y quedó a medias por atender otra cosa; no se
+  tocó ningún archivo, así que el trabajo está entero por hacer.
 
 ## Paleta
 
@@ -560,6 +603,44 @@ Dos cosas que no son obvias y que costaron una medición:
 
 El bloque entero está **duplicado en las dos páginas**, igual que el resto del
 cromo. Es uno más para la lista de lo que hay que mover a `css/style.css`.
+
+**El cursor es del sitio, y está dibujado en CSS, no en JS.** Un cursor hecho
+con un div que persigue al puntero siempre va un cuadro por detrás del de
+verdad, y en una página donde se llena un formulario eso no se lee como estilo
+sino como lentitud. Con `cursor:url()` lo dibuja el sistema y cae exactamente
+donde está el ratón.
+
+Son dos dibujos: una flecha blanca con el contorno en `--ink`, y un punto
+lavanda con aro blanco sobre lo que se puede pulsar.
+
+- **La flecha es blanca con contorno oscuro, no lavanda.** El hero es morado
+  oscuro y el resto de la página es casi blanco: un relleno de un solo color,
+  el que fuera, desaparece en una de las dos mitades. Es la misma razón por la
+  que el cursor del sistema es así.
+- **La lista de lo pulsable pesa (0,1,2) a propósito, y ahí tiene que
+  quedarse.** Por debajo de (0,1,1) pierde contra `.faq summary`; a partir de
+  (0,2,0) le ganaría a `.cal-nav:disabled` y a `.day:disabled`, y entonces un
+  día apagado del calendario dejaría de decir `not-allowed`, que es justo lo
+  que explica por qué no se puede pulsar. El `:is()` pesa (0,1,0) por
+  `[role="button"]`, su argumento más fuerte, y eso es lo que sube la etiqueta
+  `a` suelta hasta poder con `.btn`.
+- **El bloque va al final de la hoja.** Cinco reglas repartidas declaran ya
+  `cursor:pointer` —`.btn`, `.cal-nav`, `.day`, `.chip`, `.slot`— y a igual
+  peso gana la última.
+- **Los campos de texto se quedan con el cursor nativo.** La barra en I dice
+  dónde va a caer lo que escribas y no hay versión bonita que lo diga mejor.
+
+Se pierde el gesto conocido de la manita, que es el precio de tener cursor
+propio; por eso la palabra de reserva sigue siendo `pointer` y, si el
+navegador no puede con la imagen, vuelve la manita de siempre.
+
+De paso salió a la luz un fallo que ya estaba: los huecos del calendario son
+`div.day` sin día dentro y heredaban el `cursor:pointer` de `.day`, o sea que
+se ofrecían como pulsables sin serlo. Antes pasaba desapercibido porque la
+manita era la de todos; con punto en lo pulsable, un hueco con manita canta.
+Ahora heredan la flecha.
+
+Esto también está **duplicado en las dos páginas**.
 
 ## Una trampa del CSS que ya costó una vez
 

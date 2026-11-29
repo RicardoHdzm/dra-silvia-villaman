@@ -224,6 +224,53 @@ footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
   .foot{grid-template-columns:1fr;gap:34px}
   main{padding:44px 0 72px}
 }
+
+/* ---------- el cursor ---------- */
+/* Dos avisos antes de tocar nada aqui.
+
+   Uno: este bloque va AL FINAL de la hoja. Hay cinco reglas repartidas que
+   ya declaran cursor:pointer —.btn, .cal-nav, .day, .chip, .slot— y a
+   igual peso gana la ultima.
+
+   Dos: la lista de lo pulsable se cuelga de "html body" a proposito, para
+   pesar (0,1,2). No es adorno. Por debajo de (0,1,1) pierde contra
+   ".faq summary"; a partir de (0,2,0) le ganaria a ".cal-nav:disabled" y a
+   ".day:disabled", y entonces un dia apagado del calendario dejaria de
+   decir not-allowed, que es justo lo que explica por que no se puede
+   pulsar. El hueco entre esos dos numeros es donde tiene que vivir.
+   El :is() pesa (0,1,0) por [role="button"], que es su argumento mas
+   fuerte, y eso es lo que sube a la etiqueta "a" suelta hasta poder con
+   ".btn".
+
+   Dos dibujos y nada de JS. Un cursor hecho con un div que persigue al
+   puntero siempre va un cuadro por detras del de verdad, y en una pagina
+   donde se llena un formulario eso no se lee como estilo sino como
+   lentitud. Con cursor:url() lo dibuja el sistema: cae exactamente donde
+   esta el raton.
+
+   La flecha es blanca con el contorno en --ink, no lavanda. El hero es
+   morado oscuro y el resto de la pagina es casi blanco: un relleno de un
+   solo color, el que fuera, desaparece en una de las dos mitades. Blanco
+   con contorno oscuro es lo que hace el cursor del sistema, y es por esto.
+
+   Sobre lo que se puede pulsar, la flecha pasa a un punto lavanda con aro
+   blanco. Eso cambia el gesto conocido de la manita, que es el precio de
+   tener cursor propio; por eso la palabra de reserva sigue siendo pointer,
+   y si el navegador no puede con la imagen vuelve la manita de siempre.
+
+   Los campos de texto se quedan con el cursor nativo a proposito: la barra
+   en I dice donde va a caer lo que escribas y no hay version bonita que lo
+   diga mejor.
+
+   Los dos numeros del final de cada url son el punto activo, donde cae el
+   clic: la punta de la flecha (4 2) y el centro del punto (12 12). Si se
+   cambia el dibujo hay que volver a contarlos o los clics caen torcidos. */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 18.2 L8.4 14.3 L11.2 20.6 L13.9 19.3 L11.3 13.3 L16.8 13 Z' fill='%23ffffff' stroke='%231B2F57' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto}
+  html body :is(a,button,summary,label,select,[role="button"]){
+    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.5' fill='none' stroke='%23ffffff' stroke-width='2.6'/%3E%3Ccircle cx='12' cy='12' r='6.5' fill='%237E6FC4'/%3E%3C/svg%3E") 12 12, pointer}
+  input:not([type="checkbox"]):not([type="radio"]),textarea{cursor:auto}
+}
 </style>
 </head>
 <body>
