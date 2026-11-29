@@ -11,16 +11,11 @@
      tiene que ensenar las que todavia no estan puestas. Salen del mismo
      generador que css/paletas.css (noche, acento, fondo, calido). */
   var PALETAS = [
-    {id:'lavanda',  nombre:'Lavanda',        texto:'La actual: morado profundo y lavanda, con ámbar.',
-     muestras:['#241B47','#7E6FC4','#F5F1FB','#E2A13C']},
-    {id:'salvia',   nombre:'Salvia',         texto:'Verdes suaves y un toque terracota: natural y tranquila.',
-     muestras:['#0B2B1F','#588B70','#EEF5F3','#F39367']},
-    {id:'turquesa', nombre:'Turquesa',       texto:'El verde azulado de su marca, con coral: confianza clínica sin frialdad.',
-     muestras:['#002838','#108DA4','#EDF4FB','#F59071']},
-    {id:'rosa',     nombre:'Rosa empolvado', texto:'Rosa suave y ciruela con dorado: cercana y cálida.',
-     muestras:['#351A27','#A36B80','#F8F1F2','#DDA34D']},
-    {id:'arena',    nombre:'Arena',          texto:'Tonos tierra y dorado: sobria y elegante.',
-     muestras:['#312012','#9C7459','#F6F3EF','#D6A74A']}
+    {id:'lavanda',  nombre:'Lavanda', muestras:['#241B47','#7E6FC4','#F5F1FB','#E2A13C']},
+    {id:'salvia',   nombre:'Salvia', muestras:['#0B2B1F','#588B70','#EEF5F3','#F39367']},
+    {id:'turquesa', nombre:'Turquesa', muestras:['#002838','#108DA4','#EDF4FB','#F59071']},
+    {id:'rosa',     nombre:'Rosa empolvado', muestras:['#351A27','#A36B80','#F8F1F2','#DDA34D']},
+    {id:'arena',    nombre:'Arena', muestras:['#312012','#9C7459','#F6F3EF','#D6A74A']}
   ];
   var raiz = document.documentElement;
   function existe(id){ return PALETAS.some(function(p){ return p.id === id; }); }
@@ -70,7 +65,6 @@
     p.muestras.forEach(function(c){ var i = el('i'); i.style.background = c; tira.appendChild(i); });
     b.appendChild(tira);
     b.appendChild(el('b', '', p.nombre));
-    b.appendChild(el('small', '', p.texto));
     b.addEventListener('click', function(){ aplica(p.id); });
     li.appendChild(b);
     lista.appendChild(li);
