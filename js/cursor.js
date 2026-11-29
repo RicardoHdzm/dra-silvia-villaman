@@ -97,10 +97,14 @@
      La excepcion es la barra: sus 76 px son claros aunque haya hero
      detras, salvo arriba del todo, donde la barra es transparente y lo que
      se ve es el hero. */
+  /* Un panel claro que flota sobre el hero (el selector de paletas) se
+     marca con data-cursor="oscuro": encima de el, el cursor va oscuro
+     aunque detras este el hero. Lo decide pointerover, no la geometria. */
+  var sobreOscuro = false;
   var claroAhora = null;
   function claridad(){
     var sobreBarra = y < CABECERA && !raiz.classList.contains('arriba');
-    var claro = !sobreBarra && (y + desp) < finHero;
+    var claro = !sobreOscuro && !sobreBarra && (y + desp) < finHero;
     if (claro === claroAhora) return;
     claroAhora = claro;
     aro.classList.toggle('claro', claro);
@@ -132,6 +136,8 @@
     var sobre = !apagado && !!(cierra && cierra.closest(PULSABLE));
     aro.classList.toggle('toca', sobre);
     aro.classList.toggle('veta', apagado);
+    var oscuro = !!(cierra && cierra.closest('[data-cursor="oscuro"]'));
+    if (oscuro !== sobreOscuro){ sobreOscuro = oscuro; claridad(); }
   }, { passive: true });
 
   /* Si el hero cambia de estado sin que el raton se mueva (por el scroll),

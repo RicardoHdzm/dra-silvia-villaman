@@ -43,6 +43,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>
 document.documentElement.className += " js";
+/* Paleta elegida en el selector (temporal, ver css/paletas.css): de la
+   direccion (?paleta=) o de la ultima vez. Antes de pintar, o se veria un
+   instante la lavanda. */
+try { var _p = new URLSearchParams(location.search).get('paleta') || localStorage.getItem('paleta');
+      if (_p && _p !== 'lavanda' && /^[a-z]+$/.test(_p)) document.documentElement.setAttribute('data-paleta', _p); } catch (e) {}
 /* La cabecera nace en su estado 1 (transparente sobre el hero) y no en la
    barra clara. Si se esperaba al script del hero, sobre-noche llegaba tarde
    -lo pone un IntersectionObserver, que responde despues del primer
@@ -56,6 +61,7 @@ if (!location.hash) document.documentElement.className += " sobre-noche arriba";
 setTimeout(function(){ document.documentElement.className += " listo"; }, 1200);
 </script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/paletas.css">
 <style>
 /* ---------- el hero ---------- */
 /* Una sola pantalla. Hubo una version con recorrido de paradas: el scroll
@@ -70,8 +76,8 @@ setTimeout(function(){ document.documentElement.className += " listo"; }, 1200);
    lo poco que sale gratis. */
 .viaje{position:relative;height:100svh;height:100dvh;overflow:hidden;
   isolation:isolate;
-  --tinta-clara:#F4F1FA; --tinta-media:#CDC6E0; --sobre-claro:#241B47;
-  --velo:18,12,38; --acento:#C3B0FF}
+  /* sus tintas (--tinta-clara, --acento, --velo...) viven en :root, en
+     css/style.css: si se declararan aqui taparian las de la paleta. */}
 
 /* El campo son DOS capas de radiales, no una.
    Una sola capa que se traslada se ve como una foto que se desliza: el
@@ -88,13 +94,13 @@ setTimeout(function(){ document.documentElement.className += " listo"; }, 1200);
    descubran los bordes. */
 .campo{position:absolute;left:-10%;top:-10%;width:120%;height:120%;z-index:-3;
   background:
-    radial-gradient(58% 48% at 20% 20%, #6B4FD6 0%, rgba(107,79,214,0) 70%),
-    radial-gradient(52% 44% at 80% 16%, #8363E8 0%, rgba(131,99,232,0) 72%),
-    radial-gradient(66% 54% at 72% 76%, #5B46C2 0%, rgba(91,70,194,0) 70%),
-    radial-gradient(48% 40% at 26% 78%, #9A7BF0 0%, rgba(154,123,240,0) 70%),
-    radial-gradient(44% 38% at 52% 46%, #7A5AD8 0%, rgba(122,90,216,0) 75%),
-    radial-gradient(40% 34% at 8% 58%, #8E72EA 0%, rgba(142,114,234,0) 72%),
-    #241B47;
+    radial-gradient(58% 48% at 20% 20%, rgb(var(--campo-1-rgb)) 0%, rgba(var(--campo-1-rgb),0) 70%),
+    radial-gradient(52% 44% at 80% 16%, rgb(var(--campo-2-rgb)) 0%, rgba(var(--campo-2-rgb),0) 72%),
+    radial-gradient(66% 54% at 72% 76%, rgb(var(--campo-3-rgb)) 0%, rgba(var(--campo-3-rgb),0) 70%),
+    radial-gradient(48% 40% at 26% 78%, rgb(var(--campo-4-rgb)) 0%, rgba(var(--campo-4-rgb),0) 70%),
+    radial-gradient(44% 38% at 52% 46%, rgb(var(--campo-5-rgb)) 0%, rgba(var(--campo-5-rgb),0) 75%),
+    radial-gradient(40% 34% at 8% 58%, rgb(var(--campo-6-rgb)) 0%, rgba(var(--campo-6-rgb),0) 72%),
+    rgb(var(--noche-rgb));
   animation:vaiven 23s ease-in-out infinite alternate}
 
 /* La segunda capa no lleva color de fondo: solo sus radiales, para que la
@@ -102,10 +108,10 @@ setTimeout(function(){ document.documentElement.className += " listo"; }, 1200);
    mas margen (160% y -30%) o las esquinas entrarian en pantalla. */
 .campo.b{left:-30%;top:-30%;width:160%;height:160%;
   background:
-    radial-gradient(40% 34% at 32% 30%, rgba(167,134,255,.72) 0%, rgba(167,134,255,0) 70%),
-    radial-gradient(36% 32% at 70% 62%, rgba(104,74,214,.68) 0%, rgba(104,74,214,0) 72%),
-    radial-gradient(44% 36% at 84% 30%, rgba(140,106,245,.55) 0%, rgba(140,106,245,0) 70%),
-    radial-gradient(34% 30% at 18% 70%, rgba(86,62,186,.62) 0%, rgba(86,62,186,0) 72%);
+    radial-gradient(40% 34% at 32% 30%, rgba(var(--campo-b-1-rgb),.72) 0%, rgba(var(--campo-b-1-rgb),0) 70%),
+    radial-gradient(36% 32% at 70% 62%, rgba(var(--campo-b-2-rgb),.68) 0%, rgba(var(--campo-b-2-rgb),0) 72%),
+    radial-gradient(44% 36% at 84% 30%, rgba(var(--campo-b-3-rgb),.55) 0%, rgba(var(--campo-b-3-rgb),0) 70%),
+    radial-gradient(34% 30% at 18% 70%, rgba(var(--campo-b-4-rgb),.62) 0%, rgba(var(--campo-b-4-rgb),0) 72%);
   animation:deriva 17s ease-in-out infinite alternate}
 
 @keyframes vaiven{
@@ -410,17 +416,17 @@ html:not(.sobre-noche) .baja svg{animation-play-state:paused}
    asi que desenfocarlo obligaria a rehacerlo en cada cuadro justo a lo
    ancho de la barra. Mas abajo, donde la pagina esta quieta, el desenfoque
    de .posado si sale gratis y se queda. */
-.sobre-noche header{background:#F5F1FB;backdrop-filter:none;
-  box-shadow:0 1px 0 rgba(27,47,87,.07)}
+.sobre-noche header{background:var(--bg);backdrop-filter:none;
+  box-shadow:0 1px 0 rgba(var(--ink-rgb),.07)}
 /* Estado 1: arriba del todo, transparente, y SOLO ahi el texto va claro,
    porque es el unico momento en que el fondo que lo sostiene es el hero.
    En cuanto aparece la barra clara, el texto vuelve a su color de siempre. */
 .sobre-noche.arriba header{background:transparent;box-shadow:none}
-.sobre-noche.arriba .logo-texto{color:#EDEAF9}
-.sobre-noche.arriba .logo-texto small{color:rgba(167,177,206,.78)}
-.sobre-noche.arriba header nav a{color:rgba(237,234,249,.78)}
-.sobre-noche.arriba header nav a:hover{color:#fff;border-color:rgba(237,234,249,.9)}
-.sobre-noche.arriba .btn-top{background:rgba(237,234,249,.95);color:#15223C}
+.sobre-noche.arriba .logo-texto{color:rgb(var(--cab-clara-rgb))}
+.sobre-noche.arriba .logo-texto small{color:rgba(var(--cab-media-rgb),.78)}
+.sobre-noche.arriba header nav a{color:rgba(var(--cab-clara-rgb),.78)}
+.sobre-noche.arriba header nav a:hover{color:#fff;border-color:rgba(var(--cab-clara-rgb),.9)}
+.sobre-noche.arriba .btn-top{background:rgba(var(--cab-clara-rgb),.95);color:rgb(var(--ink-noche-rgb))}
 .sobre-noche.arriba .btn-top:hover{background:#fff}
 /* Al llegar a una seccion por enlace o por el salto del final del hero, la
    cabecera fija se comia sus primeros 76 px y el texto quedaba pegado al
@@ -459,13 +465,13 @@ section[id]{scroll-margin-top:70px}
 
 .probe{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
 .probe a{display:flex;align-items:center;gap:14px;padding:15px 17px;border-radius:16px;
-  background:rgba(255,255,255,.72);border:1.5px solid rgba(27,47,87,.08);
-  box-shadow:0 8px 26px rgba(27,47,87,.05);
+  background:rgba(255,255,255,.72);border:1.5px solid rgba(var(--ink-rgb),.08);
+  box-shadow:0 8px 26px rgba(var(--ink-rgb),.05);
   font-size:15.5px;font-weight:700;letter-spacing:-.012em;line-height:1.25;color:var(--ink);
   transition:transform .16s ease, border-color .16s ease,
              box-shadow .16s ease, background-color .16s ease}
 .probe a:hover{transform:translateY(-3px);background:#fff;border-color:var(--lav);
-  box-shadow:0 14px 34px rgba(27,47,87,.11)}
+  box-shadow:0 14px 34px rgba(var(--ink-rgb),.11)}
 .probe a:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
 .probe svg{width:30px;height:30px;flex:none;color:var(--lav-deep)}
 .probe small{display:block;font-weight:500;font-size:12.5px;line-height:1.35;
@@ -476,8 +482,8 @@ section[id]{scroll-margin-top:70px}
   --f:1;
   color:var(--ink);
   border-color:color-mix(in oklab, var(--amber-deep) calc(35% + var(--f)*65%), transparent);
-  background:rgba(226,161,60,calc(.18 + var(--f)*.82));
-  box-shadow:0 calc(2px + var(--f)*8px) calc(6px + var(--f)*22px) rgba(201,135,31,calc(.10 + var(--f)*.20));
+  background:rgba(var(--amber-rgb),calc(.18 + var(--f)*.82));
+  box-shadow:0 calc(2px + var(--f)*8px) calc(6px + var(--f)*22px) rgba(var(--amber-deep-rgb),calc(.10 + var(--f)*.20));
   transition:transform .18s ease, background-color .2s ease,
              border-color .2s ease, box-shadow .2s ease;
 }
@@ -504,8 +510,8 @@ section{position:relative;padding:94px 0}
 .sec-head h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
   color:var(--lav-deep);font-size:1.08em}
 .sec-head p{margin:14px 0 0;font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:52ch}
-.card{background:rgba(255,255,255,.72);border:1px solid rgba(27,47,87,.08);border-radius:20px;
-  padding:26px 28px;box-shadow:0 14px 40px rgba(27,47,87,.06)}
+.card{background:rgba(255,255,255,.72);border:1px solid rgba(var(--ink-rgb),.08);border-radius:20px;
+  padding:26px 28px;box-shadow:0 14px 40px rgba(var(--ink-rgb),.06)}
 
 /* la doctora */
 .doc{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:center}
@@ -541,7 +547,7 @@ section{position:relative;padding:94px 0}
 /* dos carriles */
 .lanes{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 46px;align-items:start}
 .rule{align-self:stretch;background:linear-gradient(180deg,
-  rgba(167,196,240,0), rgba(126,111,196,.45) 35%, rgba(126,111,196,.45) 65%, rgba(167,196,240,0));border-radius:1px}
+  rgba(var(--atm-1-rgb),0), rgba(var(--lav-rgb),.45) 35%, rgba(var(--lav-rgb),.45) 65%, rgba(var(--atm-1-rgb),0));border-radius:1px}
 .lane h3{margin:0 0 4px;font-size:22px;letter-spacing:-.022em;font-weight:800}
 .lane .note{margin:0 0 18px;font-size:14.5px;color:var(--ink-2)}
 .items{list-style:none;margin:0;padding:0}
@@ -550,7 +556,7 @@ section{position:relative;padding:94px 0}
 .items b{display:block;font-size:16px;font-weight:700;letter-spacing:-.012em}
 .items span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--ink-2)}
 .lanes-foot{margin:28px 0 0;font-size:15px;color:var(--ink-2)}
-.lanes-foot a{font-weight:700;color:var(--lav-deep);border-bottom:1.5px solid rgba(126,111,196,.4)}
+.lanes-foot a{font-weight:700;color:var(--lav-deep);border-bottom:1.5px solid rgba(var(--lav-rgb),.4)}
 
 /* pasos */
 .steps{list-style:none;margin:0;padding:0}
@@ -558,7 +564,7 @@ section{position:relative;padding:94px 0}
   border-top:1px solid var(--line);align-items:start}
 .steps li:last-child{border-bottom:1px solid var(--line)}
 .steps .num{font-size:46px;line-height:.9;font-weight:800;letter-spacing:-.045em;
-  color:transparent;-webkit-text-stroke:1.4px rgba(126,111,196,.55)}
+  color:transparent;-webkit-text-stroke:1.4px rgba(var(--lav-rgb),.55)}
 .steps h3{margin:0 0 6px;font-size:18px;letter-spacing:-.018em}
 .steps p{margin:0;font-size:15.5px;line-height:1.56;color:var(--ink-2);max-width:62ch}
 
@@ -576,9 +582,9 @@ section{position:relative;padding:94px 0}
 .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:11px;
   border:1.5px solid transparent;background:transparent;font:inherit;font-size:14.5px;font-weight:600;
   color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.day:hover:not(:disabled){background:rgba(126,111,196,.13)}
+.day:hover:not(:disabled){background:rgba(var(--lav-rgb),.13)}
 .day:disabled{color:var(--dim);opacity:.5;cursor:not-allowed}
-.day.today{border-color:rgba(126,111,196,.55)}
+.day.today{border-color:rgba(var(--lav-rgb),.55)}
 .day.sel{background:var(--ink);border-color:var(--ink);color:#fff}
 .day.empty{visibility:hidden;pointer-events:none}
 .cal-note{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--dim)}
@@ -603,10 +609,10 @@ section{position:relative;padding:94px 0}
 .slots .hint{font-size:14px;color:var(--dim);padding:9px 0;margin:0}
 .bk-form select,.bk-form input[type=text],.bk-form textarea{width:100%;font:inherit;font-size:15.5px;
   color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
-.bk-form select:focus,.bk-form input:focus,.bk-form textarea:focus{outline:2px solid rgba(126,111,196,.55);
+.bk-form select:focus,.bk-form input:focus,.bk-form textarea:focus{outline:2px solid rgba(var(--lav-rgb),.55);
   outline-offset:1px;border-color:var(--lav)}
 .bk-form textarea{resize:vertical;min-height:74px;line-height:1.5}
-.preview{background:rgba(27,47,87,.045);border:1px dashed var(--line);border-radius:14px;
+.preview{background:rgba(var(--ink-rgb),.045);border:1px dashed var(--line);border-radius:14px;
   padding:14px 16px;margin:0 0 16px;font-size:13.5px;line-height:1.65;color:var(--ink-2);white-space:pre-wrap}
 .preview .ph{color:var(--dim)}
 #enviar[aria-disabled="true"]{opacity:.4;pointer-events:none}
@@ -614,20 +620,20 @@ section{position:relative;padding:94px 0}
 
 /* opiniones */
 .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.op{background:rgba(255,255,255,.72);border:1px solid rgba(27,47,87,.08);border-radius:18px;
-  padding:20px 22px;box-shadow:0 10px 30px rgba(27,47,87,.05);
+.op{background:rgba(255,255,255,.72);border:1px solid rgba(var(--ink-rgb),.08);border-radius:18px;
+  padding:20px 22px;box-shadow:0 10px 30px rgba(var(--ink-rgb),.05);
   transition:transform .25s ease, box-shadow .25s ease,
              border-color .25s ease, background-color .25s ease}
 /* La tarjeta no es un enlace, asi que esto no promete que se pueda pulsar:
    se levanta un poco y la sombra se abre, el mismo gesto que ya hacen el
    boton y los iconos de redes. Solo transform y sombra, que es lo que el
    compositor resuelve sin volver a maquetar. */
-.op:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(27,47,87,.1);
-  border-color:rgba(126,111,196,.38);background:rgba(255,255,255,.92)}
+.op:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(var(--ink-rgb),.1);
+  border-color:rgba(var(--lav-rgb),.38);background:rgba(255,255,255,.92)}
 @media (prefers-reduced-motion:reduce){ .op:hover{transform:none} }
 .op-top{display:flex;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}
 .op-ini{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:rgba(126,111,196,.16);color:var(--lav-deep);font-weight:800;font-size:13px}
+  background:rgba(var(--lav-rgb),.16);color:var(--lav-deep);font-weight:800;font-size:13px}
 .op-nombre{font-weight:800;font-size:15.5px;letter-spacing:-.015em}
 .op-ver{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
   padding:4px 10px;border-radius:999px;background:#E4F2EA;color:#1F6B4A}
@@ -638,7 +644,7 @@ section{position:relative;padding:94px 0}
 .op-pie{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
 .ops-foot{margin:26px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;
   font-size:14.5px;color:var(--ink-2)}
-.ops-foot a{font-weight:700;color:var(--lav-deep);border-bottom:1.5px solid rgba(126,111,196,.4)}
+.ops-foot a{font-weight:700;color:var(--lav-deep);border-bottom:1.5px solid rgba(var(--lav-rgb),.4)}
 
 /* preguntas */
 .faq{border-top:1px solid var(--line)}
@@ -698,10 +704,10 @@ section{position:relative;padding:94px 0}
      A cambio se pierde el verde de WhatsApp, que se reconoce al vuelo;
      queda la silueta del icono, que es bastante distintiva. */
   background:var(--lav);color:#fff;
-  box-shadow:0 6px 20px rgba(91,79,163,.34), 0 2px 6px rgba(27,47,87,.18);
+  box-shadow:0 6px 20px rgba(var(--lav-deep-rgb),.34), 0 2px 6px rgba(var(--ink-rgb),.18);
   transition:transform .18s ease, box-shadow .18s ease, opacity .25s ease}
 .wa svg{width:30px;height:30px;display:block}
-.wa:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(18,140,70,.44)}
+.wa:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(var(--lav-deep-rgb),.44)}
 .wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .wa{transition:none} }
 
@@ -1142,7 +1148,7 @@ section{position:relative;padding:94px 0}
         <p style="margin-top:12px">WhatsApp <b>667 751 2919</b></p>
         <div class="ctas" style="margin-top:20px">
           <a class="btn btn-path" style="--f:1" href="https://wa.me/526677512919?text=Hola%2C%20doctora.%20Quiero%20agendar%20una%20consulta.">Agendar por WhatsApp</a>
-          <a class="btn" style="border-color:rgba(27,47,87,.18);color:var(--ink)" href="https://www.google.com/maps/search/?api=1&amp;query=Pedro+Maria+Anaya+2188+Culiacan" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn" style="border-color:rgba(var(--ink-rgb),.18);color:var(--ink)" href="https://www.google.com/maps/search/?api=1&amp;query=Pedro+Maria+Anaya+2188+Culiacan" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </div>
       <div class="card rv">
@@ -1310,6 +1316,17 @@ section{position:relative;padding:94px 0}
      como lluvia o como estatica. */
   var CICLO = 0.00015;
 
+  /* El polvo es del color de --tinta-clara, que cambia con la paleta. Se lee
+     del CSS una vez y otra cada vez que alguien cambia de paleta, nunca en
+     el bucle: getComputedStyle por cuadro seria trabajo tirado. */
+  var tintaPolvo = 'rgb(244,241,250)';
+  function leeTinta(){
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--tinta-clara').trim();
+    if (v) tintaPolvo = v;
+  }
+  leeTinta();
+  document.addEventListener('paleta', function(){ leeTinta(); if (quieto) polvo(0); });
+
   function polvo(t){
     if (!ctx) return;
     ctx.clearRect(0, 0, vw, vh);
@@ -1327,7 +1344,7 @@ section{position:relative;padding:94px 0}
       var op = Math.min(1, cerca * 4) * Math.min(1, z / 0.12) * 0.62 * m.luz;
       if (op <= 0.02) continue;
       ctx.globalAlpha = op;
-      ctx.fillStyle = 'rgb(244,241,250)';
+      ctx.fillStyle = tintaPolvo;
       ctx.beginPath();
       ctx.arc(x, y, Math.max(0.5, 2.7 * cerca * (0.6 + m.luz * 0.6)), 0, 6.2832);
       ctx.fill();
@@ -1674,5 +1691,6 @@ section{position:relative;padding:94px 0}
 })();
 </script>
 <script src="js/cursor.js" defer></script>
+<script src="js/paletas.js" defer></script>
 </body>
 </html>

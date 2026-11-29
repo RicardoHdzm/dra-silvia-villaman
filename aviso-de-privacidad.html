@@ -10,7 +10,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>
+/* Paleta elegida en el selector de la portada (temporal, ver
+   css/paletas.css): de la
+   direccion (?paleta=) o de la ultima vez. Antes de pintar, o se veria un
+   instante la lavanda. */
+try { var _p = new URLSearchParams(location.search).get('paleta') || localStorage.getItem('paleta');
+      if (_p && _p !== 'lavanda' && /^[a-z]+$/.test(_p)) document.documentElement.setAttribute('data-paleta', _p); } catch (e) {}
+</script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/paletas.css">
 <style>
 /* ---------- Aviso de privacidad ----------
    El cromo —tokens, atmosfera, cabecera, pie, cursor— viene de
@@ -40,7 +49,7 @@ main a{color:var(--lav-deep);text-decoration:underline}
   border-radius:14px;padding:16px 18px;margin:0 0 34px}
 .todo p{margin:0;font-size:14.5px;color:#6B4A10}
 .todo b{color:#53380A}
-mark{background:rgba(126,111,196,.18);color:var(--ink);padding:1px 5px;border-radius:5px;font-weight:600}
+mark{background:rgba(var(--lav-rgb),.18);color:var(--ink);padding:1px 5px;border-radius:5px;font-weight:600}
 
 @media (max-width:900px){
   main{padding:44px 0 72px}

@@ -29,31 +29,91 @@
       sistema. */
 
 :root{
-  --ink:#1B2F57;
-  --ink-2:#44507A;
-  /* --dim es el tono "apagado", y se usa como TEXTO en nueve sitios: las
-     etiquetas de la ficha, los dias de la semana del calendario, las notas
-     al pie y el aviso de "Falta elegir el dia y la hora". Estuvo en
-     #A49FC0, que sobre el fondo da 2.27 de contraste cuando hace falta
-     4.5: el texto que explica por que el boton de agendar no se activa
-     era el menos legible de la pagina. #6B6589 da 4.9 y es el mismo
-     lavanda-gris, solo que legible. No subirlo de nuevo. */
-  --dim:#6B6589;
-  --bg:#F5F1FB;
-  --lav:#7E6FC4;
-  --lav-deep:#5B4FA3;
-  --amber:#E2A13C;
-  --amber-deep:#C9871F;
-  /* El ambar de los botones sobre fondo claro da 2.01, y un grafico que
-     comunica algo pide 3. Esta version es para dibujar, no para rellenar:
-     3.24 sobre el fondo. El ambar de relleno se queda como esta porque su
-     texto va en navy y asi da 5.91; en blanco daria 2.23. */
-  --amber-dibujo:#B9791A;
-  --line:rgba(27,47,87,.12);
+  /* ---------- la paleta ----------
+     Cada color vive como TRIPLETA (r,g,b) y no como #hex, porque muchos se
+     usan con transparencia: rgba(var(--lav-rgb),.16). Asi una paleta nueva
+     solo tiene que cambiar las tripletas, y todas las transparencias la
+     siguen solas. Los nombres de siempre (--ink, --lav...) se derivan de
+     ellas. Estos valores son la paleta lavanda; las demas estan en
+     css/paletas.css mientras dure la eleccion. */
+  /* texto y fondo de la pagina */
+  --ink-rgb:27,47,87;
+  --ink-2-rgb:68,80,122;
+  --dim-rgb:107,101,137;
+  --bg-rgb:245,241,251;
+  /* acento */
+  --lav-rgb:126,111,196;
+  --lav-deep-rgb:91,79,163;
+  /* el calido: estrellas, boton de agendar, un brillo en el fondo */
+  --amber-rgb:226,161,60;
+  --amber-deep-rgb:201,135,31;
+  --amber-dibujo-rgb:185,121,26;
+  /* azules muy oscuros: hover del boton de la cabecera y su texto sobre el hero */
+  --ink-hondo-rgb:22,41,77;
+  --ink-noche-rgb:21,34,60;
+  /* la noche: fondo del hero y del pie */
+  --noche-rgb:36,27,71;
+  /* tintas sobre la noche */
+  --tinta-clara-rgb:244,241,250;
+  --tinta-media-rgb:205,198,224;
+  --acento-rgb:195,176,255;
+  --cab-clara-rgb:237,234,249;
+  --cab-media-rgb:167,177,206;
+  --pie-texto-rgb:214,207,232;
+  --pie-apagado-rgb:155,145,188;
+  --pie-aviso-rgb:196,187,220;
+  /* el campo del hero: seis radiales y cuatro de la segunda capa */
+  --campo-1-rgb:107,79,214;
+  --campo-2-rgb:131,99,232;
+  --campo-3-rgb:91,70,194;
+  --campo-4-rgb:154,123,240;
+  --campo-5-rgb:122,90,216;
+  --campo-6-rgb:142,114,234;
+  --campo-b-1-rgb:167,134,255;
+  --campo-b-2-rgb:104,74,214;
+  --campo-b-3-rgb:140,106,245;
+  --campo-b-4-rgb:86,62,186;
+  /* la atmosfera de fondo de la pagina */
+  --atm-1-rgb:167,196,240;
+  --atm-2-rgb:146,122,214;
+  --velo:18,12,38;   /* el velo oscuro bajo el titular del hero */
+
+  /* los nombres de siempre, derivados de las tripletas */
+  --ink:rgb(var(--ink-rgb));
+  --ink-2:rgb(var(--ink-2-rgb));
+  --dim:rgb(var(--dim-rgb));
+  --bg:rgb(var(--bg-rgb));
+  --lav:rgb(var(--lav-rgb));
+  --lav-deep:rgb(var(--lav-deep-rgb));
+  --amber:rgb(var(--amber-rgb));
+  --amber-deep:rgb(var(--amber-deep-rgb));
+  --amber-dibujo:rgb(var(--amber-dibujo-rgb));
+  --tinta-clara:rgb(var(--tinta-clara-rgb));
+  --tinta-media:rgb(var(--tinta-media-rgb));
+  --acento:rgb(var(--acento-rgb));
+  --sobre-claro:rgb(var(--noche-rgb));
+  --line:rgba(var(--ink-rgb),.12);
+
   --mx:0;        /* puntero: -1 izquierda, 1 derecha */
   --my:0;        /* puntero: -1 arriba, 1 abajo */
   --max:1240px;
 }
+
+/* Notas que vivian junto a los tokens:
+
+   --dim es el tono "apagado", y se usa como TEXTO en nueve sitios: las
+   etiquetas de la ficha, los dias de la semana del calendario, las notas
+   al pie y el aviso de "Falta elegir el dia y la hora". Estuvo en
+   #A49FC0, que sobre el fondo da 2.27 de contraste cuando hace falta
+   4.5: el texto que explica por que el boton de agendar no se activa
+   era el menos legible de la pagina. #6B6589 da 4.9 y es el mismo
+   lavanda-gris, solo que legible. No subirlo de nuevo.
+
+   El ambar de los botones sobre fondo claro da 2.01, y un grafico que
+   comunica algo pide 3. Esta version es para dibujar, no para rellenar:
+   3.24 sobre el fondo. El ambar de relleno se queda como esta porque su
+   texto va en navy y asi da 5.91; en blanco daria 2.23. */
+
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
@@ -80,9 +140,9 @@ a{color:inherit;text-decoration:none}
 .atmos{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
   isolation:isolate;
   background:
-    radial-gradient(42% 38% at 13% 9%, rgba(167,196,240,.72) 0%, rgba(167,196,240,0) 70%),
-    radial-gradient(46% 42% at 88% 92%, rgba(146,122,214,.56) 0%, rgba(146,122,214,0) 70%),
-    radial-gradient(28% 26% at 54% 6%, rgba(226,161,60,.17) 0%, rgba(226,161,60,0) 72%)}
+    radial-gradient(42% 38% at 13% 9%, rgba(var(--atm-1-rgb),.72) 0%, rgba(var(--atm-1-rgb),0) 70%),
+    radial-gradient(46% 42% at 88% 92%, rgba(var(--atm-2-rgb),.56) 0%, rgba(var(--atm-2-rgb),0) 70%),
+    radial-gradient(28% 26% at 54% 6%, rgba(var(--amber-rgb),.17) 0%, rgba(var(--amber-rgb),0) 72%)}
 .grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");}
 
@@ -109,12 +169,12 @@ header nav a:hover{color:var(--ink);border-color:var(--lav)}
 .btn:not(.btn-top){min-width:min(224px,100%)}
 .btn:hover{transform:translateY(-2px)}
 .btn-top{background:var(--ink);color:#fff;padding:11px 20px;font-size:14.5px}
-.btn-top:hover{background:#16294d}
+.btn-top:hover{background:rgb(var(--ink-hondo-rgb))}
 
 header{position:fixed;top:0;left:0;right:0;z-index:40;padding:18px 0;
   transition:background-color .3s ease, box-shadow .3s ease}
-header.posado{background:rgba(245,241,251,.86);backdrop-filter:blur(12px);
-  box-shadow:0 1px 0 rgba(27,47,87,.07)}
+header.posado{background:rgba(var(--bg-rgb),.86);backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 rgba(var(--ink-rgb),.07)}
 
 /* La cabecera es fija y mide 76 px: el cuerpo empieza por debajo de ella.
    La portada se los devuelve al hero con .viaje{margin-top:-76px}, para que
@@ -127,7 +187,7 @@ body{padding-top:76px}
    su anchura: es de los costes que mas se notan al deslizar en movil, y
    ahi el efecto practicamente no se aprecia. */
 @media (max-width:900px){
-  header.posado{background:#F5F1FB;backdrop-filter:none}
+  header.posado{background:var(--bg);backdrop-filter:none}
 }
 /* La marca del menu es siempre texto, nunca la imagen. logo.png es navy sobre
    blanco opaco: sobre el hero oscuro no hay filtro que lo salve y cualquier
@@ -158,7 +218,7 @@ body{padding-top:76px}
    la lavanda, y todos miden mas que antes: cuerpo 10.55 (era 9.88),
    apagado 5.42 (era 5.23), aviso medico 8.69 (era 8.22), blanco 15.88
    (era 14.4). Si se cambia el fondo del pie, hay que mover los tres. */
-footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
+footer{background:rgb(var(--noche-rgb));color:rgb(var(--pie-texto-rgb));padding:58px 0 30px}
 /* El pie es la ficha del consultorio, no un segundo mapa del sitio. Antes
    eran cuatro columnas: una la gastaba "Consultorio" en dos lineas, otra
    repetia el menu de la cabecera, y en el telefono las cuatro caian en dos
@@ -166,15 +226,15 @@ footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
    Ahora van juntos nombre, direccion y telefono, que es lo que busca un
    paciente y lo que leen los buscadores, y al lado la navegacion. */
 .foot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
-.foot h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9B91BC;font-weight:700}
-.foot-nav a{display:block;font-size:14.5px;line-height:1.95;color:#D6CFE8}
+.foot h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--pie-apagado-rgb));font-weight:700}
+.foot-nav a{display:block;font-size:14.5px;line-height:1.95;color:rgb(var(--pie-texto-rgb))}
 .foot-nav a:hover{color:#fff}
 .wordmark{font-size:20px;font-weight:800;letter-spacing:-.025em;color:#fff;margin:0}
 .wordmark small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.11em;
-  text-transform:uppercase;color:#9B91BC;margin-top:7px}
+  text-transform:uppercase;color:rgb(var(--pie-apagado-rgb));margin-top:7px}
 
-.foot-dir{margin:26px 0 0;font-style:normal;font-size:14.5px;line-height:1.75;color:#D6CFE8}
-.foot-mapa{display:inline-block;margin-top:7px;color:#D6CFE8;
+.foot-dir{margin:26px 0 0;font-style:normal;font-size:14.5px;line-height:1.75;color:rgb(var(--pie-texto-rgb))}
+.foot-mapa{display:inline-block;margin-top:7px;color:rgb(var(--pie-texto-rgb));
   border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:1px;transition:.2s}
 .foot-mapa:hover{color:#fff;border-color:#fff}
 /* nowrap: el numero se partia en "667 751 / 2919" al caer la columna */
@@ -184,20 +244,20 @@ footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
 
 .redes{list-style:none;margin:24px 0 0;padding:0;display:flex;gap:10px}
 .redes a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
-  background:rgba(255,255,255,.08);color:#D6CFE8;
+  background:rgba(255,255,255,.08);color:rgb(var(--pie-texto-rgb));
   transition:background .2s ease, color .2s ease, transform .18s ease}
 .redes a:hover{background:rgba(255,255,255,.18);color:#fff;transform:translateY(-2px)}
 .redes a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .redes svg{width:20px;height:20px;display:block}
 
 .legal{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
-  display:grid;gap:11px;font-size:12.5px;line-height:1.6;color:#9B91BC}
+  display:grid;gap:11px;font-size:12.5px;line-height:1.6;color:rgb(var(--pie-apagado-rgb))}
 .legal p{margin:0}
 /* el aviso medico va aparte y mas claro: antes quedaba enterrado entre el
    numero de permiso y el copyright, y es el que importa */
-.legal-aviso{color:#C4BBDC}
+.legal-aviso{color:rgb(var(--pie-aviso-rgb))}
 .legal-pie{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
-.legal a{color:#D6CFE8;text-decoration:underline}
+.legal a{color:rgb(var(--pie-texto-rgb));text-decoration:underline}
 .legal a:hover{color:#fff}
 
 @media (max-width:900px){
@@ -246,14 +306,14 @@ html.cursor-propio textarea{cursor:text !important}
   transition:opacity .25s ease, scale .22s ease,
              background-color .22s ease, border-color .22s ease}
 .cursor-punto{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--lav-deep)}
-.cursor-aro.claro{border-color:#F4F1FA}
-.cursor-punto.claro{background:#F4F1FA}
+.cursor-aro.claro{border-color:var(--tinta-clara)}
+.cursor-punto.claro{background:var(--tinta-clara)}
 html.cursor-visible .cursor-aro,html.cursor-visible .cursor-punto{opacity:1}
 /* Sobre lo pulsable el aro crece y se rellena un poco. Crece con scale y
    no con width: cambiar el ancho recalcularia la maquetacion en cada
    cuadro de la transicion, y scale lo resuelve el compositor. */
-.cursor-aro.toca{scale:1.5;background:rgba(126,111,196,.16)}
-.cursor-aro.toca.claro{background:rgba(244,241,250,.18)}
+.cursor-aro.toca{scale:1.5;background:rgba(var(--lav-rgb),.16)}
+.cursor-aro.toca.claro{background:rgba(var(--tinta-clara-rgb),.18)}
 /* Y lo apagado se encoge y se raya. Al ocultar el cursor del sistema se
    pierde el not-allowed, que en el calendario es lo unico que explica por
    que un dia no se deja elegir. */

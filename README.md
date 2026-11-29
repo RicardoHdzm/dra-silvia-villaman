@@ -13,7 +13,9 @@ aviso-de-privacidad.html   borrador, pendiente de revisión legal
 css/  style.css       el cromo que comparten las dos páginas: tokens, base,
                       atmósfera, cabecera, pie y cursor. Se enlaza ANTES
                       del <style> de cada página
+      paletas.css     TEMPORAL: las paletas alternativas y el selector
 js/   cursor.js       el cursor propio, también compartido
+      paletas.js      TEMPORAL: el selector de paletas
 favicon.svg
 robots.txt
 img/  logo.png          marca en azul marino sobre blanco — ya no la carga
@@ -627,6 +629,82 @@ De producción gráfica:
 Técnicos:
 
 - **Dominio** para la línea `Sitemap:` de `robots.txt` y para `sitemap.xml`.
+
+## Selector de paletas (temporal)
+
+Para que la doctora elija colores viendo el sitio entero, en lugar de ir
+probando uno por uno. Abajo a la izquierda hay un botón **"Paleta de color"**
+que abre cinco opciones; al tocar una, todo el sitio cambia en el momento.
+
+| Paleta | Noche (hero y pie) | Acento | Fondo | Cálido |
+|---|---|---|---|---|
+| Lavanda (la actual) | `#241B47` | `#7E6FC4` | `#F5F1FB` | `#E2A13C` |
+| Salvia | `#0B2B1F` | `#588B70` | `#EEF5F3` | `#F39367` |
+| Turquesa | `#002838` | `#108DA4` | `#EDF4FB` | `#F59071` |
+| Rosa empolvado | `#351A27` | `#A36B80` | `#F8F1F2` | `#DDA34D` |
+| Arena | `#312012` | `#9C7459` | `#F6F3EF` | `#D6A74A` |
+
+**La elegida se guarda** (localStorage), así que sigue puesta al recargar y al
+pasar al aviso de privacidad, **y va en la dirección**: `?paleta=salvia`. Ese
+enlace sirve para mandarle a la doctora una paleta concreta, o para que ella
+mande la que le gustó.
+
+### Cómo se hicieron las paletas
+
+No están escritas a mano. Salen de la lavanda, que ya estaba medida, girando
+el tono de cada grupo de colores en OKLCH —neutros, acento, cálido— y
+**conservando la luminosidad**. Como el contraste depende casi solo de la
+luminosidad, cada paleta hereda la estructura de contrastes de la lavanda.
+Después se comprobó cada una con las mismas 18 parejas de WCAG: texto sobre el
+fondo, acento como texto y como borde, el icono blanco del WhatsApp, las
+estrellas, el texto del botón de agendar, el titular sobre el campo del hero
+(con el velo encima), el menú sobre el hero y los tres textos del pie. **Las
+cuatro pasan todas sin ningún ajuste**, y sus cifras quedan casi calcadas a
+las de la lavanda: cambia el tono, no la legibilidad.
+
+### Cómo funciona
+
+- **Los colores viven como tripletas** en el `:root` de `css/style.css`
+  (`--lav-rgb:126,111,196`), no como `#hex`, porque muchos se usan con
+  transparencia: `rgba(var(--lav-rgb),.16)`. Así una paleta solo cambia
+  tripletas, y todas las transparencias la siguen solas. Los nombres de
+  siempre (`--ink`, `--lav`…) se derivan de ellas.
+- **Una paleta es un bloque** `html[data-paleta="salvia"]{…}` en
+  `css/paletas.css`, que pesa más que `:root`.
+- **La línea que pone la paleta va en el `<head>`** de cada página, antes de
+  pintar; si no, se vería un instante la lavanda.
+- **El polvo del hero se pinta en canvas** y no lee el CSS solo: el selector
+  avisa con un evento `paleta` y el hero vuelve a leer `--tinta-clara`.
+- **El cursor va oscuro sobre el panel**, aunque detrás esté el hero: el panel
+  lleva `data-cursor="oscuro"`.
+
+**Lo que no cambia con la paleta, a propósito:** el blanco, el negro de las
+máscaras, el verde de "Cita verificada" (es un color con significado, no de
+marca) y la nota ámbar de pendientes del aviso.
+
+**Cómo se comprobó que la lavanda no cambió.** Antes de tocar un color se
+congeló una copia del sitio y se midieron los estilos calculados de 101
+elementos de la portada y 44 del aviso, en varios puntos de scroll, a 1280 y a
+375. Una medición de control de la copia contra sí misma dio cero. Después de
+pasar todo a tokens: **cero diferencias** en el aviso y en la portada, salvo
+la ruta de la imagen, que en la copia vive en otra carpeta. Y para comprobar
+que no quedó ningún color sin pasar a token, con cada paleta puesta se
+recorrieron todos los elementos buscando colores en el tono de la lavanda:
+cero en las cuatro, contra 249 con la lavanda puesta.
+
+De paso se corrigió un resto: el resplandor del WhatsApp al pasar el ratón
+seguía siendo verde, de cuando el botón era verde. Ahora es del acento.
+
+### Cuando la doctora elija
+
+1. Copiar las tripletas de su paleta (su bloque en `css/paletas.css`) al
+   `:root` de `css/style.css`, en lugar de las de la lavanda. Si elige la
+   lavanda, este paso no hace falta.
+2. Borrar `css/paletas.css` y `js/paletas.js`.
+3. Quitar de `index.html` el `<link>` de `paletas.css`, el `<script>` de
+   `paletas.js` y las líneas del `<head>` que leen la paleta. En
+   `aviso-de-privacidad.html`, el `<link>` y su `<script>` del `<head>`.
+4. Actualizar la tabla de la sección de abajo con los colores nuevos.
 
 ## Paleta
 

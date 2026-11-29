@@ -10,3 +10,6 @@ desktop.ini
 # por si mas adelante entra un build
 node_modules/
 dist/
+
+# configuracion local de Claude Code (servidor de pruebas); el repo es publico
+.claude/

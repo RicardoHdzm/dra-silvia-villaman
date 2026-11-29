@@ -1,0 +1,216 @@
+/* css/paletas.css — el selector de paletas. TEMPORAL.
+
+   Existe para que la doctora vea el sitio en varias paletas y elija una, sin
+   ir haciendo pruebas una por una. Cuando elija:
+
+     1. copiar las tripletas de su paleta (el bloque html[data-paleta="..."]
+        de abajo) al :root de css/style.css, en lugar de las de la lavanda;
+     2. borrar este archivo y js/paletas.js, quitar sus <link>/<script> de
+        index.html y aviso-de-privacidad.html, y quitar las dos lineas que
+        leen la paleta en el <head> de cada pagina.
+
+   Las paletas no estan escritas a mano: salen de la lavanda girando el tono
+   de cada grupo de colores (neutros, acento, calido) en OKLCH y conservando
+   la luminosidad. Por eso heredan sus contrastes, y cada una se comprobo con
+   las mismas 18 parejas de WCAG que la lavanda: todas pasan sin ajustes.
+
+   Solo cambian tripletas --x-rgb: el resto del sitio las lee de ahi, asi que
+   una paleta es solo este bloque de variables. El selector aplica la paleta
+   con data-paleta en <html>; html[data-paleta] pesa mas que :root. */
+
+/* Salvia. Verdes suaves y un toque terracota: natural y tranquila. */
+html[data-paleta="salvia"]{
+  --ink-rgb:38,54,33;
+  --ink-2-rgb:68,89,70;
+  --dim-rgb:90,113,103;
+  --bg-rgb:238,245,243;
+  --lav-rgb:88,139,112;
+  --lav-deep-rgb:57,106,78;
+  --amber-rgb:243,147,103;
+  --amber-deep-rgb:216,122,83;
+  --amber-dibujo-rgb:197,109,76;
+  --ink-hondo-rgb:33,47,28;
+  --ink-noche-rgb:28,38,25;
+  --noche-rgb:11,43,31;
+  --tinta-clara-rgb:238,244,243;
+  --tinta-media-rgb:190,207,201;
+  --acento-rgb:154,203,180;
+  --cab-clara-rgb:229,239,235;
+  --cab-media-rgb:169,182,169;
+  --pie-texto-rgb:199,216,210;
+  --pie-apagado-rgb:132,160,150;
+  --pie-aviso-rgb:177,199,191;
+  --campo-1-rgb:39,127,83;
+  --campo-2-rgb:59,147,106;
+  --campo-3-rgb:36,113,70;
+  --campo-4-rgb:88,166,131;
+  --campo-5-rgb:51,136,98;
+  --campo-6-rgb:79,157,120;
+  --campo-b-1-rgb:98,178,143;
+  --campo-b-2-rgb:31,125,79;
+  --campo-b-3-rgb:64,156,114;
+  --campo-b-4-rgb:26,106,64;
+  --atm-1-rgb:153,206,202;
+  --atm-2-rgb:95,155,128;
+  --velo:4,21,15;
+}
+
+/* Turquesa. El verde azulado de su marca, con coral: confianza clínica sin frialdad. */
+html[data-paleta="turquesa"]{
+  --ink-rgb:0,56,60;
+  --ink-2-rgb:35,92,101;
+  --dim-rgb:78,112,130;
+  --bg-rgb:237,244,251;
+  --lav-rgb:16,141,164;
+  --lav-deep-rgb:12,106,121;
+  --amber-rgb:245,144,113;
+  --amber-deep-rgb:217,119,93;
+  --amber-dibujo-rgb:199,107,86;
+  --ink-hondo-rgb:0,49,52;
+  --ink-noche-rgb:0,41,44;
+  --noche-rgb:0,40,56;
+  --tinta-clara-rgb:237,244,249;
+  --tinta-media-rgb:184,206,221;
+  --acento-rgb:120,204,230;
+  --cab-clara-rgb:226,239,246;
+  --cab-media-rgb:152,185,190;
+  --pie-texto-rgb:194,215,229;
+  --pie-apagado-rgb:120,158,181;
+  --pie-aviso-rgb:169,197,216;
+  --campo-1-rgb:15,122,139;
+  --campo-2-rgb:20,143,166;
+  --campo-3-rgb:2,109,122;
+  --campo-4-rgb:22,164,195;
+  --campo-5-rgb:12,132,155;
+  --campo-6-rgb:27,154,180;
+  --campo-b-1-rgb:17,177,212;
+  --campo-b-2-rgb:14,119,135;
+  --campo-b-3-rgb:0,152,179;
+  --campo-b-4-rgb:3,101,115;
+  --atm-1-rgb:147,205,220;
+  --atm-2-rgb:33,155,185;
+  --velo:0,20,31;
+}
+
+/* Rosa empolvado. Rosa suave y ciruela con dorado: cercana y cálida. */
+html[data-paleta="rosa"]{
+  --ink-rgb:60,41,62;
+  --ink-2-rgb:97,74,93;
+  --dim-rgb:123,99,108;
+  --bg-rgb:248,241,242;
+  --lav-rgb:163,107,128;
+  --lav-deep-rgb:128,75,99;
+  --amber-rgb:221,163,77;
+  --amber-deep-rgb:196,137,52;
+  --amber-dibujo-rgb:180,123,46;
+  --ink-hondo-rgb:52,35,55;
+  --ink-noche-rgb:42,30,43;
+  --noche-rgb:53,26,39;
+  --tinta-clara-rgb:247,241,242;
+  --tinta-media-rgb:216,197,202;
+  --acento-rgb:228,173,189;
+  --cab-clara-rgb:244,233,236;
+  --cab-media-rgb:188,172,185;
+  --pie-texto-rgb:224,206,211;
+  --pie-apagado-rgb:173,143,153;
+  --pie-aviso-rgb:209,186,192;
+  --campo-1-rgb:159,77,116;
+  --campo-2-rgb:181,97,131;
+  --campo-3-rgb:141,67,105;
+  --campo-4-rgb:198,120,147;
+  --campo-5-rgb:168,88,120;
+  --campo-6-rgb:189,111,140;
+  --campo-b-1-rgb:212,131,158;
+  --campo-b-2-rgb:157,72,113;
+  --campo-b-3-rgb:192,103,139;
+  --campo-b-4-rgb:134,60,98;
+  --atm-1-rgb:211,185,207;
+  --atm-2-rgb:181,119,139;
+  --velo:28,11,19;
+}
+
+/* Arena. Tonos tierra y dorado: sobria y elegante. */
+html[data-paleta="arena"]{
+  --ink-rgb:64,42,37;
+  --ink-2-rgb:98,77,69;
+  --dim-rgb:118,104,92;
+  --bg-rgb:246,243,239;
+  --lav-rgb:156,116,89;
+  --lav-deep-rgb:124,83,59;
+  --amber-rgb:214,167,74;
+  --amber-deep-rgb:190,141,48;
+  --amber-dibujo-rgb:175,127,41;
+  --ink-hondo-rgb:57,37,32;
+  --ink-noche-rgb:45,31,27;
+  --noche-rgb:49,32,18;
+  --tinta-clara-rgb:245,242,239;
+  --tinta-media-rgb:210,201,191;
+  --acento-rgb:218,182,155;
+  --cab-clara-rgb:241,235,230;
+  --cab-media-rgb:189,174,168;
+  --pie-texto-rgb:218,210,201;
+  --pie-apagado-rgb:165,149,134;
+  --pie-aviso-rgb:202,191,179;
+  --campo-1-rgb:153,91,50;
+  --campo-2-rgb:172,112,69;
+  --campo-3-rgb:137,79,44;
+  --campo-4-rgb:187,135,94;
+  --campo-5-rgb:159,103,61;
+  --campo-6-rgb:179,125,85;
+  --campo-b-1-rgb:200,146,104;
+  --campo-b-2-rgb:151,87,45;
+  --campo-b-3-rgb:182,120,74;
+  --campo-b-4-rgb:130,73,37;
+  --atm-1-rgb:207,193,164;
+  --atm-2-rgb:172,131,99;
+  --velo:25,15,7;
+}
+
+/* ---------- el selector ----------
+   Abajo a la izquierda, porque abajo a la derecha va el WhatsApp. Blanco y
+   con sombra en cualquier paleta: tiene que verse igual sobre el hero oscuro
+   que sobre la pagina clara. Las muestras de cada paleta van con sus colores
+   fijos (no con tokens), porque ensenan la paleta que todavia no esta puesta. */
+.paletas{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  z-index:46;font-family:inherit}
+.paletas-boton{display:inline-flex;align-items:center;gap:10px;
+  padding:9px 15px 9px 10px;border-radius:999px;
+  border:1px solid rgba(var(--ink-rgb),.1);background:rgba(255,255,255,.96);
+  color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;letter-spacing:-.01em;
+  box-shadow:0 8px 26px rgba(var(--ink-rgb),.18), 0 1px 3px rgba(var(--ink-rgb),.1);
+  cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+.paletas-boton:hover{transform:translateY(-2px)}
+.paletas-boton:focus-visible,.paletas-op:focus-visible{outline:2px solid var(--lav-deep);outline-offset:3px}
+.paletas-puntos{display:inline-flex}
+.paletas-puntos i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;
+  margin-left:-6px;box-shadow:0 0 0 1px rgba(var(--ink-rgb),.08)}
+.paletas-puntos i:first-child{margin-left:0}
+
+.paletas-panel{position:absolute;left:0;bottom:calc(100% + 10px);
+  width:min(340px,calc(100vw - 36px));padding:12px;border-radius:20px;
+  background:#fff;border:1px solid rgba(var(--ink-rgb),.08);
+  box-shadow:0 22px 60px rgba(var(--ink-rgb),.22), 0 2px 8px rgba(var(--ink-rgb),.08)}
+.paletas-panel[hidden]{display:none}
+.paletas-titulo{margin:4px 8px 8px;font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--dim)}
+.paletas-lista{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.paletas-op{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;
+  width:100%;padding:9px 10px;border-radius:13px;border:1.5px solid transparent;
+  background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;
+  transition:background-color .15s ease, border-color .15s ease}
+.paletas-op:hover{background:rgba(var(--ink-rgb),.045)}
+.paletas-op[aria-pressed="true"]{border-color:var(--lav);background:rgba(var(--lav-rgb),.09)}
+.paletas-tira{grid-row:span 2;display:flex;width:58px;height:36px;border-radius:9px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.paletas-tira i{flex:1}
+.paletas-tira i:first-child{flex:1.6}
+.paletas-op b{font-size:14.5px;font-weight:800;letter-spacing:-.015em}
+.paletas-op small{font-size:12px;line-height:1.35;color:var(--ink-2)}
+.paletas-nota{margin:10px 8px 4px;font-size:11.5px;line-height:1.45;color:var(--dim)}
+/* En pantallas angostas el panel ocupa casi todo el ancho y su esquina de
+   abajo a la derecha alcanza la columna del WhatsApp, que sube 74 px desde el
+   borde. Aqui se separa mas del boton (que mide 37 px y esta a 18 del borde):
+   18 + 37 + 28 = 83, que libra los 74 con aire. Por encima de 460 px el panel
+   no llega a esa columna y se queda pegado al boton. */
+@media (max-width:460px){ .paletas-panel{bottom:calc(100% + 28px)} }
+@media print{ .paletas{display:none} }
