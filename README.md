@@ -314,17 +314,26 @@ no está escondida detrás de nada.
 
 ### El hero sigue al puntero
 
-Tres capas a distinto paso: el campo de atrás se mueve 16px con el ratón, el
-de delante 24px **al revés**, y el titular 7px a favor. Lo que se lee como
+Tres capas a distinto paso: el campo de atrás se mueve 26px con el ratón, el
+de delante 38px **al revés**, y el titular 5px a favor. Lo que se lee como
 profundidad es la diferencia; si las tres fueran igual se vería una estampa
 deslizándose entera.
+
+**El reparto no es el primero que se probó.** Empezó en 16 / −24 / 7 y se
+sentía flojo. El titular está centrado y no tiene nada contra qué
+compararse, así que 7px de deriva no se leen; lo que de verdad se ve es el
+cruce de los dos campos, porque al ir en sentidos contrarios cambia el color
+donde se solapan. Así que el movimiento se fue al fondo y se le quitó al
+texto. El suavizado bajó a la vez de 0.07 a 0.05 para que la inercia se
+note más.
 
 - **Va en `translate`, no dentro de `transform`.** Los dos campos ya tienen
   una animación sobre `transform` (`vaivén` y `deriva`), y una animación se
   queda con la propiedad entera: escribir `transform` aquí borraría el vaivén.
   `translate` es una propiedad aparte que se compone con `transform`, así que
-  conviven. Comprobado: con el puntero arriba a la derecha, `.campo` traslada
-  `12.2px −7.6px` y su `transform` sigue siendo `matrix(1.04871, …)`.
+  conviven. Comprobado (con el primer reparto): con el puntero arriba a la
+  derecha, `.campo` trasladaba `12.2px −7.6px` y su `transform` seguía
+  siendo `matrix(1.04871, …)`.
 - **No abre un bucle propio.** Se cuelga del `requestAnimationFrame` que ya
   dibuja el polvo, que solo corre mientras el hero está a la vista y la
   pestaña delante. Un segundo bucle costaría más que el polvo entero.
@@ -337,7 +346,8 @@ deslizándose entera.
   el recálculo de estilo se quede en el hero (tres elementos) y no recorra la
   página. El valor por defecto sí vive en `:root`.
 - **Solo escribe cuando el valor cambia.** El suavizado persigue el objetivo
-  un 7% por cuadro y se engancha cuando queda menos de 0.0015, así que al
+  un 5% por cuadro —el 90% en tres cuartos de segundo a 60 Hz— y se
+  engancha cuando queda menos de 0.0015, así que al
   parar el ratón deja de escribirse: el bucle sigue por el polvo pero ya no
   provoca recálculo.
 
@@ -348,9 +358,17 @@ sin `prefers-reduced-motion`: en una pantalla táctil `pointermove` se dispara
 al arrastrar y el hero pegaría un salto en cada toque. Medido en 375×812:
 `--mx` nunca se escribe y el titular queda en `0px`.
 
-El titular se mueve 7px como mucho, menos que el relleno del botón, y como el
-suavizado lo deja quieto en cuanto el ratón se para, el botón no se escapa
-justo al ir a pulsarlo. **No subir esa cifra** sin volver a pensar en eso.
+El titular se mueve 5px como mucho, muy por debajo del relleno del botón, y
+como el suavizado lo deja quieto en cuanto el ratón se para, el botón no se
+escapa justo al ir a pulsarlo. **No subir esa cifra** sin volver a pensar en
+eso.
+
+**Los campos se dibujan más grandes que la pantalla para que esto quepa**
+(120 % con −10 %, y 160 % con −30 %). Medido con el ratón en cada esquina y
+el vaivén congelado en cada extremo: a 1280×860 el campo de atrás sobra al
+menos 66px por cada lado, y a 800×500 al menos 33. En el teléfono no corre.
+**Si se suben estas cifras hay que repetir esa medición**, o aparecerá una
+franja clara en el borde, que es el fondo de la página asomando.
 
 ## Concepto
 
