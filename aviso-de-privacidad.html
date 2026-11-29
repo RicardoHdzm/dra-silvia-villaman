@@ -31,6 +31,7 @@
   --ink:#1B2F57; --ink-2:#44507A; --dim:#6B6589; --bg:#F5F1FB;
   --lav:#7E6FC4; --lav-deep:#5B4FA3; --line:rgba(27,47,87,.12);
   --max:1240px;
+  --riel:#E6E0F2;  /* riel de la barra de desplazamiento */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -41,6 +42,49 @@ body{margin:0;background:var(--bg);color:var(--ink);
   overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(100% - 48px,var(--max));margin-inline:auto}
+/* ---------- la barra de desplazamiento ---------- */
+/* Dos sintaxis para lo mismo, y ninguna cubre a los dos navegadores:
+   scrollbar-width y scrollbar-color son las estandar (Firefox, y Chrome
+   desde la 121); los pseudoelementos ::-webkit-scrollbar son los que
+   entienden Safari y el Chrome anterior. Van las dos.
+
+   Lo de las dos sintaxis tiene una trampa que hay que respetar: desde la
+   version 121, Chrome apaga el dibujo de ::-webkit-scrollbar en cuanto la
+   pagina declara scrollbar-color o scrollbar-width, y se queda con la
+   version estandar, que es mas basta —sin pastilla redondeada ni margen.
+   Medido aqui: con las dos sueltas la barra salia de 10px, la del "thin",
+   no de los 12 del dibujo. Por eso la pareja estandar va detras de una
+   consulta que solo falla en Firefox, que es el unico que la necesita.
+
+   Todo va colgado de html, no suelto: una regla ::-webkit-scrollbar sin
+   selector delante pinta TODO lo que se desplace dentro de la pagina. Hoy
+   no hay ninguna caja con overflow, pero el dia que la haya conviene que
+   se quede con su barra nativa, que en una caja chica se ve mejor.
+
+   El riel es un lavanda casi igual al fondo —1.16 de contraste, se lee
+   como un surco y no como una franja— y el dedo es --lav, que sobre ese
+   riel da 3.29: un grafico que comunica algo pide 3:1. Al pasar el puntero
+   sube a --lav-deep, 5.27. El borde de 3px transparente con
+   background-clip:padding-box es lo que afina el dedo a una pastilla de
+   6px sin que el area para agarrarlo baje de 12px, y al ser transparente
+   deja ver la linea del riel por debajo en vez de cortarla.
+
+   Los webkit van dentro de pointer:fine a proposito: en un telefono la
+   barra es una superposicion que aparece y se va sola, y darle un ancho la
+   convierte en una barra permanente que come pantalla. */
+@supports not selector(::-webkit-scrollbar){
+  html{scrollbar-width:thin;scrollbar-color:var(--lav) var(--riel)}
+}
+@media (pointer:fine){
+  html::-webkit-scrollbar{width:12px}
+  html::-webkit-scrollbar-track{background:var(--riel);
+    box-shadow:inset 1px 0 0 var(--line)}
+  html::-webkit-scrollbar-thumb{background:var(--lav);border-radius:999px;
+    border:3px solid transparent;background-clip:padding-box}
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active{background:var(--lav-deep)}
+  html::-webkit-scrollbar-button{display:none;width:0;height:0}
+}
 
 /* ---------- atmosfera ---------- */
 /* Fondo de toda la pagina. Era un elemento fijo con tres circulos de 62vw

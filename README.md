@@ -501,6 +501,7 @@ número lo que decide si un tono se puede usar para texto o no.
 | Ámbar de relleno | `#E2A13C` / `#C9871F` | con texto navy encima: 5.91 |
 | Ámbar de dibujo | `#B9791A` | 3.24 |
 | Pie | `#241B47` | cuerpo 10.55, apagado 5.42 |
+| Riel de la barra (`--riel`) | `#E6E0F2` | 1.16 sobre el fondo; el dedo encima, 3.29 |
 
 Tres cosas que no son obvias y que ya costaron una vez:
 
@@ -538,6 +539,27 @@ sobre la página pero 2.34 sobre el hero, donde casi desaparecería; el verde
 daba 1.78 sobre la página. El icono blanco sobre el lavanda mide 4.24. A
 cambio se pierde el verde de WhatsApp, que se reconoce al vuelo y es lo que su
 guía de marca pide; queda la silueta del icono, que es bastante distintiva.
+
+**La barra de desplazamiento también es del sitio.** El riel (`--riel`) es un
+lavanda a 1.16 del fondo: se lee como un surco, no como una franja. El dedo es
+`--lav`, que sobre ese riel da 3.29, justo por encima del 3:1 que pide un
+gráfico que comunica algo, y al pasar el puntero sube a `--lav-deep`, 5.27.
+
+Dos cosas que no son obvias y que costaron una medición:
+
+- **Chrome apaga `::-webkit-scrollbar` en cuanto la página declara
+  `scrollbar-color` o `scrollbar-width`** (desde la 121). Con las dos sintaxis
+  sueltas la barra salía de 10px, la del `thin` estándar, sin pastilla ni
+  margen. Por eso la pareja estándar vive dentro de
+  `@supports not selector(::-webkit-scrollbar)`, que solo falla en Firefox, que
+  es el único navegador que la necesita. **No sacarla de ahí.**
+- **Los `::-webkit-scrollbar` van dentro de `@media (pointer:fine)`.** En un
+  teléfono la barra es una superposición que aparece y se va sola; darle un
+  ancho la convierte en una barra fija que come pantalla. Medido: en 375×812 el
+  ancho de la barra es 0.
+
+El bloque entero está **duplicado en las dos páginas**, igual que el resto del
+cromo. Es uno más para la lista de lo que hay que mover a `css/style.css`.
 
 ## Una trampa del CSS que ya costó una vez
 
