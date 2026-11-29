@@ -50,12 +50,24 @@ setTimeout(function(){ document.documentElement.className += " listo"; }, 1200);
 :root{
   --ink:#1B2F57;
   --ink-2:#44507A;
-  --dim:#A49FC0;
+  /* --dim es el tono "apagado", y se usa como TEXTO en nueve sitios: las
+     etiquetas de la ficha, los dias de la semana del calendario, las notas
+     al pie y el aviso de "Falta elegir el dia y la hora". Estuvo en
+     #A49FC0, que sobre el fondo da 2.27 de contraste cuando hace falta
+     4.5: el texto que explica por que el boton de agendar no se activa
+     era el menos legible de la pagina. #6B6589 da 4.9 y es el mismo
+     lavanda-gris, solo que legible. No subirlo de nuevo. */
+  --dim:#6B6589;
   --bg:#F5F1FB;
   --lav:#7E6FC4;
   --lav-deep:#5B4FA3;
   --amber:#E2A13C;
   --amber-deep:#C9871F;
+  /* El ambar de los botones sobre fondo claro da 2.01, y un grafico que
+     comunica algo pide 3. Esta version es para dibujar, no para rellenar:
+     3.24 sobre el fondo. El ambar de relleno se queda como esta porque su
+     texto va en navy y asi da 5.91; en blanco daria 2.23. */
+  --amber-dibujo:#B9791A;
   --line:rgba(27,47,87,.12);
   --mx:0;        /* puntero: -1 izquierda, 1 derecha */
   --my:0;        /* puntero: -1 arriba, 1 abajo */
@@ -668,7 +680,7 @@ section{position:relative;padding:94px 0}
 .op-ver{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
   padding:4px 10px;border-radius:999px;background:#E4F2EA;color:#1F6B4A}
 .op-ver svg{width:12px;height:12px;flex:none}
-.estrellas{margin-left:auto;display:inline-flex;gap:2px;color:var(--amber)}
+.estrellas{margin-left:auto;display:inline-flex;gap:2px;color:var(--amber-dibujo)}
 .estrellas svg{width:15px;height:15px}
 .op q{quotes:none;display:block;font-size:16px;line-height:1.55;color:var(--ink)}
 .op-pie{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
@@ -718,15 +730,33 @@ section{position:relative;padding:94px 0}
    sintomas. */
 .wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
   z-index:45;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
-  background:#25D366;color:#fff;
-  box-shadow:0 6px 20px rgba(18,140,70,.34), 0 2px 6px rgba(27,47,87,.18);
+  /* Lavanda y no el verde de WhatsApp. El tono es --lav (#7E6FC4), y es el
+     unico de la paleta que sirve aqui: desde que el boton se ve tambien
+     sobre el hero, el circulo tiene que distinguirse de DOS fondos, el
+     claro de la pagina y el morado del hero. Medido contra los dos:
+     --lav 3.8 y 3.75, los dos por encima del 3 que pide un grafico.
+     --lav-deep daria 6.1 sobre la pagina pero 2.34 sobre el hero, donde
+     casi desapareceria; el verde daba 1.78 sobre la pagina.
+     El icono blanco sobre el lavanda mide 4.24.
+     A cambio se pierde el verde de WhatsApp, que se reconoce al vuelo;
+     queda la silueta del icono, que es bastante distintiva. */
+  background:var(--lav);color:#fff;
+  box-shadow:0 6px 20px rgba(91,79,163,.34), 0 2px 6px rgba(27,47,87,.18);
   transition:transform .18s ease, box-shadow .18s ease, opacity .25s ease}
 .wa svg{width:30px;height:30px;display:block}
 .wa:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(18,140,70,.44)}
 .wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .wa{transition:none} }
 
-footer{background:#16294D;color:#CFD6E6;padding:58px 0 30px}
+/* El pie va en el morado profundo del hero, no en navy. Es el mismo
+   #241B47 del campo, asi que la pagina abre y cierra con el mismo color y
+   lo claro queda en medio; no es un morado nuevo, es el que ya estaba.
+
+   Los tres tonos de texto se movieron con el fondo, de la familia azul a
+   la lavanda, y todos miden mas que antes: cuerpo 10.55 (era 9.88),
+   apagado 5.42 (era 5.23), aviso medico 8.69 (era 8.22), blanco 15.88
+   (era 14.4). Si se cambia el fondo del pie, hay que mover los tres. */
+footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
 /* El pie es la ficha del consultorio, no un segundo mapa del sitio. Antes
    eran cuatro columnas: una la gastaba "Consultorio" en dos lineas, otra
    repetia el menu de la cabecera, y en el telefono las cuatro caian en dos
@@ -734,15 +764,15 @@ footer{background:#16294D;color:#CFD6E6;padding:58px 0 30px}
    Ahora van juntos nombre, direccion y telefono, que es lo que busca un
    paciente y lo que leen los buscadores, y al lado la navegacion. */
 .foot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
-.foot h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8E9CBC;font-weight:700}
-.foot-nav a{display:block;font-size:14.5px;line-height:1.95;color:#CFD6E6}
+.foot h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9B91BC;font-weight:700}
+.foot-nav a{display:block;font-size:14.5px;line-height:1.95;color:#D6CFE8}
 .foot-nav a:hover{color:#fff}
 .wordmark{font-size:20px;font-weight:800;letter-spacing:-.025em;color:#fff;margin:0}
 .wordmark small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.11em;
-  text-transform:uppercase;color:#8E9CBC;margin-top:7px}
+  text-transform:uppercase;color:#9B91BC;margin-top:7px}
 
-.foot-dir{margin:26px 0 0;font-style:normal;font-size:14.5px;line-height:1.75;color:#CFD6E6}
-.foot-mapa{display:inline-block;margin-top:7px;color:#CFD6E6;
+.foot-dir{margin:26px 0 0;font-style:normal;font-size:14.5px;line-height:1.75;color:#D6CFE8}
+.foot-mapa{display:inline-block;margin-top:7px;color:#D6CFE8;
   border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:1px;transition:.2s}
 .foot-mapa:hover{color:#fff;border-color:#fff}
 /* nowrap: el numero se partia en "667 751 / 2919" al caer la columna */
@@ -752,20 +782,20 @@ footer{background:#16294D;color:#CFD6E6;padding:58px 0 30px}
 
 .redes{list-style:none;margin:24px 0 0;padding:0;display:flex;gap:10px}
 .redes a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
-  background:rgba(255,255,255,.08);color:#CFD6E6;
+  background:rgba(255,255,255,.08);color:#D6CFE8;
   transition:background .2s ease, color .2s ease, transform .18s ease}
 .redes a:hover{background:rgba(255,255,255,.18);color:#fff;transform:translateY(-2px)}
 .redes a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .redes svg{width:20px;height:20px;display:block}
 
 .legal{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
-  display:grid;gap:11px;font-size:12.5px;line-height:1.6;color:#8E9CBC}
+  display:grid;gap:11px;font-size:12.5px;line-height:1.6;color:#9B91BC}
 .legal p{margin:0}
 /* el aviso medico va aparte y mas claro: antes quedaba enterrado entre el
    numero de permiso y el copyright, y es el que importa */
-.legal-aviso{color:#B9C4DC}
+.legal-aviso{color:#C4BBDC}
 .legal-pie{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
-.legal a{color:#CFD6E6;text-decoration:underline}
+.legal a{color:#D6CFE8;text-decoration:underline}
 .legal a:hover{color:#fff}
 
 /* aparicion al bajar */

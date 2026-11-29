@@ -463,14 +463,56 @@ Técnicos:
 
 ## Paleta
 
-| Uso | Valor |
-|---|---|
-| Texto y estructura | `#1B2F57` |
-| Texto secundario | `#44507A` |
-| Fondo | `#F5F1FB` |
-| Lavanda | `#7E6FC4` / `#5B4FA3` |
-| Acento (solo CTA) | `#E2A13C` / `#C9871F` |
-| Pie | `#16294D` |
+Cada fila trae su contraste medido sobre el fondo que le toca, porque es el
+número lo que decide si un tono se puede usar para texto o no.
+
+| Uso | Valor | Contraste |
+|---|---|---|
+| Texto y estructura | `#1B2F57` | 11.85 sobre el fondo |
+| Texto secundario | `#44507A` | 7.05 |
+| Apagado (`--dim`) | `#6B6589` | 4.9 |
+| Fondo | `#F5F1FB` | — |
+| Lavanda | `#7E6FC4` / `#5B4FA3` | 3.8 (solo bordes) / 6.1 |
+| Ámbar de relleno | `#E2A13C` / `#C9871F` | con texto navy encima: 5.91 |
+| Ámbar de dibujo | `#B9791A` | 3.24 |
+| Pie | `#241B47` | cuerpo 10.55, apagado 5.42 |
+
+Tres cosas que no son obvias y que ya costaron una vez:
+
+- **`--dim` estuvo en `#A49FC0`, que da 2.27, y se usa como TEXTO** en nueve
+  sitios: las etiquetas de la ficha, los días de la semana del calendario, las
+  notas al pie y el aviso de "Falta elegir el día y la hora". Ese último es el
+  que explica por qué no se activa el botón de agendar, y era el texto menos
+  legible de la página. A `#6B6589` da 4.9 y sigue siendo el mismo
+  lavanda-gris apagado. **No volver a subirlo.** Vive duplicado en
+  `aviso-de-privacidad.html`, que tiene sus propios tokens: si se mueve aquí,
+  se mueve allá.
+- **El botón ámbar pasa porque su texto va en navy**, no en blanco: `--ink`
+  sobre ámbar da 5.91, y blanco daría 2.23. Si alguna vez se cambia ese texto
+  a blanco por estética, se rompe.
+- **Hay dos ámbares y no son intercambiables.** El de relleno (`--amber`) es
+  para fondos con texto oscuro encima. El de dibujo (`--amber-dibujo`) es para
+  trazos sobre el fondo claro —hoy las estrellas de las opiniones—, donde un
+  gráfico que comunica algo pide 3:1 y el de relleno solo daba 2.01.
+  `--amber` ya no se usa por `var()`: el botón escribe su `rgba()` a mano
+  porque necesita alfa variable.
+
+**El pie va en el morado profundo del hero**, el mismo `#241B47` del campo, no
+en un morado nuevo: la página abre y cierra con el mismo color y lo claro
+queda en medio. Sus tres tonos de texto se movieron con él de la familia azul
+a la lavanda, y los cuatro miden más que en el navy anterior: cuerpo 10.55
+(era 9.88), apagado 5.42 (era 5.23), aviso médico 8.69 (era 8.22), blanco
+15.88 (era 14.4). Si se cambia el fondo del pie, hay que mover los tres.
+
+**El botón flotante de WhatsApp va en `--lav`, no en el verde de WhatsApp.**
+Es el único tono de la paleta que sirve ahí: desde que el botón se ve también
+sobre el hero, el círculo tiene que distinguirse de **dos** fondos, el claro
+de la página y el morado del hero. Medido contra los dos: `--lav` da 3.8 y
+3.75, ambos por encima del 3 que pide un gráfico. `--lav-deep` daría 6.1
+sobre la página pero 2.34 sobre el hero, donde casi desaparecería; el verde
+daba 1.78 sobre la página. El icono blanco sobre el lavanda mide 4.24. A
+cambio se pierde el verde de WhatsApp, que se reconoce al vuelo y es lo que su
+guía de marca pide; queda la silueta del icono, que es bastante distintiva.
 
 ## Una trampa del CSS que ya costó una vez
 
