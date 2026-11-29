@@ -511,17 +511,25 @@ section{position:relative;padding:94px 0}
 .doc{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:center}
 .doc p{margin:0 0 16px;font-size:16.5px;line-height:1.62;color:var(--ink-2);max-width:54ch}
 .doc .lead{font-size:20px;line-height:1.5;color:var(--ink);font-weight:500;margin-bottom:20px}
-/* El retrato va suelto, sin marco ni tarjeta: la foto no trae transparencia,
-   pero su fondo es casi blanco y multiply lo disuelve en el lavanda de la
-   pagina. La mascara de abajo se come la sombra del piso del set, que es lo
-   unico que delataria que hay un rectangulo. El encuadre se detiene al 90% de
-   ancho porque del 93.6% en adelante empieza el texto del fondo. */
-.doc-foto{position:relative;aspect-ratio:456/753;width:min(100%,430px);justify-self:center;
-  background-image:url("img/dra-retrato.webp");
-  background-size:119% auto;background-position:37.5% 27.3%;background-repeat:no-repeat;
-  mix-blend-mode:multiply;
-  -webkit-mask-image:linear-gradient(to bottom, #000 72%, transparent 97%);
-  mask-image:linear-gradient(to bottom, #000 72%, transparent 97%)}
+/* El retrato va suelto, sin marco ni tarjeta, y ya trae el fondo quitado:
+   es un WebP con transparencia, recortado a la figura con 6 px de margen
+   para no comerse los bordes suaves del pelo. Por eso la caja tiene el
+   tamano exacto de la imagen (474x796) y no hace falta encuadrar nada.
+
+   Lo que ya no lleva, y por que: la foto anterior era opaca con fondo casi
+   blanco, y necesitaba mix-blend-mode:multiply para disolverlo en el
+   lavanda, un recorte con zoom para esconder un texto del borde derecho y
+   una mascara para la sombra del piso. Con transparencia, el multiply
+   tenia a la doctora del color de la pagina, asi que se fue con lo demas.
+
+   La mascara que queda es otra cosa: la foto corta el saco por abajo en
+   recto, y eso se difumina en el ultimo 14%. Empieza en 86 y no antes
+   porque las manos terminan hacia el 84%, y no tienen que transparentarse. */
+.doc-foto{position:relative;aspect-ratio:474/796;width:min(100%,430px);justify-self:center;
+  background-image:url("img/dra-retrato-sin-fondo.webp");
+  background-size:100% 100%;background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom, #000 86%, transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 86%, transparent 100%)}
 
 .facts{list-style:none;margin:30px 0 0;padding:0;
   display:grid;grid-template-columns:1fr 1fr;gap:0 36px}

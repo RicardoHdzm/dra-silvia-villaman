@@ -19,8 +19,11 @@ robots.txt
 img/  logo.png          marca en azul marino sobre blanco — ya no la carga
                         ninguna página: las dos escriben la marca en texto
       logo-blanco.png   marca en blanco sobre verde azulado — sin usar, ver abajo
-      dra-retrato.webp  foto de estudio, la de la ficha (42 KB, la que carga)
-      dra-retrato.png   el original sin comprimir, material de origen
+      dra-retrato-sin-fondo.webp  el retrato de la ficha, sin fondo y
+                                  recortado a la figura (33 KB, la que carga)
+      dra-retrato-sin-fondo.png   su original con transparencia, material de origen
+      dra-retrato.webp  el retrato anterior, con fondo — ya no lo carga nada
+      dra-retrato.png   su original, material de origen
       dra-flyer.webp    el flyer original, material de origen, ya no se usa
 ```
 
@@ -534,23 +537,34 @@ elegir. Los días deshabilitados se saltan.
 
 ## La foto de la ficha
 
-`img/dra-retrato.png` (543×846), la de estudio con saco negro.
+`img/dra-retrato-sin-fondo.webp`, la de estudio con saco negro, **ya sin
+fondo**: transparencia de verdad, con bordes suaves en el pelo. Sale de
+`dra-retrato-sin-fondo.png` (543×846), recortada a la figura con 6 px de
+margen (474×796) y a calidad 88: pesa 33 KB, menos que los 42 de la versión
+con fondo. Se convirtió con ffmpeg, que sí trae codificador WebP con alfa:
 
-**No trae transparencia**, pese a ser PNG con canal alfa: el fondo es blanco
-opaco. No hace falta recortarla, porque `mix-blend-mode: multiply` funde ese
-blanco con la tarjeta y el resultado es limpio.
-
-El encuadre es por CSS, en `.doc-foto`:
-
-```css
-aspect-ratio: 434/491;
-background-size: 125% auto;
-background-position: 40% 9.5%;
+```
+ffmpeg -i dra-retrato-sin-fondo.png -vf "crop=474:796:50:50" \
+       -c:v libwebp -quality 88 -compression_level 6 -pix_fmt yuva420p \
+       dra-retrato-sin-fondo.webp
 ```
 
-**El ancho se corta al 88% a propósito.** Del 93.6% en adelante la foto trae el
-texto del fondo del set ("S…", "es…"), y si se encuadra más a la derecha,
-aparece. Si algún día se reencuadra, respetar ese límite.
+Si se cambia la foto, el recorte hay que volver a medirlo: son los límites de
+lo que no es transparente, más 6 px.
+
+**La caja tiene la proporción exacta de la imagen** (`aspect-ratio:474/796`,
+`background-size:100% 100%`), así que no hay encuadre que mantener.
+
+**Lo que la foto anterior necesitaba y esta ya no:** aquella era opaca con
+fondo casi blanco, y llevaba `mix-blend-mode:multiply` para disolverlo en el
+lavanda, un recorte con zoom para esconder un texto del set en el borde
+derecho y una máscara para la sombra del piso. Con transparencia, el
+`multiply` habría teñido a la doctora del color de la página, así que se fue
+con lo demás.
+
+**La única máscara que queda difumina el corte del saco**, que la foto corta
+en recto por abajo: del 86 % al 100 % de la altura. Empieza en 86 y no antes
+porque las manos terminan hacia el 84 %, y no tienen que transparentarse.
 
 ## Datos tomados del perfil de Doctoralia
 
