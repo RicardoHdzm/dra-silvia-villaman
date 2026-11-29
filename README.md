@@ -12,7 +12,8 @@ index.html                 home completa
 aviso-de-privacidad.html   borrador, pendiente de revisión legal
 favicon.svg
 robots.txt
-img/  logo.png          marca en azul marino sobre blanco, la que usa el sitio
+img/  logo.png          marca en azul marino sobre blanco — ya no la carga
+                        ninguna página: las dos escriben la marca en texto
       logo-blanco.png   marca en blanco sobre verde azulado — sin usar, ver abajo
       dra-retrato.webp  foto de estudio, la de la ficha (42 KB, la que carga)
       dra-retrato.png   el original sin comprimir, material de origen
@@ -317,6 +318,26 @@ porque eso es lo que de verdad hace el sitio.
   de agendar. Para recuperarla basta quitar el comentario y devolver sus ligas
   al menú y al pie.
 
+## El aviso de privacidad comparte la piel de la portada
+
+Mismos tokens, misma atmósfera de fondo, misma cabecera y mismo pie. **El CSS
+está copiado, no enlazado**, porque el sitio no tiene hoja aparte ni paso de
+compilación; está en los pendientes técnicos y es la deuda más viva del
+proyecto.
+
+Tres cosas que **no** se copiaron, y es a propósito:
+
+- **El hero y su JS.** Ahí no hay nada que animar.
+- **Los tres estados de la cabecera.** Sin hero no hay fondo oscuro que
+  librar, así que la barra va siempre en su estado claro y `posado` se
+  escribe en el marcado, no lo pone un `IntersectionObserver`.
+- **El botón flotante de WhatsApp.** En una página legal estorba más que
+  ayuda: quien entra a leer esto no entra a agendar.
+
+De paso, el aviso dejó de usar `logo.png` —lo ponía con `mix-blend-mode`— y
+escribe la marca en texto, igual que la portada. Con eso **ninguna página del
+sitio carga ya ese archivo**.
+
 ## Caminos ya explorados
 
 Para no volver a recorrerlos sin querer:
@@ -458,8 +479,12 @@ De producción gráfica:
 Técnicos:
 
 - **Dominio** para la línea `Sitemap:` de `robots.txt` y para `sitemap.xml`.
-- Cuando el sitio pase de tres páginas, mover los estilos a `css/style.css`:
-  hoy cada página trae los suyos y el aviso duplica los tokens de color.
+- **Mover el cromo compartido a `css/style.css`.** Esto pasó de "algún día" a
+  deuda real: desde que el aviso de privacidad lleva la misma piel que la
+  portada, las dos páginas tienen copiados los tokens, la atmósfera de fondo,
+  la cabecera y el pie entero. No hay hoja aparte ni paso de compilación, así
+  que cualquier cambio en el cromo hay que repetirlo en los dos sitios. Ya
+  pasó una vez con `--dim`, que se quedó atrás en el aviso.
 
 ## Paleta
 

@@ -11,24 +11,108 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
+/* ---------- Aviso de privacidad ----------
+   Esta pagina comparte la piel de index.html: los mismos tokens, la misma
+   atmosfera de fondo, la misma cabecera y el mismo pie. El CSS esta
+   COPIADO, no enlazado, porque el sitio no tiene hoja aparte ni paso de
+   compilacion. Eso significa que cualquier cambio en el cromo de
+   index.html hay que repetirlo aqui; ya paso una vez con --dim. En cuanto
+   el sitio pase de tres paginas, esto se mueve a css/style.css, que es lo
+   que dicen los pendientes del README.
+
+   Lo que NO se copio y es a proposito:
+   - El hero y todo su JS. Aqui no hay nada que animar.
+   - Los tres estados de la cabecera. Sin hero no hay fondo oscuro que
+     librar, asi que la barra va siempre en su estado claro (.posado) y
+     se escribe en el marcado, no con JS.
+   - El boton flotante de WhatsApp. En una pagina legal estorba mas que
+     ayuda: quien viene a leer esto no viene a agendar. */
 :root{
-  /* --dim subio de #A49FC0 a #6B6589 en index.html porque a 2.27 de
-     contraste no daba para texto. Aqui lo lleva el pie, asi que tiene que
-     ir igual: esta pagina duplica los tokens y es facil que se separen. */
   --ink:#1B2F57; --ink-2:#44507A; --dim:#6B6589; --bg:#F5F1FB;
   --lav:#7E6FC4; --lav-deep:#5B4FA3; --line:rgba(27,47,87,.12);
+  --max:1240px;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  -webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{width:min(100% - 48px,760px);margin-inline:auto}
-header{padding:22px 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
-header img{height:34px;width:auto;display:block;mix-blend-mode:multiply}
-header a.back{font-size:14.5px;font-weight:700;text-decoration:none;color:var(--lav-deep)}
-main{padding:56px 0 90px}
+  -webkit-font-smoothing:antialiased;
+  padding-top:76px;
+  overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 48px,var(--max));margin-inline:auto}
+
+/* ---------- atmosfera ---------- */
+/* Fondo de toda la pagina. Era un elemento fijo con tres circulos de 62vw
+   y filter:blur(70px) encima, mas un grano en mix-blend-mode. Estaticos,
+   pero una capa fija y desenfocada detras de una pagina que se desplaza se
+   recompone en cada cuadro en Chrome y en telefono, que es justo donde se
+   notaba el tiron.
+
+   Aqui son tres degradados radiales en el propio .atmos: mismos colores y
+   mismas posiciones, pero un radial ya nace difuso y el navegador lo
+   rasteriza una sola vez. isolation:isolate encierra la mezcla del grano
+   dentro de esta capa, asi el compositor la trata como una sola cosa.
+   Si algun dia vuelve a moverse con el puntero, hay que medir antes. */
+.atmos{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(42% 38% at 13% 9%, rgba(167,196,240,.72) 0%, rgba(167,196,240,0) 70%),
+    radial-gradient(46% 42% at 88% 92%, rgba(146,122,214,.56) 0%, rgba(146,122,214,0) 70%),
+    radial-gradient(28% 26% at 54% 6%, rgba(226,161,60,.17) 0%, rgba(226,161,60,0) 72%)}
+.grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");}
+
+/* ---------- header ---------- */
+.bar{display:flex;align-items:center;gap:28px}
+.logo img{height:38px;width:auto;display:block;mix-blend-mode:multiply}
+/* Acotadas a la cabecera. Se escribieron cuando <nav> solo habia uno; al
+   darle el suyo al pie, este heredaba display:flex y margin-left:auto y se
+   salia por la derecha. */
+header nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+header nav a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+header nav a:hover{color:var(--ink);border-color:var(--lav)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;justify-content:center;
+  font:inherit;font-weight:700;font-size:15px;letter-spacing:-.01em;
+  padding:13px 22px;border-radius:999px;border:1.5px solid transparent;
+  cursor:pointer;transition:transform .18s ease, background-color .35s ease, border-color .35s ease, box-shadow .25s ease;
+}
+/* Todos los botones de accion miden lo mismo. Antes cada uno se ajustaba a
+   su texto y la pagina quedaba en escalera: "Como llegar" de 133 px al lado
+   de "Agendar por WhatsApp" de 214 px, y apilados en movil se notaba todavia
+   mas. El del menu se queda compacto a proposito: es un enlace de barra, no
+   una llamada a la accion. El min() evita que se desborde en pantallas
+   angostas o dentro de tarjetas estrechas. */
+.btn:not(.btn-top){min-width:min(224px,100%)}
+.btn:hover{transform:translateY(-2px)}
+.btn-top{background:var(--ink);color:#fff;padding:11px 20px;font-size:14.5px}
+.btn-top:hover{background:#16294d}
+
+/* ---------- cabecera: posicion y marca ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:40;padding:18px 0;
+  transition:background-color .3s ease, box-shadow .3s ease}
+header.posado{background:rgba(245,241,251,.86);backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 rgba(27,47,87,.07)}
+/* En telefono, fondo solido y sin backdrop-filter: desenfocar lo que hay
+   detras de una barra fija se recalcula en cada cuadro de scroll. */
+@media (max-width:900px){
+  header.posado{background:#F5F1FB;backdrop-filter:none}
+}
+/* La marca del menu es siempre texto, nunca logo.png: ese archivo es navy
+   sobre blanco opaco y no se puede poner sobre un fondo que no sea blanco.
+   Esta pagina lo usaba con mix-blend-mode; ahora usa el mismo texto que
+   index.html, y de paso deja de descargarlo. */
+.logo-texto{display:block;line-height:1.1;font-weight:800;font-size:17px;
+  letter-spacing:-.025em;color:var(--ink)}
+.logo-texto small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-2);margin-top:4px}
+
+/* ---------- el documento ---------- */
+/* La caja ancha es para la cabecera y el pie; el texto corrido va en una
+   columna estrecha, que es donde se lee. 72ch a 16.5px son unos 700 px. */
+main{padding:62px 0 96px}
+.doc-ancho{max-width:760px;margin-inline:auto}
 h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,46px);line-height:1.06;letter-spacing:-.034em;font-weight:800}
 h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--lav-deep)}
 .updated{margin:0 0 40px;font-size:13.5px;color:var(--dim);font-weight:600;
@@ -39,27 +123,93 @@ p{margin:0 0 14px}
 ul{margin:0 0 14px;padding-left:22px}
 li{margin-bottom:7px}
 b,strong{color:var(--ink)}
+main a{color:var(--lav-deep);text-decoration:underline}
 .todo{background:rgba(226,161,60,.14);border:1px solid rgba(201,135,31,.35);
   border-radius:14px;padding:16px 18px;margin:0 0 34px}
 .todo p{margin:0;font-size:14.5px;color:#6B4A10}
 .todo b{color:#53380A}
 mark{background:rgba(126,111,196,.18);color:var(--ink);padding:1px 5px;border-radius:5px;font-weight:600}
-footer{border-top:1px solid var(--line);padding:26px 0 40px}
-footer p{margin:0;font-size:13px;color:var(--dim)}
+
+/* ---------- el pie, igual que en index.html ---------- */
+footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
+/* El pie es la ficha del consultorio, no un segundo mapa del sitio. Antes
+   eran cuatro columnas: una la gastaba "Consultorio" en dos lineas, otra
+   repetia el menu de la cabecera, y en el telefono las cuatro caian en dos
+   de 150 px donde el numero se partia a media cifra ("667 751 / 2919").
+   Ahora van juntos nombre, direccion y telefono, que es lo que busca un
+   paciente y lo que leen los buscadores, y al lado la navegacion. */
+.foot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+.foot h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9B91BC;font-weight:700}
+.foot-nav a{display:block;font-size:14.5px;line-height:1.95;color:#D6CFE8}
+.foot-nav a:hover{color:#fff}
+.wordmark{font-size:20px;font-weight:800;letter-spacing:-.025em;color:#fff;margin:0}
+.wordmark small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:#9B91BC;margin-top:7px}
+
+.foot-dir{margin:26px 0 0;font-style:normal;font-size:14.5px;line-height:1.75;color:#D6CFE8}
+.foot-mapa{display:inline-block;margin-top:7px;color:#D6CFE8;
+  border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:1px;transition:.2s}
+.foot-mapa:hover{color:#fff;border-color:#fff}
+/* nowrap: el numero se partia en "667 751 / 2919" al caer la columna */
+.foot-tel{display:inline-block;margin-top:20px;font-size:22px;font-weight:800;
+  letter-spacing:-.02em;color:#fff;white-space:nowrap;transition:opacity .2s ease}
+.foot-tel:hover{opacity:.82}
+
+.redes{list-style:none;margin:24px 0 0;padding:0;display:flex;gap:10px}
+.redes a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.08);color:#D6CFE8;
+  transition:background .2s ease, color .2s ease, transform .18s ease}
+.redes a:hover{background:rgba(255,255,255,.18);color:#fff;transform:translateY(-2px)}
+.redes a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.redes svg{width:20px;height:20px;display:block}
+
+.legal{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
+  display:grid;gap:11px;font-size:12.5px;line-height:1.6;color:#9B91BC}
+.legal p{margin:0}
+/* el aviso medico va aparte y mas claro: antes quedaba enterrado entre el
+   numero de permiso y el copyright, y es el que importa */
+.legal-aviso{color:#C4BBDC}
+.legal-pie{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.legal a{color:#D6CFE8;text-decoration:underline}
+.legal a:hover{color:#fff}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .logo-texto small{display:none}
+  .btn-top{margin-left:auto;padding:10px 16px;font-size:13.5px;white-space:nowrap}
+  .foot{grid-template-columns:1fr;gap:34px}
+  main{padding:44px 0 72px}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a href="index.html"><img src="img/logo.png" alt="Dra. Silvia Villaman"></a>
-    <a class="back" href="index.html">Volver al inicio</a>
+<div class="atmos" aria-hidden="true">
+  <div class="grain"></div>
+</div>
+
+<!-- posado va escrito en el marcado y no lo pone el JS: aqui no hay hero
+     que librar, asi que la barra esta siempre en su estado claro. -->
+<header class="posado">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">
+      <span class="logo-texto">Dra. Silvia Villaman<small>Dermatología pediátrica</small></span>
+    </a>
+    <nav>
+      <a href="index.html#doctora">Sobre mí</a>
+      <a href="index.html#atiende">Padecimientos</a>
+      <a href="index.html#agendar">Agendar</a>
+      <a href="index.html#preguntas">Preguntas</a>
+      <a href="index.html#donde">Dónde</a>
+    </nav>
+    <a class="btn btn-top" href="index.html#agendar">Agendar cita</a>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <h1>Aviso de <em>privacidad</em>.</h1>
+   <div class="doc-ancho">
+    <h1>Aviso de <em>privacidad</em></h1>
     <p class="updated">Última actualización: por definir</p>
 
     <div class="todo">
@@ -132,16 +282,47 @@ footer p{margin:0;font-size:13px;color:var(--dim)}
 
     <h2>Cambios</h2>
     <p>Se publican en esta misma página, con la fecha arriba.</p>
+   </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <!-- Las mismas claves que el pie de index.html y que el hero. Si se toca
-         una, se tocan las tres: faltaba aqui 12820870, la de dermatologia
-         pediatrica, y el sitio se contradecia. -->
-    <p>Dra. Silvia Villaman Lugo · Ced. Prof. 9532246 · Ced. Esp. 13824021 ·
-    12820870 · Permiso de publicidad COFEPRIS APC 2425042002A00132</p>
+    <div class="foot">
+      <div class="foot-ficha">
+        <p class="wordmark">Dra. Silvia Villaman<small>Dermatología pediátrica, clínica y estética</small></p>
+
+        <address class="foot-dir">
+          Pedro María Anaya 2188<br>Culiacán, Sinaloa<br>
+          <a class="foot-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Pedro+Maria+Anaya+2188+Culiacan" target="_blank" rel="noopener">Cómo llegar &rarr;</a>
+        </address>
+
+        <a class="foot-tel" href="https://wa.me/526677512919">667 751 2919</a>
+
+        <ul class="redes">
+          <li><a href="https://wa.me/526677512919" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/dra.silviavillaman/" target="_blank" rel="noopener" aria-label="Instagram de la doctora"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm4.5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-.9a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="foot-nav" aria-label="Pie de página">
+        <h4>Consulta</h4>
+        <a href="index.html#doctora">Sobre mí</a>
+        <a href="index.html#atiende">Padecimientos</a>
+        <a href="index.html#agendar">Agendar cita</a>
+        <a href="index.html#preguntas">Preguntas</a>
+        <a href="index.html#donde">Dónde</a>
+      </nav>
+    </div>
+
+    <div class="legal">
+      <p class="legal-aviso">La información de este sitio es orientativa y no sustituye una consulta médica.</p>
+      <p>Ced. Prof. 9532246 · Ced. Esp. 13824021 · 12820870 · Permiso de publicidad COFEPRIS APC 2425042002A00132</p>
+      <p class="legal-pie">
+        <span>Aviso de privacidad</span>
+        <span>© 2026 Dra. Silvia Villaman Lugo</span>
+      </p>
+    </div>
   </div>
 </footer>
 
