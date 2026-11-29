@@ -1,0 +1,306 @@
+/* css/style.css — el cromo que comparten las paginas del sitio.
+
+   Aqui vive todo lo que index.html y aviso-de-privacidad.html tenian
+   copiado: los tokens, la base, la barra de desplazamiento, la atmosfera
+   de fondo, la cabecera, el pie y el aspecto del cursor. Cada pagina
+   conserva en su propio <style> solo lo que es suyo: la portada, el hero y
+   sus secciones; el aviso, la columna de lectura.
+
+   Estuvo copiado mientras el sitio tuvo dos paginas y ningun paso de
+   compilacion, y eso ya costo: --dim se cambio en la portada y el aviso se
+   quedo atras. Desde ahora un cambio en el cromo se hace UNA vez, aqui.
+
+   Tres reglas que no son obvias:
+
+   1. Esta hoja se enlaza ANTES del <style> de cada pagina. Eso es lo que
+      deja a cada pagina pisar algo de aqui sin subir la especificidad:
+      a igual peso gana la ultima. La portada lo usa para los estados de
+      la cabecera sobre el hero (.sobre-noche) y para el hueco que deja al
+      boton de WhatsApp en el pie del telefono.
+
+   2. Lo que NO esta aqui, a proposito: el hero y su JS, los tres estados
+      de la cabecera (son cosa del hero) y el boton flotante de WhatsApp
+      (el aviso no lo lleva). Si una regla solo la usa una pagina, va en
+      esa pagina.
+
+   3. El cursor ya no necesita ir al final de la hoja: cursor:none lleva
+      !important y gana en cualquier orden. Lo que si necesita es que
+      js/cursor.js lo active; sin el, la pagina se queda con el del
+      sistema. */
+
+:root{
+  --ink:#1B2F57;
+  --ink-2:#44507A;
+  /* --dim es el tono "apagado", y se usa como TEXTO en nueve sitios: las
+     etiquetas de la ficha, los dias de la semana del calendario, las notas
+     al pie y el aviso de "Falta elegir el dia y la hora". Estuvo en
+     #A49FC0, que sobre el fondo da 2.27 de contraste cuando hace falta
+     4.5: el texto que explica por que el boton de agendar no se activa
+     era el menos legible de la pagina. #6B6589 da 4.9 y es el mismo
+     lavanda-gris, solo que legible. No subirlo de nuevo. */
+  --dim:#6B6589;
+  --bg:#F5F1FB;
+  --lav:#7E6FC4;
+  --lav-deep:#5B4FA3;
+  --amber:#E2A13C;
+  --amber-deep:#C9871F;
+  /* El ambar de los botones sobre fondo claro da 2.01, y un grafico que
+     comunica algo pide 3. Esta version es para dibujar, no para rellenar:
+     3.24 sobre el fondo. El ambar de relleno se queda como esta porque su
+     texto va en navy y asi da 5.91; en blanco daria 2.23. */
+  --amber-dibujo:#B9791A;
+  --line:rgba(27,47,87,.12);
+  --mx:0;        /* puntero: -1 izquierda, 1 derecha */
+  --my:0;        /* puntero: -1 arriba, 1 abajo */
+  --max:1240px;
+  --riel:#E6E0F2;  /* riel de la barra de desplazamiento */
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 48px,var(--max));margin-inline:auto}
+/* ---------- la barra de desplazamiento ---------- */
+/* Dos sintaxis para lo mismo, y ninguna cubre a los dos navegadores:
+   scrollbar-width y scrollbar-color son las estandar (Firefox, y Chrome
+   desde la 121); los pseudoelementos ::-webkit-scrollbar son los que
+   entienden Safari y el Chrome anterior. Van las dos.
+
+   Lo de las dos sintaxis tiene una trampa que hay que respetar: desde la
+   version 121, Chrome apaga el dibujo de ::-webkit-scrollbar en cuanto la
+   pagina declara scrollbar-color o scrollbar-width, y se queda con la
+   version estandar, que es mas basta —sin pastilla redondeada ni margen.
+   Medido aqui: con las dos sueltas la barra salia de 10px, la del "thin",
+   no de los 12 del dibujo. Por eso la pareja estandar va detras de una
+   consulta que solo falla en Firefox, que es el unico que la necesita.
+
+   Todo va colgado de html, no suelto: una regla ::-webkit-scrollbar sin
+   selector delante pinta TODO lo que se desplace dentro de la pagina. Hoy
+   no hay ninguna caja con overflow, pero el dia que la haya conviene que
+   se quede con su barra nativa, que en una caja chica se ve mejor.
+
+   El riel es un lavanda casi igual al fondo —1.16 de contraste, se lee
+   como un surco y no como una franja— y el dedo es --lav, que sobre ese
+   riel da 3.29: un grafico que comunica algo pide 3:1. Al pasar el puntero
+   sube a --lav-deep, 5.27. El borde de 3px transparente con
+   background-clip:padding-box es lo que afina el dedo a una pastilla de
+   6px sin que el area para agarrarlo baje de 12px, y al ser transparente
+   deja ver la linea del riel por debajo en vez de cortarla.
+
+   Los webkit van dentro de pointer:fine a proposito: en un telefono la
+   barra es una superposicion que aparece y se va sola, y darle un ancho la
+   convierte en una barra permanente que come pantalla. */
+@supports not selector(::-webkit-scrollbar){
+  html{scrollbar-width:thin;scrollbar-color:var(--lav) var(--riel)}
+}
+@media (pointer:fine){
+  html::-webkit-scrollbar{width:12px}
+  html::-webkit-scrollbar-track{background:var(--riel);
+    box-shadow:inset 1px 0 0 var(--line)}
+  html::-webkit-scrollbar-thumb{background:var(--lav);border-radius:999px;
+    border:3px solid transparent;background-clip:padding-box}
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active{background:var(--lav-deep)}
+  html::-webkit-scrollbar-button{display:none;width:0;height:0}
+}
+
+/* ---------- atmosfera ---------- */
+/* Fondo de toda la pagina. Era un elemento fijo con tres circulos de 62vw
+   y filter:blur(70px) encima, mas un grano en mix-blend-mode. Estaticos,
+   pero una capa fija y desenfocada detras de una pagina que se desplaza se
+   recompone en cada cuadro en Chrome y en telefono, que es justo donde se
+   notaba el tiron.
+
+   Aqui son tres degradados radiales en el propio .atmos: mismos colores y
+   mismas posiciones, pero un radial ya nace difuso y el navegador lo
+   rasteriza una sola vez. isolation:isolate encierra la mezcla del grano
+   dentro de esta capa, asi el compositor la trata como una sola cosa.
+   Si algun dia vuelve a moverse con el puntero, hay que medir antes. */
+.atmos{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(42% 38% at 13% 9%, rgba(167,196,240,.72) 0%, rgba(167,196,240,0) 70%),
+    radial-gradient(46% 42% at 88% 92%, rgba(146,122,214,.56) 0%, rgba(146,122,214,0) 70%),
+    radial-gradient(28% 26% at 54% 6%, rgba(226,161,60,.17) 0%, rgba(226,161,60,0) 72%)}
+.grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");}
+
+/* ---------- header ---------- */
+.bar{display:flex;align-items:center;gap:28px}
+/* Acotadas a la cabecera. Se escribieron cuando <nav> solo habia uno; al
+   darle el suyo al pie, este heredaba display:flex y margin-left:auto y se
+   salia por la derecha. */
+header nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+header nav a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+header nav a:hover{color:var(--ink);border-color:var(--lav)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;justify-content:center;
+  font:inherit;font-weight:700;font-size:15px;letter-spacing:-.01em;
+  padding:13px 22px;border-radius:999px;border:1.5px solid transparent;
+  cursor:pointer;transition:transform .18s ease, background-color .35s ease, border-color .35s ease, box-shadow .25s ease;
+}
+/* Todos los botones de accion miden lo mismo. Antes cada uno se ajustaba a
+   su texto y la pagina quedaba en escalera: "Como llegar" de 133 px al lado
+   de "Agendar por WhatsApp" de 214 px, y apilados en movil se notaba todavia
+   mas. El del menu se queda compacto a proposito: es un enlace de barra, no
+   una llamada a la accion. El min() evita que se desborde en pantallas
+   angostas o dentro de tarjetas estrechas. */
+.btn:not(.btn-top){min-width:min(224px,100%)}
+.btn:hover{transform:translateY(-2px)}
+.btn-top{background:var(--ink);color:#fff;padding:11px 20px;font-size:14.5px}
+.btn-top:hover{background:#16294d}
+
+header{position:fixed;top:0;left:0;right:0;z-index:40;padding:18px 0;
+  transition:background-color .3s ease, box-shadow .3s ease}
+header.posado{background:rgba(245,241,251,.86);backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 rgba(27,47,87,.07)}
+
+/* La cabecera es fija y mide 76 px: el cuerpo empieza por debajo de ella.
+   La portada se los devuelve al hero con .viaje{margin-top:-76px}, para que
+   el hero quede debajo de la barra transparente; eso es cosa suya y vive
+   alli. */
+body{padding-top:76px}
+
+/* En telefono, fondo solido y sin backdrop-filter. Desenfocar lo que hay
+   detras de una barra fija se recalcula en CADA cuadro de scroll, en toda
+   su anchura: es de los costes que mas se notan al deslizar en movil, y
+   ahi el efecto practicamente no se aprecia. */
+@media (max-width:900px){
+  header.posado{background:#F5F1FB;backdrop-filter:none}
+}
+/* La marca del menu es siempre texto, nunca la imagen. logo.png es navy sobre
+   blanco opaco: sobre el hero oscuro no hay filtro que lo salve y cualquier
+   inversion pinta la caja entera. Ademas, alternar imagen y texto al pasar el
+   hero hacia parpadear la cabecera. Solo cambia de color segun el fondo. */
+.logo-texto{display:block;line-height:1.1;font-weight:800;font-size:17px;
+  letter-spacing:-.025em;color:var(--ink);transition:color .3s ease}
+.logo-texto small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-2);margin-top:4px;transition:color .3s ease}
+
+@media (max-width:900px){
+  /* Solo el menu de la cabecera. Antes era nav{display:none} a secas, de
+     cuando solo habia un <nav> en la pagina; al darle uno propio al pie,
+     esa regla se lo llevaba por delante en el telefono. */
+  header nav{display:none}
+  .logo-texto small{display:none}
+  /* Sin nav visible ya no hay nada que lo empuje: el auto pasa aqui. En
+     escritorio no, porque alli empuja el nav y dos autos se repartirian el
+     hueco dejando el menu a media barra. */
+  .btn-top{margin-left:auto;padding:10px 16px;font-size:13.5px;white-space:nowrap}
+}
+
+/* El pie va en el morado profundo del hero, no en navy. Es el mismo
+   #241B47 del campo, asi que la pagina abre y cierra con el mismo color y
+   lo claro queda en medio; no es un morado nuevo, es el que ya estaba.
+
+   Los tres tonos de texto se movieron con el fondo, de la familia azul a
+   la lavanda, y todos miden mas que antes: cuerpo 10.55 (era 9.88),
+   apagado 5.42 (era 5.23), aviso medico 8.69 (era 8.22), blanco 15.88
+   (era 14.4). Si se cambia el fondo del pie, hay que mover los tres. */
+footer{background:#241B47;color:#D6CFE8;padding:58px 0 30px}
+/* El pie es la ficha del consultorio, no un segundo mapa del sitio. Antes
+   eran cuatro columnas: una la gastaba "Consultorio" en dos lineas, otra
+   repetia el menu de la cabecera, y en el telefono las cuatro caian en dos
+   de 150 px donde el numero se partia a media cifra ("667 751 / 2919").
+   Ahora van juntos nombre, direccion y telefono, que es lo que busca un
+   paciente y lo que leen los buscadores, y al lado la navegacion. */
+.foot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+.foot h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9B91BC;font-weight:700}
+.foot-nav a{display:block;font-size:14.5px;line-height:1.95;color:#D6CFE8}
+.foot-nav a:hover{color:#fff}
+.wordmark{font-size:20px;font-weight:800;letter-spacing:-.025em;color:#fff;margin:0}
+.wordmark small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:#9B91BC;margin-top:7px}
+
+.foot-dir{margin:26px 0 0;font-style:normal;font-size:14.5px;line-height:1.75;color:#D6CFE8}
+.foot-mapa{display:inline-block;margin-top:7px;color:#D6CFE8;
+  border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:1px;transition:.2s}
+.foot-mapa:hover{color:#fff;border-color:#fff}
+/* nowrap: el numero se partia en "667 751 / 2919" al caer la columna */
+.foot-tel{display:inline-block;margin-top:20px;font-size:22px;font-weight:800;
+  letter-spacing:-.02em;color:#fff;white-space:nowrap;transition:opacity .2s ease}
+.foot-tel:hover{opacity:.82}
+
+.redes{list-style:none;margin:24px 0 0;padding:0;display:flex;gap:10px}
+.redes a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.08);color:#D6CFE8;
+  transition:background .2s ease, color .2s ease, transform .18s ease}
+.redes a:hover{background:rgba(255,255,255,.18);color:#fff;transform:translateY(-2px)}
+.redes a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.redes svg{width:20px;height:20px;display:block}
+
+.legal{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
+  display:grid;gap:11px;font-size:12.5px;line-height:1.6;color:#9B91BC}
+.legal p{margin:0}
+/* el aviso medico va aparte y mas claro: antes quedaba enterrado entre el
+   numero de permiso y el copyright, y es el que importa */
+.legal-aviso{color:#C4BBDC}
+.legal-pie{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.legal a{color:#D6CFE8;text-decoration:underline}
+.legal a:hover{color:#fff}
+
+@media (max-width:900px){
+  .foot{grid-template-columns:1fr;gap:34px}
+}
+
+/* ---------- movimiento ---------- */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.001ms !important;animation:none !important}
+}
+
+/* ---------- el cursor ---------- */
+/* Un punto que va exacto donde esta el raton y un aro de 34px que llega un
+   poco despues. Los dibuja y los mueve js/cursor.js; aqui esta solo su
+   aspecto.
+
+   El cursor nativo se oculta con !important y es de los pocos sitios donde
+   esta justificado: es una orden global que tiene que poder con las cinco
+   reglas sueltas que declaran cursor:pointer (.btn, .cal-nav, .day, .chip,
+   .slot) y con las dos que declaran not-allowed, y ninguna combinacion de
+   especificidad razonable las cubre todas sin romper algo.
+
+   La clase cursor-propio la pone el JS, no esta en el marcado: si el
+   script no llega a ejecutarse la pagina se queda con el cursor del
+   sistema en vez de quedarse sin ninguno.
+
+   Los campos de texto conservan su barra en I a proposito. Es la unica
+   excepcion y vale la pena: la barra dice donde va a caer lo que escribas,
+   y en esta pagina se llena un formulario.
+
+   Dos colores porque hay dos fondos. El hero es morado oscuro y el resto
+   es casi blanco; un solo color desaparece en una de las dos mitades. Cual
+   toca lo decide el JS, que sabe si hay hero debajo y si el raton esta por
+   encima o por debajo de la barra. */
+html.cursor-propio,html.cursor-propio *{cursor:none !important}
+html.cursor-propio input:not([type="checkbox"]):not([type="radio"]),
+html.cursor-propio textarea{cursor:text !important}
+
+.cursor-aro,.cursor-punto{position:fixed;left:0;top:0;z-index:9999;
+  pointer-events:none;border-radius:50%;opacity:0;
+  transition:opacity .25s ease}
+.cursor-aro{width:34px;height:34px;margin:-17px 0 0 -17px;
+  border:1.5px solid var(--lav-deep);
+  transition:opacity .25s ease, scale .22s ease,
+             background-color .22s ease, border-color .22s ease}
+.cursor-punto{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--lav-deep)}
+.cursor-aro.claro{border-color:#F4F1FA}
+.cursor-punto.claro{background:#F4F1FA}
+html.cursor-visible .cursor-aro,html.cursor-visible .cursor-punto{opacity:1}
+/* Sobre lo pulsable el aro crece y se rellena un poco. Crece con scale y
+   no con width: cambiar el ancho recalcularia la maquetacion en cada
+   cuadro de la transicion, y scale lo resuelve el compositor. */
+.cursor-aro.toca{scale:1.5;background:rgba(126,111,196,.16)}
+.cursor-aro.toca.claro{background:rgba(244,241,250,.18)}
+/* Y lo apagado se encoge y se raya. Al ocultar el cursor del sistema se
+   pierde el not-allowed, que en el calendario es lo unico que explica por
+   que un dia no se deja elegir. */
+.cursor-aro.veta{scale:.72;border-style:dashed}
+html.cursor-visible .cursor-aro.veta{opacity:.5}

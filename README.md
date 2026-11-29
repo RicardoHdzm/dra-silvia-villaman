@@ -8,10 +8,12 @@ Las únicas peticiones externas son las fuentes de Google (Plus Jakarta Sans e I
 ## Archivos
 
 ```
-index.html                 home completa
+index.html                 home completa: el hero y sus secciones
 aviso-de-privacidad.html   borrador, pendiente de revisión legal
-js/   cursor.js       el cursor propio. Primer trozo de cromo que las dos
-                      páginas comparten desde un archivo en vez de copiarlo
+css/  style.css       el cromo que comparten las dos páginas: tokens, base,
+                      barra de desplazamiento, atmósfera, cabecera, pie y
+                      cursor. Se enlaza ANTES del <style> de cada página
+js/   cursor.js       el cursor propio, también compartido
 favicon.svg
 robots.txt
 img/  logo.png          marca en azul marino sobre blanco — ya no la carga
@@ -392,12 +394,12 @@ porque eso es lo que de verdad hace el sitio.
 
 ## El aviso de privacidad comparte la piel de la portada
 
-Mismos tokens, misma atmósfera de fondo, misma cabecera y mismo pie. **El CSS
-está copiado, no enlazado**, porque el sitio no tiene hoja aparte ni paso de
-compilación; está en los pendientes técnicos y es la deuda más viva del
-proyecto.
+Mismos tokens, misma atmósfera de fondo, misma cabecera y mismo pie, y ya no
+copiados: los dos vienen de [`css/style.css`](css/style.css). El `<style>`
+propio del aviso quedó en 35 líneas, solo la columna de lectura del
+documento.
 
-Tres cosas que **no** se copiaron, y es a propósito:
+Tres cosas que el aviso **no** lleva, y es a propósito:
 
 - **El hero y su JS.** Ahí no hay nada que animar.
 - **Los tres estados de la cabecera.** Sin hero no hay nada que librar, así
@@ -439,6 +441,51 @@ Para no volver a recorrerlos sin querer:
   Ruido celular generado por código en vez del campo lavanda plano. Funciona,
   pesa cero y mide 9.76:1 de contraste, pero se decidió quedarse con el fondo
   liso. La rama queda por si se retoma con una macro real de piel.
+
+## Una sola hoja para el cromo
+
+Hasta aquí, las dos páginas llevaban el cromo copiado en su propio `<style>`,
+y eso ya había costado: `--dim` se cambió en la portada y el aviso se quedó
+atrás. Ahora vive en [`css/style.css`](css/style.css) y se cambia una vez.
+
+**La hoja se enlaza antes del `<style>` de cada página, y eso es lo que hace
+que funcione.** A igual especificidad gana la última regla, así que cada
+página puede pisar algo del cromo sin subir el peso del selector. La portada
+lo usa para los estados de la cabecera sobre el hero (`.sobre-noche`) y para
+el hueco que deja al botón de WhatsApp en el pie del teléfono
+(`footer{padding-bottom:92px}`). Si alguna vez se enlaza después, esas dos
+cosas se rompen sin avisar.
+
+**Qué se quedó fuera, a propósito:** el hero y sus secciones, los tres
+estados de la cabecera y el botón flotante de WhatsApp. Si una regla solo la
+usa una página, va en esa página.
+
+**Cómo se comprobó que no cambió nada.** Antes de mover una sola línea se
+guardaron los estilos calculados de 78 elementos de la portada y 44 del
+aviso —45 propiedades cada uno—, a 1280×860 y a 375×812, en varios puntos de
+scroll, y después se compararon contra las páginas nuevas. La primera
+comparación dio diez diferencias, todas en cosas que se mueven solas: el
+vaivén de los campos, la flecha que cae, las apariciones al bajar. Para
+descartarlo de verdad se sirvieron la versión vieja y la nueva a la vez, con
+**todas las animaciones congeladas en el mismo instante**, y el resultado
+fue **cero diferencias** en las diez tomas. Es la forma de hacer la próxima
+mudanza de este tipo.
+
+Tres cosas cambiaron al mudarse, y son las únicas:
+
+- **El aviso ganó la regla de movimiento reducido** que la portada ya
+  tenía: con `prefers-reduced-motion`, las transiciones se apagan y el
+  desplazamiento deja de ser suave. Antes el aviso no la llevaba.
+- **Se fue `.logo img`**, que no usaba ninguna página desde que las dos
+  escriben la marca en texto.
+- **Se fue `.day.empty{cursor:inherit}`**, que se había añadido diciendo que
+  los huecos del calendario "se ofrecían como pulsables". No era cierto:
+  esos huecos ya tenían `visibility:hidden;pointer-events:none` y el ratón
+  nunca los alcanzaba. La regla no hacía nada.
+
+De paso salió que la portada tenía **dos veces** el bloque
+`section[id]` + `body{padding-top}` + `.viaje{margin-top}`, cada uno con su
+comentario. Quedó uno.
 
 ## Cómo funciona "agendar"
 
@@ -551,16 +598,7 @@ De producción gráfica:
 Técnicos:
 
 - **Dominio** para la línea `Sitemap:` de `robots.txt` y para `sitemap.xml`.
-- **Mover el cromo compartido a `css/style.css`.** Esto pasó de "algún día" a
-  deuda real: desde que el aviso de privacidad lleva la misma piel que la
-  portada, las dos páginas tienen copiados los tokens, la atmósfera de fondo,
-  la cabecera y el pie entero. No hay hoja aparte ni paso de compilación, así
-  que cualquier cambio en el cromo hay que repetirlo en los dos sitios. Ya
-  pasó una vez con `--dim`, que se quedó atrás en el aviso. Desde entonces se
-  han sumado dos bloques más a la copia: la barra de desplazamiento y el
-  cursor. El JS del cursor sí vive ya en `js/cursor.js`, compartido, que es
-  el camino. Se empezó a mover el CSS y quedó a medias por atender otra
-  cosa; no se tocó ningún archivo, así que ese trabajo está entero.
+
 ## Paleta
 
 Cada fila trae su contraste medido sobre el fondo que le toca, porque es el
@@ -585,9 +623,9 @@ Tres cosas que no son obvias y que ya costaron una vez:
   notas al pie y el aviso de "Falta elegir el día y la hora". Ese último es el
   que explica por qué no se activa el botón de agendar, y era el texto menos
   legible de la página. A `#6B6589` da 4.9 y sigue siendo el mismo
-  lavanda-gris apagado. **No volver a subirlo.** Vive duplicado en
-  `aviso-de-privacidad.html`, que tiene sus propios tokens: si se mueve aquí,
-  se mueve allá.
+  lavanda-gris apagado. **No volver a subirlo.** Estuvo duplicado en el
+  aviso y una vez se quedó atrás; desde que los tokens viven en
+  `css/style.css` hay una sola copia.
 - **El botón ámbar pasa porque su texto va en navy**, no en blanco: `--ink`
   sobre ámbar da 5.91, y blanco daría 2.23. Si alguna vez se cambia ese texto
   a blanco por estética, se rompe.
@@ -633,8 +671,7 @@ Dos cosas que no son obvias y que costaron una medición:
   ancho la convierte en una barra fija que come pantalla. Medido: en 375×812 el
   ancho de la barra es 0.
 
-El bloque entero está **duplicado en las dos páginas**, igual que el resto del
-cromo. Es uno más para la lista de lo que hay que mover a `css/style.css`.
+El bloque vive en `css/style.css`, como el resto del cromo.
 
 **El cursor del sitio es un punto y un aro**, al estilo del de
 [jrhm.studio](https://jrhm.studio): el punto va exacto donde está el ratón y
