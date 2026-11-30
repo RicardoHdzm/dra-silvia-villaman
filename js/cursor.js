@@ -143,4 +143,29 @@
   /* Si el hero cambia de estado sin que el raton se mueva (por el scroll),
      el color hay que revisarlo igual. */
   addEventListener('scroll', function(){ desp = window.scrollY || 0; if (vivo) claridad(); }, { passive: true });
+
+  /* Al hacer clic: el aro se comprime mientras se aprieta y sale una onda
+     desde el punto. La onda es un elemento que se crea y se borra solo al
+     terminar su animacion; anima scale y opacity, que resuelve el
+     compositor. Sobre algo apagado no hay onda: sugeriria que el clic hizo
+     algo. Solo raton y lapiz: un toque en una pantalla hibrida no tiene
+     cursor que animar. */
+  function suelta(){ aro.classList.remove('presiona'); }
+  addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'touch') return;
+    aro.classList.add('presiona');
+    if (aro.classList.contains('veta')) return;
+    var onda = document.createElement('span');
+    onda.className = 'cursor-onda' + (claroAhora ? ' claro' : '');
+    onda.setAttribute('aria-hidden', 'true');
+    onda.style.translate = e.clientX + 'px ' + e.clientY + 'px';
+    /* se borra al terminar la animacion, y por si no llega a terminar (la
+       pestana se va a segundo plano a mitad), a los 800 ms de todos modos */
+    onda.addEventListener('animationend', function(){ onda.remove(); });
+    setTimeout(function(){ onda.remove(); }, 800);
+    document.body.appendChild(onda);
+  }, { passive: true });
+  addEventListener('pointerup', suelta, { passive: true });
+  addEventListener('pointercancel', suelta, { passive: true });
+  addEventListener('blur', suelta);
 })();

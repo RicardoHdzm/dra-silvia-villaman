@@ -125,6 +125,21 @@ body{
 }
 a{color:inherit;text-decoration:none}
 .wrap{width:min(100% - 48px,var(--max));margin-inline:auto}
+
+/* ---------- la seleccion de texto ----------
+   Del color de la paleta, y en dos versiones porque hay dos fondos.
+
+   En lo claro, el acento al 28% con el texto en su color: el texto
+   seleccionado da de 8.4 a 9.5 de contraste en las cinco paletas, tambien
+   sobre las tarjetas blancas. En lo oscuro (el hero, el pie y la cabecera
+   mientras es transparente sobre el hero) el acento claro de fondo y el
+   texto en la noche: 8.3 en las cinco. Sin esta segunda regla, el texto
+   claro del hero se seleccionaria en tinta oscura sobre un fondo oscuro.
+
+   Va por tokens, asi que sigue sola a la paleta elegida. */
+::selection{background:rgba(var(--lav-rgb),.28);color:var(--ink)}
+.viaje ::selection,footer ::selection,.sobre-noche.arriba header ::selection{
+  background:var(--acento);color:rgb(var(--noche-rgb))}
 /* ---------- atmosfera ---------- */
 /* Fondo de toda la pagina. Era un elemento fijo con tres circulos de 62vw
    y filter:blur(70px) encima, mas un grano en mix-blend-mode. Estaticos,
@@ -319,3 +334,18 @@ html.cursor-visible .cursor-aro,html.cursor-visible .cursor-punto{opacity:1}
    que un dia no se deja elegir. */
 .cursor-aro.veta{scale:.72;border-style:dashed}
 html.cursor-visible .cursor-aro.veta{opacity:.5}
+/* Al hacer clic. El aro se comprime en .12 s (la duracion de la clase
+   nueva manda al entrar) y vuelve en los .22 s de siempre al soltar, que se
+   lee como un muelle. Sobre lo pulsable y lo apagado se comprime desde su
+   propio tamano, no desde el normal. */
+.cursor-aro.presiona{scale:.78;transition-duration:.25s,.12s,.22s,.22s}
+.cursor-aro.toca.presiona{scale:1.22}
+.cursor-aro.veta.presiona{scale:.64}
+/* La onda sale del punto del clic y se abre hasta algo mas del doble. Del
+   mismo color que el aro en ese momento. */
+.cursor-onda{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;
+  width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  border:1.5px solid var(--lav-deep);opacity:0;
+  animation:cursor-onda .55s cubic-bezier(.2,.7,.3,1) forwards}
+.cursor-onda.claro{border-color:var(--tinta-clara)}
+@keyframes cursor-onda{from{opacity:.6;scale:.55} to{opacity:0;scale:2.3}}

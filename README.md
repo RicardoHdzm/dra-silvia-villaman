@@ -673,6 +673,10 @@ las de la lavanda: cambia el tono, no la legibilidad.
   `css/paletas.css`, que pesa más que `:root`.
 - **La línea que pone la paleta va en el `<head>`** de cada página, antes de
   pintar; si no, se vería un instante la lavanda.
+- **La selección de texto sigue a la paleta**, en dos versiones porque hay
+  dos fondos: en lo claro, el acento al 28 % con el texto en su color (de 8.4
+  a 9.5 de contraste en las cinco paletas); en lo oscuro —hero, pie y
+  cabecera transparente—, el acento claro con el texto en la noche (8.3).
 - **El polvo del hero se pinta en canvas** y no lee el CSS solo: el selector
   avisa con un evento `paleta` y el hero vuelve a leer `--tinta-clara`.
 - **El cursor va oscuro sobre el panel**, aunque detrás esté el hero: el panel
@@ -778,6 +782,15 @@ El aro tiene tres formas:
 | En general | aro de 34 px, borde de 1.5 px |
 | Sobre lo pulsable | crece a 1.5 y se rellena un poco |
 | Sobre lo apagado | encoge a 0.72, borde discontinuo, medio transparente |
+| Al hacer clic | se comprime (a 0.78, o desde su tamaño si está crecido o encogido) y sale una onda del punto del clic |
+
+**El clic** se comprime en 0.12 s y vuelve en los 0.22 s de siempre al soltar,
+que se lee como un muelle: la duración de la clase nueva manda al entrar. La
+onda es un elemento que se crea en el punto del clic, se abre hasta algo más
+del doble mientras se desvanece y se borra sola (y a los 800 ms de todos modos,
+por si la pestaña pasa a segundo plano a mitad). Sobre algo apagado no hay
+onda, porque sugeriría que el clic hizo algo, y un toque en una pantalla
+táctil no la produce.
 
 La tercera no es adorno: al ocultar el cursor del sistema se pierde el
 `not-allowed`, que en el calendario es **lo único** que dice por qué un día no
